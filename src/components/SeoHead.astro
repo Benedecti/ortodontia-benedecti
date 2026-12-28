@@ -22,18 +22,23 @@ export interface Props {
   structuredData?: Record<string, unknown>;
 }
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const isStagingPreview = import.meta.env.PUBLIC_ASTRO_PREVIEW === 'true';
+
 const {
   title = seoDefaults.title,
   description = seoDefaults.description,
   canonical = canonicalUrl,
   ogTitle = seoDefaults.ogTitle,
   ogDescription = description,
-  ogImage = seoDefaults.ogImage,
+  ogImage = isStagingPreview && Astro.site
+    ? new URL(`${base}/og-cover.png`, Astro.site).href
+    : seoDefaults.ogImage,
   ogImageAlt = seoDefaults.ogImageAlt,
   ogType = 'website',
   robots = seoDefaults.robots,
   themeColor = seoDefaults.themeColor,
-  noindex = false,
+  noindex = isStagingPreview,
   structuredData = clinicJsonLd,
 } = Astro.props;
 
@@ -57,12 +62,12 @@ const safeJsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 <link rel="alternate" hreflang="x-default" href={canonical} />
 
 <!-- Ícones, Sitemap & GEO (llmstxt.org) -->
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+<link rel="sitemap" type="application/xml" title="Sitemap" href={`${base}/sitemap.xml`} />
 <link
   rel="alternate"
   type="text/plain"
-  href="/llms.txt"
+  href={`${base}/llms.txt`}
   title="Resumo estruturado para IAs"
 />
 

@@ -2,7 +2,8 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://www.ortodontiabenedecti.com.br',
+  site: process.env.ASTRO_SITE || 'https://www.ortodontiabenedecti.com.br',
+  base: process.env.ASTRO_BASE || '/',
   output: 'static',
   compressHTML: true,
   build: {
