@@ -1,0 +1,185 @@
+---
+import Icon from './Icon.astro';
+import { reputationSection } from '../data/clinicContent';
+
+const rating = reputationSection.googleRating;
+---
+
+<section
+  class="reputation surface-mineral below-fold-section--compact"
+  aria-labelledby="reputation-heading"
+>
+  <div class="container">
+    <div class="reputation__grid reveal-on-scroll">
+      <div class="reputation__left">
+        <p class="editorial-eyebrow section-eyebrow">{reputationSection.eyebrow}</p>
+        <h2 id="reputation-heading" class="section-title reputation__title">
+          {reputationSection.title}
+        </h2>
+      </div>
+
+      <div class="reputation__rating-card">
+        <div class="reputation__score-row">
+          <span class="reputation__score tabular-nums">{rating.scoreDisplay}</span>
+          <span class="reputation__max tabular-nums">/ {rating.maxScore}</span>
+        </div>
+
+        <div class="reputation__stars" role="img" aria-label="Nota máxima de 5 estrelas no Google">
+          {
+            Array.from({ length: 5 }).map(() => (
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M12 2.75l2.84 5.75 6.35.92-4.6 4.48 1.09 6.32L12 17.24l-5.68 2.98 1.09-6.32-4.6-4.48 6.35-.92L12 2.75z" />
+              </svg>
+            ))
+          }
+        </div>
+
+        <p class="reputation__label">
+          {rating.label} · <span class="tabular-nums">{rating.reviewCount} avaliações</span>
+        </p>
+        <p class="reputation__source">
+          {rating.sourceLabel} ({rating.verifiedAt})
+        </p>
+
+        <a
+          class="btn-editorial-link reputation__link"
+          href={rating.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>{rating.ctaLabel}</span>
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      </div>
+    </div>
+
+    <div class="reputation__strip reveal-on-scroll reveal-delay-1">
+      {
+        reputationSection.credentialsStrip.map((item) => (
+          <div class="cred-item">
+            <h3 class="cred-item__title">{item.title}</h3>
+            <p class="cred-item__detail">{item.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .reputation {
+    padding-block: var(--section-py-compact);
+  }
+
+  .reputation__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .reputation__grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 3.5rem;
+    }
+  }
+
+  .reputation__title {
+    max-width: 20ch;
+  }
+
+  .reputation__rating-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .reputation__score-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+
+  .reputation__score {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 2rem + 1.2vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+  }
+
+  .reputation__max {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--ink-muted);
+  }
+
+  .reputation__stars {
+    margin-top: 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    color: var(--accent-bronze);
+  }
+
+  .reputation__label {
+    margin: 0.85rem 0 0;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .reputation__source {
+    margin: 0.25rem 0 0;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  .reputation__link {
+    margin-top: 1rem;
+  }
+
+  .reputation__strip {
+    margin-top: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-subtle);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .reputation__strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+
+  .cred-item__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.28;
+    color: var(--ink-primary);
+  }
+
+  .cred-item__detail {
+    margin: 0.4rem 0 0;
+    font-size: var(--text-sm);
+    line-height: 1.58;
+    color: var(--ink-secondary);
+  }
+</style>

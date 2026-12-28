@@ -1,0 +1,181 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+import { authoritySection } from '../data/clinicContent';
+
+const pillarIcons: IconName[] = ['shield-check', 'precision-arc', 'wave-balance'];
+---
+
+<section
+  class="authority surface-obsidian below-fold-section--compact"
+  aria-labelledby="authority-heading"
+>
+  <div class="container">
+    <div class="authority__intro reveal-on-scroll">
+      <p class="editorial-eyebrow section-eyebrow">{authoritySection.eyebrow}</p>
+      <h2 id="authority-heading" class="section-title authority__title">
+        {authoritySection.title}
+      </h2>
+      <p class="authority__lead">{authoritySection.lead}</p>
+    </div>
+
+    <div class="authority__grid">
+      {
+        authoritySection.pillars.map((pillar, index) => (
+          <article class={`pillar reveal-on-scroll reveal-delay-${index + 1}`}>
+            <div class="pillar__top">
+              <span class="editorial-numeral">{pillar.number}</span>
+              <span class="pillar__icon">
+                <Icon name={pillarIcons[index] ?? 'shield-check'} size={20} />
+              </span>
+            </div>
+            <h3 class="pillar__title">{pillar.title}</h3>
+            <p class="pillar__description">{pillar.description}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <hr class="hairline-rule authority__rule" />
+
+    <dl class="authority__metrics reveal-on-scroll">
+      {
+        authoritySection.metrics.map((metric) => (
+          <div class="metric">
+            <dt class="metric__label">{metric.label}</dt>
+            <dd class="metric__value tabular-nums">{metric.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .authority {
+    padding-block: var(--section-py-compact);
+  }
+
+  .authority__intro {
+    max-width: 44rem;
+  }
+
+  .authority__title {
+    color: var(--ink-on-dark);
+  }
+
+  .authority__lead {
+    margin: 1.15rem 0 0;
+    max-width: 58ch;
+    font-size: var(--text-body);
+    line-height: 1.65;
+    color: var(--ink-on-dark-secondary);
+  }
+
+  .authority__grid {
+    margin-top: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .authority__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .pillar {
+    padding-block: 2rem;
+    border-top: 1px solid var(--border-on-dark);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  @media (min-width: 1024px) {
+    .pillar {
+      border-top: 0;
+      padding-block: 0.5rem 0.75rem;
+      padding-inline: 2.25rem;
+    }
+
+    .pillar:first-child {
+      padding-left: 0;
+    }
+
+    .pillar:last-child {
+      padding-right: 0;
+    }
+
+    .pillar + .pillar {
+      border-left: 1px solid var(--border-on-dark);
+    }
+  }
+
+  .pillar__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .pillar__icon {
+    color: var(--accent-sage-on-dark);
+  }
+
+  .pillar__title {
+    margin: 0.35rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.15rem + 0.45vw, 1.5rem);
+    font-weight: 400;
+    line-height: 1.26;
+    letter-spacing: -0.012em;
+    color: var(--ink-on-dark);
+  }
+
+  .pillar__description {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.66;
+    color: var(--ink-on-dark-secondary);
+  }
+
+  .authority__rule {
+    margin-top: clamp(2.5rem, 2rem + 1.5vw, 3.25rem);
+  }
+
+  .authority__metrics {
+    margin: 2rem 0 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .authority__metrics {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+
+  .metric {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.3rem;
+  }
+
+  .metric__value {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.3rem + 0.7vw, 2rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--accent-bronze-on-dark);
+  }
+
+  .metric__label {
+    font-size: var(--text-sm);
+    color: var(--ink-on-dark-muted);
+    letter-spacing: 0.01em;
+  }
+</style>

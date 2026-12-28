@@ -1,0 +1,66 @@
+---
+import monogramBenedecti from '../assets/editorial/icons/monogram-benedecti.svg?raw';
+import arrowRight from '../assets/editorial/icons/icon-arrow-right.svg?raw';
+import arrowUpRight from '../assets/editorial/icons/icon-arrow-up-right.svg?raw';
+import clock from '../assets/editorial/icons/icon-clock.svg?raw';
+import close from '../assets/editorial/icons/icon-close.svg?raw';
+import mapPin from '../assets/editorial/icons/icon-map-pin.svg?raw';
+import menu from '../assets/editorial/icons/icon-menu.svg?raw';
+import moonQuiet from '../assets/editorial/icons/icon-moon-quiet.svg?raw';
+import phone from '../assets/editorial/icons/icon-phone.svg?raw';
+import plus from '../assets/editorial/icons/icon-plus.svg?raw';
+import precisionArc from '../assets/editorial/icons/icon-precision-arc.svg?raw';
+import shieldCheck from '../assets/editorial/icons/icon-shield-check.svg?raw';
+import waveBalance from '../assets/editorial/icons/icon-wave-balance.svg?raw';
+import whatsapp from '../assets/editorial/icons/icon-whatsapp.svg?raw';
+
+const ICONS = {
+  monogram: monogramBenedecti,
+  'arrow-right': arrowRight,
+  'arrow-up-right': arrowUpRight,
+  clock,
+  close,
+  'map-pin': mapPin,
+  menu,
+  'moon-quiet': moonQuiet,
+  phone,
+  plus,
+  'precision-arc': precisionArc,
+  'shield-check': shieldCheck,
+  'wave-balance': waveBalance,
+  whatsapp,
+} as const;
+
+export type IconName = keyof typeof ICONS;
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 20, class: className = '' } = Astro.props;
+
+const rawSvg = ICONS[name];
+const styledSvg = rawSvg
+  .replace(/width="[^"]*"/, `width="${size}"`)
+  .replace(/height="[^"]*"/, `height="${size}"`)
+  .replace('<svg ', `<svg focusable="false" class="ben-icon ${className}" `);
+---
+
+<span class="ben-icon-wrap" aria-hidden="true" set:html={styledSvg} />
+
+<style>
+  .ben-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 0;
+  }
+
+  .ben-icon-wrap :global(svg) {
+    display: block;
+    flex-shrink: 0;
+  }
+</style>

@@ -1,0 +1,399 @@
+---
+import { Picture } from 'astro:assets';
+import drDouglasImg from '../assets/images/dr-douglas-benedecti.jpg';
+import drGuilhermeImg from '../assets/images/dr-guilherme-benedecti.jpg';
+import Icon from './Icon.astro';
+import { professionalsSection } from '../data/clinicContent';
+
+const portraits = {
+  'douglas-benedecti': {
+    src: drDouglasImg,
+    width: 505,
+    height: 673,
+    toneClass: 'gallery-mat__inner--light',
+  },
+  'guilherme-benedecti': {
+    src: drGuilhermeImg,
+    width: 316,
+    height: 422,
+    toneClass: 'gallery-mat__inner--dark',
+  },
+} as const;
+---
+
+<section
+  id="sobre"
+  class="professionals surface-mineral below-fold-section"
+  aria-labelledby="professionals-heading"
+>
+  <div class="container">
+    <div class="professionals__header reveal-on-scroll">
+      <p class="editorial-eyebrow section-eyebrow">{professionalsSection.eyebrow}</p>
+      <h2 id="professionals-heading" class="section-title">{professionalsSection.title}</h2>
+      <p class="section-lead">{professionalsSection.subtitle}</p>
+    </div>
+
+    <div class="professionals__list">
+      {
+        professionalsSection.doctors.map((doctor, index) => {
+          const portrait = portraits[doctor.id];
+          return (
+            <article
+              class:list={[
+                'doctor-card',
+                index === 1 && 'doctor-card--reverse',
+                'reveal-on-scroll',
+                index === 1 && 'reveal-delay-1',
+              ]}
+            >
+              <div class="doctor-card__portrait-col">
+                <figure class="doctor-portrait">
+                  <div class="gallery-mat doctor-portrait__mat">
+                    <div class:list={['gallery-mat__inner', portrait.toneClass]}>
+                      <Picture
+                        src={portrait.src}
+                        formats={['avif', 'webp']}
+                        widths={[296, portrait.width]}
+                        sizes="(max-width: 767px) 264px, 296px"
+                        alt={doctor.portraitAlt}
+                        width={portrait.width}
+                        height={portrait.height}
+                        loading="lazy"
+                        decoding="async"
+                        quality={82}
+                        class="gallery-mat__img"
+                      />
+                    </div>
+                  </div>
+                  <figcaption class="doctor-portrait__caption tabular-nums">
+                    <span>{doctor.croDisplay}</span>
+                    {doctor.isResponsibleDoctor && (
+                      <span class="doctor-portrait__rt">Responsável Técnico</span>
+                    )}
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="doctor-card__bio">
+                <div class="doctor-card__meta">
+                  <span class="editorial-eyebrow doctor-card__since tabular-nums">
+                    Desde {doctor.sinceYear}
+                  </span>
+                  <span class="doctor-card__cro tabular-nums">{doctor.croDisplay}</span>
+                </div>
+
+                <h3 class="doctor-card__name">{doctor.name}</h3>
+                <p class="doctor-card__role">{doctor.role}</p>
+                <p class="doctor-card__graduation">{doctor.graduation}</p>
+                <p class="doctor-card__summary">{doctor.summary}</p>
+
+                <ul class="doctor-highlights" aria-label={`Destaques de ${doctor.name}`}>
+                  {doctor.highlights.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+
+                <details class="doctor-details">
+                  <summary class="doctor-details__summary">
+                    <span>
+                      {doctor.publications.length > 0
+                        ? 'Trajetória acadêmica e publicações'
+                        : 'Trajetória acadêmica'}
+                    </span>
+                    <Icon name="plus" size={16} class="doctor-details__icon" />
+                  </summary>
+
+                  <div class="doctor-details__content">
+                    <h4 class="doctor-details__heading">Atuação acadêmica e hospitalar</h4>
+                    <ul class="doctor-details__list">
+                      {doctor.academicAppointments.map((entry) => (
+                        <li>{entry}</li>
+                      ))}
+                    </ul>
+
+                    {doctor.publications.length > 0 && (
+                      <>
+                        <h4 class="doctor-details__heading">Publicações selecionadas</h4>
+                        <ul class="doctor-details__list">
+                          {doctor.publications.map((pub) => (
+                            <li>{pub}</li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                  </div>
+                </details>
+
+                <div class="doctor-card__actions">
+                  <a
+                    class="btn-editorial-link"
+                    href={doctor.lattesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Currículo Lattes (CNPq)</span>
+                    <Icon name="arrow-up-right" size={15} />
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .professionals {
+    padding-block: var(--section-py);
+  }
+
+  .professionals__header {
+    max-width: 46rem;
+    margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+
+  .professionals__list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+
+  .doctor-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.75rem, 1.25rem + 1.5vw, 3rem);
+    padding-top: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+    border-top: 1px solid var(--border-subtle);
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .doctor-card {
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: clamp(2.5rem, 3.5vw, 4.5rem);
+    }
+
+    .doctor-card--reverse {
+      grid-template-columns: minmax(0, 1fr) 340px;
+    }
+
+    .doctor-card--reverse .doctor-card__portrait-col {
+      order: 2;
+    }
+
+    .doctor-card--reverse .doctor-card__bio {
+      order: 1;
+    }
+  }
+
+  .doctor-portrait {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  @media (min-width: 900px) {
+    .doctor-card--reverse .doctor-portrait {
+      align-items: flex-end;
+    }
+  }
+
+  /* Cap strictly at <= 296px inner photo width so 316×422 portrait is never upscaled */
+  .doctor-portrait__mat {
+    width: 100%;
+    max-width: 326px;
+  }
+
+  .doctor-portrait__mat :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .doctor-portrait__mat :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 16%;
+  }
+
+  .doctor-portrait__caption {
+    margin-top: 0.75rem;
+    width: 100%;
+    max-width: 326px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .doctor-portrait__rt {
+    color: var(--accent-bronze-text);
+  }
+
+  .doctor-card__bio {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 44rem;
+  }
+
+  .doctor-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .doctor-card__since {
+    color: var(--accent-bronze-text);
+  }
+
+  .doctor-card__cro {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--accent-primary);
+  }
+
+  .doctor-card__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 1.35rem + 1vw, 2.2rem);
+    font-weight: 400;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+  }
+
+  .doctor-card__role {
+    margin: 0.45rem 0 0;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-muted);
+    letter-spacing: 0.01em;
+  }
+
+  .doctor-card__graduation {
+    margin: 1.15rem 0 0;
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--ink-primary);
+  }
+
+  .doctor-card__summary {
+    margin: 0.85rem 0 0;
+    font-size: var(--text-body);
+    line-height: 1.68;
+    color: var(--ink-secondary);
+  }
+
+  .doctor-highlights {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .doctor-highlights {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .doctor-highlights li {
+    position: relative;
+    padding-left: 1rem;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--ink-primary);
+  }
+
+  .doctor-highlights li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 6px;
+    height: 1px;
+    background-color: var(--accent-bronze);
+  }
+
+  .doctor-details {
+    margin-top: 1.6rem;
+    width: 100%;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .doctor-details__summary {
+    list-style: none;
+    min-height: 48px;
+    padding-block: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-primary);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .doctor-details__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .doctor-details__summary :global(.doctor-details__icon) {
+    color: var(--accent-bronze-text);
+    transition: transform var(--dur-base) var(--ease-editorial);
+  }
+
+  .doctor-details[open] .doctor-details__summary :global(.doctor-details__icon) {
+    transform: rotate(45deg);
+  }
+
+  .doctor-details__content {
+    padding-bottom: 1.25rem;
+  }
+
+  .doctor-details__heading {
+    margin: 0.75rem 0 0.5rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    font-weight: 500;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .doctor-details__heading:first-child {
+    margin-top: 0.25rem;
+  }
+
+  .doctor-details__list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: var(--text-sm);
+    line-height: 1.56;
+    color: var(--ink-secondary);
+  }
+
+  .doctor-card__actions {
+    margin-top: 1.25rem;
+  }
+</style>

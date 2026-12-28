@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img" aria-label="Ortodontia Benedecti">
+  <rect width="64" height="64" rx="14" fill="#264338" />
+  <rect x="3" y="3" width="58" height="58" rx="11.5" fill="none" stroke="#C9AD86" stroke-width="0.9" opacity="0.45" />
+  <g transform="translate(10 10) scale(1.1)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 34V18C8 11.3726 13.3726 6 20 6C26.6274 6 32 11.3726 32 18V34" stroke="#F8F6F2" stroke-width="2.1" />
+    <path d="M13 34V19C13 15.134 16.134 12 20 12C23.866 12 27 15.134 27 19V34" stroke="#C9AD86" stroke-width="1.6" opacity="0.88" />
+    <line x1="6" y1="34" x2="34" y2="34" stroke="#F8F6F2" stroke-width="2.1" />
+    <line x1="20" y1="6" x2="20" y2="34" stroke="#C9AD86" stroke-width="1.2" opacity="0.58" />
+  </g>
+</svg>

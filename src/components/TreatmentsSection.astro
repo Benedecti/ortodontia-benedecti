@@ -1,0 +1,346 @@
+---
+import { Picture } from 'astro:assets';
+import precisionDetailImage from '../assets/editorial/orthodontic-precision-detail.png';
+import Icon from './Icon.astro';
+import { treatmentsSection } from '../data/clinicContent';
+---
+
+<section
+  id="tratamentos"
+  class="treatments surface-porcelain below-fold-section--tall"
+  aria-labelledby="treatments-heading"
+>
+  <div class="container">
+    <div class="treatments__header reveal-on-scroll">
+      <div>
+        <p class="editorial-eyebrow section-eyebrow">{treatmentsSection.eyebrow}</p>
+        <h2 id="treatments-heading" class="section-title">{treatmentsSection.title}</h2>
+      </div>
+
+      <div class="treatments__aside">
+        <p class="treatments__subtitle">{treatmentsSection.subtitle}</p>
+        <p class="treatments__disclaimer">{treatmentsSection.casesDisclaimer}</p>
+      </div>
+    </div>
+
+    <div class="treatments__grid">
+      {
+        treatmentsSection.items.map((item, index) => {
+          const isFeatured = index === 0;
+          const isProAid = item.id === 'sistema-pro-aid';
+          return (
+            <article
+              class:list={[
+                'treatment-card',
+                `treatment-card--span-${index + 1}`,
+                isFeatured && 'treatment-card--featured',
+                isProAid && 'treatment-card--authorial',
+                'reveal-on-scroll',
+                index % 3 === 1 && 'reveal-delay-1',
+                index % 3 === 2 && 'reveal-delay-2',
+              ]}
+            >
+              {isFeatured && (
+                <div class="treatment-card__media">
+                  <Picture
+                    src={precisionDetailImage}
+                    formats={['avif', 'webp']}
+                    widths={[480, 768, 1152]}
+                    sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), 44vw"
+                    alt="Alinhador ortodôntico transparente sobre pedra travertino ao lado de paquímetro em bronze fosco, simbolizando precisão clínica."
+                    width={1152}
+                    height={864}
+                    loading="lazy"
+                    decoding="async"
+                    quality={78}
+                    class="treatment-card__img"
+                  />
+                </div>
+              )}
+
+              <div class="treatment-card__body">
+                <div class="treatment-card__meta">
+                  <span class="editorial-numeral treatment-card__number">{item.number}</span>
+                  <span
+                    class:list={[
+                      'editorial-eyebrow treatment-card__category',
+                      isProAid && 'treatment-card__category--bronze',
+                    ]}
+                  >
+                    {item.category}
+                  </span>
+                </div>
+
+                <h3 class="treatment-card__title">{item.title}</h3>
+                <p class="treatment-card__summary">{item.cardSummary}</p>
+
+                <div class="treatment-card__footer">
+                  <button
+                    type="button"
+                    class="treatment-card__trigger"
+                    data-open-treatment={item.id}
+                    aria-haspopup="dialog"
+                    aria-controls="treatment-drawer"
+                  >
+                    <span>Ver detalhes clínicos</span>
+                    <Icon name="arrow-up-right" size={16} class="treatment-card__arrow" />
+                  </button>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .treatments {
+    padding-block: var(--section-py);
+  }
+
+  .treatments__header {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: end;
+    padding-bottom: clamp(2rem, 1.5rem + 1.5vw, 3.25rem);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  @media (min-width: 1024px) {
+    .treatments__header {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 3rem;
+    }
+  }
+
+  .treatments__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .treatments__subtitle {
+    margin: 0;
+    font-size: var(--text-lead);
+    line-height: 1.58;
+    color: var(--ink-secondary);
+  }
+
+  .treatments__disclaimer {
+    margin: 0;
+    padding-left: 0.9rem;
+    border-left: 1px solid var(--accent-bronze-hairline);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  .treatments__grid {
+    margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .treatments__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .treatments__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .treatment-card--span-1 {
+      grid-column: span 7;
+    }
+
+    .treatment-card--span-2 {
+      grid-column: span 5;
+    }
+
+    .treatment-card--span-3 {
+      grid-column: span 5;
+    }
+
+    .treatment-card--span-4 {
+      grid-column: span 7;
+    }
+
+    .treatment-card--span-5 {
+      grid-column: span 6;
+    }
+
+    .treatment-card--span-6 {
+      grid-column: span 6;
+    }
+  }
+
+  .treatment-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: border-color var(--dur-base) var(--ease-smooth);
+  }
+
+  .treatment-card--authorial {
+    border-left: 2px solid var(--accent-bronze);
+  }
+
+  .treatment-card:hover,
+  .treatment-card:focus-within {
+    border-color: var(--border-strong);
+  }
+
+  .treatment-card--authorial:hover,
+  .treatment-card--authorial:focus-within {
+    border-left-color: var(--accent-bronze);
+  }
+
+  .treatment-card__media {
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--bg-mineral);
+    border-bottom: 1px solid var(--border-subtle);
+    aspect-ratio: 16 / 10;
+  }
+
+  @media (min-width: 1024px) {
+    .treatment-card--featured {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .treatment-card--featured .treatment-card__media {
+      border-bottom: 0;
+      border-right: 1px solid var(--border-subtle);
+      aspect-ratio: auto;
+      min-height: 18rem;
+    }
+  }
+
+  .treatment-card__media :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .treatment-card__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% 50%;
+    transition: transform var(--dur-slow) var(--ease-editorial);
+  }
+
+  .treatment-card:hover .treatment-card__media :global(img) {
+    transform: scale(1.025);
+  }
+
+  .treatment-card__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+  }
+
+  .treatment-card__meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .treatment-card__number {
+    font-size: clamp(1.5rem, 1.3rem + 0.7vw, 2.1rem);
+  }
+
+  .treatment-card__category {
+    text-align: right;
+  }
+
+  .treatment-card__category--bronze {
+    color: var(--accent-bronze-text);
+  }
+
+  .treatment-card__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 400;
+    line-height: 1.26;
+    letter-spacing: var(--tracking-subheading);
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
+
+  .treatment-card__summary {
+    margin: 0.85rem 0 0;
+    font-size: 0.96rem;
+    line-height: 1.64;
+    color: var(--ink-secondary);
+    max-width: 56ch;
+  }
+
+  .treatment-card__footer {
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+
+  .treatment-card__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  /* Expanded hit area covering the full card cleanly while preserving <h3> semantics */
+  .treatment-card__trigger::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .treatment-card__trigger:focus-visible {
+    outline: none;
+  }
+
+  .treatment-card__trigger:focus-visible::after {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: -3px;
+    border-radius: var(--radius-sm);
+  }
+
+  .treatment-card__trigger :global(.treatment-card__arrow) {
+    transition: transform var(--dur-fast) var(--ease-editorial);
+  }
+
+  .treatment-card:hover .treatment-card__trigger :global(.treatment-card__arrow),
+  .treatment-card__trigger:focus-visible :global(.treatment-card__arrow) {
+    transform: translate3d(2px, -2px, 0);
+  }
+</style>

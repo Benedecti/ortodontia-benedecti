@@ -1,0 +1,281 @@
+---
+import Icon from './Icon.astro';
+import {
+  buildWhatsappUrl,
+  clinicContact,
+  clinicName,
+  clinicOfficialGoogleName,
+  contactSection,
+  navigationLinks,
+  professionalsSection,
+  responsibleDoctor,
+  socialLinks,
+  whatsappMessages,
+} from '../data/clinicContent';
+
+const navItems = [{ label: 'Início', href: '#inicio' }, ...navigationLinks];
+const youtubeLink = socialLinks.find((item) => item.id === 'youtube');
+const secondDoctor = professionalsSection.doctors[1];
+const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
+---
+
+<footer class="site-footer surface-mineral below-fold-section--compact">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__col footer__brand-col">
+        <a class="footer-brand" href="#inicio" aria-label={`${clinicName} — voltar ao topo`}>
+          <Icon name="monogram" size={30} class="footer-brand__monogram" />
+          <span class="footer-brand__name">{clinicName}</span>
+        </a>
+        <p class="footer__tagline">{contactSection.footer.tagline}</p>
+      </div>
+
+      <div class="footer__col">
+        <h2 class="footer__heading">Navegação</h2>
+        <ul class="footer__links">
+          {
+            navItems.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h2 class="footer__heading">Endereço & Contato</h2>
+        <p class="footer__text tabular-nums">
+          {clinicOfficialGoogleName}
+          <br />
+          {clinicContact.address.street}, {clinicContact.address.complement}
+          <br />
+          {clinicContact.address.neighborhood}, {clinicContact.address.city} -{' '}
+          {clinicContact.address.state} · CEP {clinicContact.address.postalCode}
+        </p>
+        <p class="footer__text tabular-nums">
+          Tel: <a href={clinicContact.phoneHref}>{clinicContact.phoneDisplay}</a>
+          <br />
+          WhatsApp:{' '}
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {clinicContact.whatsappDisplay}
+          </a>
+          <br />
+          {clinicContact.hours.display}
+        </p>
+        {
+          youtubeLink && (
+            <p class="footer__text">
+              <a
+                class="footer__ext"
+                href={youtubeLink.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                YouTube {youtubeLink.handle}
+                <Icon name="arrow-up-right" size={14} />
+              </a>
+            </p>
+          )
+        }
+      </div>
+
+      <div class="footer__col footer__ethics-col">
+        <h2 class="footer__heading">Responsabilidade Técnica</h2>
+        <p class="footer__rt tabular-nums">
+          <strong>Responsável Técnico:</strong>
+          <br />
+          {responsibleDoctor.name} · <span class="footer__cro">{responsibleDoctor.cro}</span>
+        </p>
+        {
+          secondDoctor && (
+            <p class="footer__rt footer__rt--secondary tabular-nums">
+              {secondDoctor.name}
+              <br />
+              <span class="footer__cro">{secondDoctor.croDisplay}</span>
+            </p>
+          )
+        }
+        <p class="footer__notice">{contactSection.footer.ethicalNotice}</p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copyright tabular-nums">
+        © {contactSection.footer.copyrightYear} {clinicOfficialGoogleName}. Todos os direitos
+        reservados.
+      </p>
+      <p class="footer__lgpd">
+        Privacidade e LGPD: não utilizamos cookies de rastreamento publicitário neste site.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border-subtle);
+    padding-block: clamp(3rem, 2.4rem + 2vw, 4.5rem) clamp(2rem, 1.5rem + 1vw, 2.75rem);
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem 3rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer__grid {
+      grid-template-columns: 1.35fr 0.75fr 1.2fr 1.2fr;
+      gap: 2.5rem;
+    }
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--ink-primary);
+    text-decoration: none;
+  }
+
+  .footer-brand :global(.footer-brand__monogram) {
+    color: var(--accent-primary);
+  }
+
+  .footer-brand__name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  .footer__tagline {
+    margin: 1rem 0 0;
+    max-width: 30ch;
+    font-size: var(--text-sm);
+    line-height: 1.62;
+    color: var(--ink-secondary);
+  }
+
+  .footer__heading {
+    margin: 0 0 1rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    font-weight: 500;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .footer__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    font-size: var(--text-sm);
+    color: var(--ink-primary);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-smooth);
+  }
+
+  .footer__links a:hover {
+    color: var(--accent-primary);
+  }
+
+  .footer__text {
+    margin: 0 0 0.85rem;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+
+  .footer__text:last-child {
+    margin-bottom: 0;
+  }
+
+  .footer__text a {
+    color: var(--ink-primary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .footer__text a:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+
+  .footer__ext {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .footer__rt {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.58;
+    color: var(--ink-primary);
+  }
+
+  .footer__rt--secondary {
+    margin-top: 0.5rem;
+    color: var(--ink-secondary);
+  }
+
+  .footer__cro {
+    white-space: nowrap;
+  }
+
+  .footer__notice {
+    margin: 0.9rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.56;
+    color: var(--ink-muted);
+  }
+
+  .footer__bottom {
+    margin-top: 2.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer__bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+  }
+
+  .footer__copyright,
+  .footer__lgpd {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    line-height: 1.48;
+  }
+</style>

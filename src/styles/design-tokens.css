@@ -1,0 +1,602 @@
+/* ==========================================================================
+   Clínica de Ortodontia Benedecti — Design Tokens & Utilitários Editoriais
+   Direção: Quiet Luxury Clinical Boutique (Boqueirão — Santos, SP)
+   Tipografia self-hosted na Fase 2:
+     - @fontsource-variable/newsreader
+     - @fontsource-variable/plus-jakarta-sans
+   Nota: zero CDN externo, zero sombras pesadas, zero gradientes de texto.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Superfícies & Canvas
+     ------------------------------------------------------------------------ */
+  --bg-porcelain: #F8F6F2;           /* Canvas principal off-white/porcelana quente */
+  --bg-mineral: #EFECE6;             /* Pedra mineral suave para alternância sutil */
+  --bg-surface: #FFFFFF;             /* Superfície limpa para cards e drawers */
+  --bg-surface-warm: #FCFAF7;        /* Superfície sutil para inputs em foco / hover */
+  --bg-obsidian: #181C1B;            /* Faixa editorial única de autoridade em alto contraste */
+  --bg-obsidian-elevated: #212625;   /* Cards ou divisões sutis sobre obsidian */
+  --bg-header-glass: rgba(248, 246, 242, 0.88); /* Sticky header translúcido refinado */
+  --bg-scrim: rgba(24, 28, 27, 0.44);/* Backdrop do drawer <dialog> e menu mobile */
+
+  /* ------------------------------------------------------------------------
+     2. Tintas (Contrastes verificados WCAG 2.1 AA/AAA)
+     Porcelain (#F8F6F2): primary 15.39:1 | secondary 8.53:1 | muted 5.98:1
+     Mineral   (#EFECE6): primary 14.09:1 | secondary 7.81:1 | muted 5.48:1
+     Surface   (#FFFFFF): primary 16.61:1 | secondary 9.21:1 | muted 6.46:1
+     Obsidian  (#181C1B): on-dark 15.94:1 | secondary 11.99:1 | muted 9.10:1
+     ------------------------------------------------------------------------ */
+  --ink-primary: #1C1F1E;
+  --ink-secondary: #434946;
+  --ink-muted: #59605C;
+  --ink-on-dark: #F8F6F2;
+  --ink-on-dark-secondary: #D6D8D5;
+  --ink-on-dark-muted: #B8BEB9;
+
+  /* ------------------------------------------------------------------------
+     3. Acentos de Marca (Verde-Sálvia/Eucalipto Profundo + Bronze Fosco)
+     ------------------------------------------------------------------------ */
+  --accent-primary: #264338;          /* 10.02:1 vs porcelain | 10.02:1 texto claro */
+  --accent-primary-hover: #1B3129;    /* 12.82:1 vs #F8F6F2 */
+  --accent-primary-soft: rgba(38, 67, 56, 0.07);
+  --accent-sage-on-dark: #A8C1B6;     /* 8.98:1 sobre obsidian */
+
+  /* Bronze/champanhe fosco para numerais grandes (01-08), progress bar 2px e filetes */
+  --accent-bronze: #8C6D46;           /* 4.78:1 white | 4.43:1 porcelain (Large/UI) | 4.06:1 mineral */
+  /* Variante acessível para texto pequeno em bronze sobre fundos claros */
+  --accent-bronze-text: #755834;      /* 6.08:1 porcelain | 5.56:1 mineral | 6.56:1 white */
+  /* Variante champanhe para texto/numerais sobre obsidian */
+  --accent-bronze-on-dark: #C9AD86;   /* 8.03:1 sobre obsidian */
+  --accent-bronze-hairline: rgba(140, 109, 70, 0.28);
+
+  /* Estados semânticos sóbrios (formulário & feedback ético) */
+  --status-success: #244A39;          /* 9.94:1 sobre surface */
+  --status-success-bg: rgba(36, 74, 57, 0.08);
+  --status-error: #7D2E28;            /* 9.16:1 sobre surface */
+  --status-error-bg: rgba(125, 46, 40, 0.07);
+
+  /* ------------------------------------------------------------------------
+     4. Bordas Hairline & Sombras Arquitetônicas Discretas
+     ------------------------------------------------------------------------ */
+  --border-subtle: rgba(28, 31, 30, 0.10);      /* ~#E2E1DD sobre porcelain */
+  --border-strong: rgba(28, 31, 30, 0.20);      /* ~#CCCBC8 sobre porcelain */
+  --border-on-dark: rgba(248, 246, 242, 0.14);
+  --border-focus: var(--accent-primary);
+
+  /* Sombras ultra-contidas apenas para elementos sobrepostos (header, drawer, FAB) */
+  --shadow-hairline: 0 0 0 1px var(--border-subtle);
+  --shadow-float: 0 10px 28px -12px rgba(24, 28, 27, 0.18), 0 0 0 1px rgba(28, 31, 30, 0.06);
+  --shadow-drawer: -20px 0 60px -24px rgba(24, 28, 27, 0.26);
+
+  /* ------------------------------------------------------------------------
+     5. Tipografia Editorial
+     ------------------------------------------------------------------------ */
+  --font-display: 'Newsreader Variable', 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Escala fluida (clamp) calibrada entre 375px e 1440px */
+  --text-display: clamp(2.35rem, 1.55rem + 3.0vw, 4.15rem);   /* ~37.6px → 66.4px (Hero H1) */
+  --text-h2: clamp(1.85rem, 1.35rem + 1.8vw, 3.0rem);         /* ~29.6px → 48px (Seções) */
+  --text-h3: clamp(1.3rem, 1.12rem + 0.65vw, 1.65rem);        /* ~20.8px → 26.4px (Cards/Doutores) */
+  --text-h4: clamp(1.0625rem, 1.0rem + 0.25vw, 1.2rem);       /* ~17px → 19.2px (Subtítulos) */
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);   /* ~17px → 20px (Lead editorial) */
+  --text-body: clamp(0.95rem, 0.92rem + 0.12vw, 1.03125rem);  /* ~15.2px → 16.5px (Corpo) */
+  --text-sm: 0.875rem;                                        /* 14px (Meta, labels, rodapé) */
+  --text-eyebrow: 0.75rem;                                    /* 12px (Rótulos técnicos uppercase) */
+  --text-micro: 0.6875rem;                                    /* 11px (Apenas notas legais/CRO secundário) */
+  --text-numeral: clamp(1.75rem, 1.45rem + 1.1vw, 2.5rem);    /* Numerais editoriais 01–08 */
+
+  /* Tracking & Line-height */
+  --leading-display: 1.06;
+  --leading-heading: 1.16;
+  --leading-subheading: 1.30;
+  --leading-body: 1.68;
+  --leading-compact: 1.45;
+
+  --tracking-display: -0.024em;
+  --tracking-heading: -0.02em;
+  --tracking-subheading: -0.012em;
+  --tracking-body: 0em;
+  --tracking-eyebrow: 0.14em;
+  --tracking-nav: 0.02em;
+
+  --measure-prose: 62ch;
+  --measure-lead: 52ch;
+  --measure-heading: 22ch;
+
+  /* ------------------------------------------------------------------------
+     6. Espaçamento Arquitetônico & Grid Responsivo
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;   /*  4px */
+  --space-2: 0.5rem;    /*  8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.5rem;    /* 24px */
+  --space-6: 2rem;      /* 32px */
+  --space-7: 2.5rem;    /* 40px */
+  --space-8: 3rem;      /* 48px */
+  --space-9: 4rem;      /* 64px */
+  --space-10: 5rem;     /* 80px */
+  --space-11: 6.5rem;   /* 104px */
+  --space-12: 8rem;     /* 128px */
+
+  /* Respiro vertical generoso entre seções */
+  --section-py: clamp(4.25rem, 3.2rem + 4.2vw, 7.75rem);      /* 68px → 124px */
+  --section-py-compact: clamp(3rem, 2.3rem + 2.6vw, 5rem);    /* 48px → 80px */
+
+  /* Layout */
+  --container-max: 80rem;        /* 1280px */
+  --container-wide: 88rem;       /* 1408px (Hero & faixas full-bleed controladas) */
+  --container-narrow: 54rem;     /* 864px (FAQ, leitura editorial) */
+  --gutter: clamp(1.25rem, 0.85rem + 2.0vw, 3rem);            /* 20px → 48px */
+  --grid-gap: clamp(1.25rem, 1rem + 1.25vw, 2.5rem);          /* 20px → 40px */
+  --header-height: 4.75rem;      /* 76px desktop */
+  --header-height-mobile: 4rem;  /* 64px mobile */
+
+  /* ------------------------------------------------------------------------
+     7. Raios Arquitetônicos Contidos
+     ------------------------------------------------------------------------ */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-full: 9999px;         /* Reservado a ícones circulares/botão WhatsApp discreto */
+
+  /* ------------------------------------------------------------------------
+     8. Camadas (z-index)
+     ------------------------------------------------------------------------ */
+  --z-base: 0;
+  --z-content: 1;
+  --z-sticky: 20;
+  --z-header: 40;
+  --z-progress: 50;
+  --z-fab: 60;
+  --z-drawer-backdrop: 80;
+  --z-drawer: 90;
+  --z-skip-link: 100;
+
+  /* ------------------------------------------------------------------------
+     9. Curvas de Transição & Durações (Orçamento 60fps: apenas transform/opacity)
+     ------------------------------------------------------------------------ */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-quint: cubic-bezier(0.19, 1, 0.22, 1);
+
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 640ms;
+  --dur-drawer: 420ms;
+  --dur-reveal: 720ms;
+}
+
+/* ==========================================================================
+   Reset Editorial Seguro & Base Tipográfica
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-porcelain);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: var(--leading-body);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: calc(var(--header-height-mobile) + 0.75rem);
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-porcelain);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  overflow-x: clip; /* clip preserva position: sticky sem criar scroll container */
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Foco visível acessível (nunca remover outline sem substituição equivalente) */
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+.surface-obsidian :focus-visible {
+  outline-color: var(--accent-bronze-on-dark);
+}
+
+/* ==========================================================================
+   Utilitários Tipográficos & Editoriais
+   ========================================================================== */
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: var(--tracking-heading);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.editorial-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+
+.surface-obsidian .editorial-eyebrow {
+  color: var(--ink-on-dark-muted);
+}
+
+.editorial-numeral {
+  font-family: var(--font-display);
+  font-size: var(--text-numeral);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--accent-bronze);
+}
+
+.surface-obsidian .editorial-numeral {
+  color: var(--accent-bronze-on-dark);
+}
+
+.hairline-rule {
+  height: 1px;
+  width: 100%;
+  border: 0;
+  margin: 0;
+  background-color: var(--border-subtle);
+}
+
+.surface-obsidian .hairline-rule {
+  background-color: var(--border-on-dark);
+}
+
+.hairline-rule--bronze {
+  background-color: var(--accent-bronze-hairline);
+}
+
+/* Skip link para navegação por teclado */
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-skip-link);
+  padding: var(--space-3) var(--space-5);
+  background-color: var(--accent-primary);
+  color: var(--ink-on-dark);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius-xs);
+  transform: translateY(-160%);
+  transition: transform var(--dur-fast) var(--ease-editorial);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Contêineres */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--wide {
+  max-width: var(--container-wide);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+/* Superfícies semânticas */
+.surface-porcelain {
+  background-color: var(--bg-porcelain);
+  color: var(--ink-primary);
+}
+
+.surface-mineral {
+  background-color: var(--bg-mineral);
+  color: var(--ink-primary);
+}
+
+.surface-obsidian {
+  background-color: var(--bg-obsidian);
+  color: var(--ink-on-dark);
+}
+
+/* ==========================================================================
+   Utilitários de Movimento 60fps & Performance (GPU-only: transform / opacity)
+   ========================================================================== */
+
+/* 1. Barra de progresso de leitura no topo (2px bronze fosco) */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: var(--z-progress);
+  pointer-events: none;
+  background-color: transparent;
+}
+
+.reading-progress__bar {
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent-bronze);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll-progress, 0));
+  will-change: transform;
+}
+
+/* Progressivo via scroll-driven animations nativas onde suportado (fallback JS leve) */
+@supports (animation-timeline: scroll()) {
+  .reading-progress__bar--css {
+    animation: ben-reading-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes ben-reading-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* 2. Reveal suave no scroll
+   Nota: aplicar classe .js-motion no <html> via script inline mínimo para
+   garantir visibilidade total quando JavaScript estiver indisponível. */
+.js-motion .reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity var(--dur-reveal) var(--ease-editorial),
+    transform var(--dur-reveal) var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-motion .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Micro-variação de atraso para grades editoriais */
+.reveal-delay-1 { --reveal-delay: 80ms; }
+.reveal-delay-2 { --reveal-delay: 160ms; }
+.reveal-delay-3 { --reveal-delay: 240ms; }
+
+/* 3. Parallax sutil GPU-accelerated em imagens arquitetônicas */
+.parallax-frame {
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-mineral);
+}
+
+.parallax-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(var(--parallax-scale, 1));
+  will-change: transform;
+  transition: transform 140ms linear;
+}
+
+/* 4. Otimização de renderização abaixo da dobra (zero CLS com intrinsic-size realista) */
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+.below-fold-section--compact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+.below-fold-section--tall {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1080px;
+}
+
+/* 5. Side-Drawer nativo <dialog> (tratamentos / detalhes clínicos) */
+.drawer-dialog {
+  margin: 0 0 0 auto;
+  padding: 0;
+  width: min(100vw, 36rem);
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  border-left: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-drawer);
+  transform: translate3d(100%, 0, 0);
+  opacity: 0;
+  transition:
+    transform var(--dur-drawer) var(--ease-editorial),
+    opacity var(--dur-base) var(--ease-smooth),
+    display var(--dur-drawer) allow-discrete,
+    overlay var(--dur-drawer) allow-discrete;
+}
+
+.drawer-dialog[open] {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+@starting-style {
+  .drawer-dialog[open] {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.drawer-dialog::backdrop {
+  background-color: var(--bg-scrim);
+  opacity: 0;
+  transition:
+    opacity var(--dur-base) var(--ease-smooth),
+    display var(--dur-base) allow-discrete,
+    overlay var(--dur-base) allow-discrete;
+}
+
+.drawer-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .drawer-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* 6. Navegação ativa (Scrollspy) — filete inferior bronze sutil */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0.35rem;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: var(--tracking-nav);
+  color: var(--ink-secondary);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-smooth);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--accent-bronze);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--dur-base) var(--ease-editorial);
+}
+
+.nav-link:hover,
+.nav-link[aria-current="true"] {
+  color: var(--ink-primary);
+}
+
+.nav-link[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+/* 7. Acordeão FAQ suave sem animação de layout cara (grid-template-rows) */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-base) var(--ease-editorial);
+}
+
+.accordion-item[data-open="true"] .accordion-panel {
+  grid-template-rows: 1fr;
+}
+
+.accordion-panel__inner {
+  overflow: hidden;
+}
+
+.accordion-icon {
+  transition: transform var(--dur-base) var(--ease-editorial);
+}
+
+.accordion-item[data-open="true"] .accordion-icon {
+  transform: rotate(45deg);
+}
+
+/* 8. Acessibilidade de Movimento Reduzido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js-motion .reveal-on-scroll,
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .parallax-media {
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .reading-progress__bar--css {
+    animation: none !important;
+  }
+
+  .drawer-dialog,
+  .drawer-dialog::backdrop {
+    transition: none !important;
+  }
+}

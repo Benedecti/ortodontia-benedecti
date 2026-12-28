@@ -1,0 +1,222 @@
+---
+import Icon from './Icon.astro';
+import { faqSection } from '../data/clinicContent';
+---
+
+<section
+  id="duvidas"
+  class="faq surface-porcelain below-fold-section"
+  aria-labelledby="faq-heading"
+>
+  <div class="container container--narrow">
+    <div class="faq__header reveal-on-scroll">
+      <p class="editorial-eyebrow section-eyebrow">{faqSection.eyebrow}</p>
+      <h2 id="faq-heading" class="section-title">{faqSection.title}</h2>
+      <p class="section-lead">{faqSection.subtitle}</p>
+    </div>
+
+    <div
+      class="faq__filters reveal-on-scroll"
+      role="group"
+      aria-label="Filtrar dúvidas por categoria"
+    >
+      {
+        faqSection.categories.map((category, index) => (
+          <button
+            type="button"
+            class="faq-filter"
+            data-faq-filter={category}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            {category}
+          </button>
+        ))
+      }
+    </div>
+
+    <p class="sr-only" aria-live="polite" data-faq-status>
+      Exibindo {faqSection.items.length} perguntas frequentes.
+    </p>
+
+    <div class="faq__list reveal-on-scroll reveal-delay-1">
+      {
+        faqSection.items.map((item, idx) => (
+          <div class="accordion-item" data-faq-item data-category={item.category} data-open={idx === 0 ? 'true' : 'false'}>
+            <h3 class="accordion-heading">
+              <button
+                type="button"
+                class="accordion-trigger"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+                aria-controls={`faq-panel-${item.id}`}
+                id={`faq-trigger-${item.id}`}
+                data-faq-trigger
+              >
+                <span class="accordion-question">{item.question}</span>
+                <span class="accordion-icon" aria-hidden="true">
+                  <Icon name="plus" size={20} />
+                </span>
+              </button>
+            </h3>
+            <div
+              class="accordion-panel"
+              id={`faq-panel-${item.id}`}
+              role="region"
+              aria-labelledby={`faq-trigger-${item.id}`}
+            >
+              <div class="accordion-panel__inner">
+                <p class="accordion-answer">{item.answer}</p>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const faqItems = Array.from(document.querySelectorAll<HTMLElement>('[data-faq-item]'));
+  const faqTriggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-faq-trigger]'));
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-faq-filter]'));
+  const statusEl = document.querySelector<HTMLElement>('[data-faq-status]');
+
+  for (const trigger of faqTriggers) {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest<HTMLElement>('[data-faq-item]');
+      if (!item) return;
+      const isOpen = item.dataset.open === 'true';
+      const next = !isOpen;
+      item.dataset.open = String(next);
+      trigger.setAttribute('aria-expanded', String(next));
+    });
+  }
+
+  for (const btn of filterBtns) {
+    btn.addEventListener('click', () => {
+      const category = btn.dataset.faqFilter ?? 'Todas';
+      for (const other of filterBtns) {
+        other.setAttribute('aria-pressed', String(other === btn));
+      }
+
+      let visibleCount = 0;
+      for (const item of faqItems) {
+        const matches = category === 'Todas' || item.dataset.category === category;
+        item.hidden = !matches;
+        if (matches) visibleCount += 1;
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `Exibindo ${visibleCount} ${visibleCount === 1 ? 'pergunta' : 'perguntas'} na categoria ${category}.`;
+      }
+    });
+  }
+</script>
+
+<style>
+  .faq {
+    padding-block: var(--section-py);
+  }
+
+  .faq__header {
+    margin-bottom: 2rem;
+  }
+
+  .faq__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.55rem;
+    margin-bottom: 2rem;
+  }
+
+  .faq-filter {
+    min-height: 40px;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    background-color: transparent;
+    color: var(--ink-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast) var(--ease-smooth),
+      background-color var(--dur-fast) var(--ease-smooth),
+      color var(--dur-fast) var(--ease-smooth);
+  }
+
+  .faq-filter:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+  }
+
+  .faq-filter[aria-pressed='true'] {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--ink-on-dark);
+  }
+
+  .faq__list {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .accordion-item {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .accordion-item[hidden] {
+    display: none;
+  }
+
+  .accordion-heading {
+    margin: 0;
+  }
+
+  .accordion-trigger {
+    width: 100%;
+    min-height: 60px;
+    padding: 1.2rem 0;
+    border: 0;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink-primary);
+  }
+
+  .accordion-question {
+    font-family: var(--font-display);
+    font-size: clamp(1.12rem, 1.02rem + 0.35vw, 1.32rem);
+    font-weight: 400;
+    line-height: 1.34;
+    letter-spacing: -0.01em;
+    transition: color var(--dur-fast) var(--ease-smooth);
+  }
+
+  .accordion-trigger:hover .accordion-question {
+    color: var(--accent-primary);
+  }
+
+  .accordion-icon {
+    color: var(--accent-bronze-text);
+    flex-shrink: 0;
+  }
+
+  .accordion-answer {
+    margin: 0;
+    padding: 0 2.5rem 1.4rem 0;
+    max-width: 68ch;
+    font-size: 0.96rem;
+    line-height: 1.68;
+    color: var(--ink-secondary);
+  }
+
+  @media (max-width: 639px) {
+    .accordion-answer {
+      padding-right: 0;
+    }
+  }
+</style>

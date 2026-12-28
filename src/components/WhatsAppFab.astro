@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import { buildWhatsappUrl, whatsappMessages } from '../data/clinicContent';
+
+const href = buildWhatsappUrl(whatsappMessages.general);
+---
+
+<a
+  class="whatsapp-fab"
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Falar com a Clínica Benedecti no WhatsApp"
+>
+  <Icon name="whatsapp" size={22} />
+</a>
+
+<style>
+  .whatsapp-fab {
+    position: fixed;
+    right: clamp(1rem, 2vw, 1.75rem);
+    bottom: calc(clamp(1rem, 2vw, 1.75rem) + env(safe-area-inset-bottom));
+    z-index: var(--z-fab);
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-full);
+    background-color: var(--accent-primary);
+    color: var(--ink-on-dark);
+    box-shadow: var(--shadow-float);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition:
+      background-color var(--dur-fast) var(--ease-smooth),
+      transform var(--dur-fast) var(--ease-editorial),
+      opacity var(--dur-fast) var(--ease-smooth);
+  }
+
+  .whatsapp-fab:hover {
+    background-color: var(--accent-primary-hover);
+    transform: scale(1.03);
+  }
+
+  .whatsapp-fab:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 4px;
+  }
+</style>

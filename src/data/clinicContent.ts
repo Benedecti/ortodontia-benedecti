@@ -1,0 +1,1171 @@
+/**
+ * Conteúdo editorial, dados institucionais e copywriting clínico (CFO-compliant)
+ * da Clínica de Ortodontia Benedecti — Santos/SP.
+ *
+ * Fontes verificadas na migração (28/12/2026):
+ * - 22 URLs extraídas de https://www.ortodontiabenedecti.com.br/
+ * - Google Perfil da Empresa (Clínica de Odontologia Benedecti, Boqueirão, Santos - SP)
+ * - API oEmbed do YouTube (@benedecti e @invisalignbrasil)
+ *
+ * Compliance ético (Resoluções CFO 118/2012 e 196/2019):
+ * - CRO-SP confirmados exibidos explicitamente; nenhum registro/EPAO inventado.
+ * - Sem promessas garantidas de resultado, preços, descontos ou sensacionalismo.
+ * - Sem fotos clínicas intraorais de "antes e depois" na landing page boutique;
+ *   os casos reais de /casos-antes-e-depois foram convertidos em descrições educacionais.
+ * - Nenhum depoimento fictício: reputação baseada exclusivamente em dados verificados.
+ */
+
+export interface DoctorProfile {
+  id: 'douglas-benedecti' | 'guilherme-benedecti';
+  name: string;
+  shortName: string;
+  croDisplay: string;
+  croNumber: string;
+  isResponsibleDoctor: boolean;
+  role: string;
+  sinceYear: number;
+  graduation: string;
+  summary: string;
+  highlights: string[];
+  academicAppointments: string[];
+  publications: string[];
+  lattesUrl: string;
+  portraitArchiveFilename: string;
+  portraitNaturalWidth: number;
+  portraitNaturalHeight: number;
+  portraitAlt: string;
+  portraitNote: string;
+  /** Nota de revisão para o cliente antes do lançamento definitivo */
+  verificationNote?: string;
+}
+
+export interface TreatedCaseSummary {
+  title: string;
+  classification: string;
+  approach: string;
+  note?: string;
+}
+
+export interface RelatedVideo {
+  youtubeId: string;
+  title: string;
+  channel: string;
+  url: string;
+  isAuthorial: boolean;
+}
+
+export interface TreatmentItem {
+  id:
+    | 'alinhadores-invisalign'
+    | 'aparelhos-esteticos-lingual'
+    | 'sistema-pro-aid'
+    | 'ortodontia-interceptativa-cirurgica'
+    | 'atm-dtm-bruxismo'
+    | 'odontologia-do-sono';
+  number: string;
+  category: string;
+  title: string;
+  shortTitle: string;
+  cardSummary: string;
+  editorialImageKey:
+    | 'orthodontic-precision-detail'
+    | 'clinical-suite-minimal'
+    | 'hero-clinic-architecture';
+  fullDescription: string[];
+  indications: string[];
+  clinicalBenefits: string[];
+  treatedCases: TreatedCaseSummary[];
+  /** Nota educacional complementar (ex.: uso diário de alinhadores ou higiene do sono) */
+  clinicalGuidance?: {
+    title: string;
+    items: string[];
+  };
+  relatedVideos?: RelatedVideo[];
+  whatsappMessage: string;
+}
+
+export interface PillarItem {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface JourneyStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface DtmSymptomItem {
+  id: string;
+  group: 'articulares' | 'dor-e-musculatura' | 'habitos-e-bruxismo';
+  label: string;
+  explanation: string;
+}
+
+export interface EpworthItem {
+  id: string;
+  situation: string;
+}
+
+export interface EpworthScaleOption {
+  score: 0 | 1 | 2 | 3;
+  label: string;
+  shortLabel: string;
+}
+
+export interface EpworthInterpretationBand {
+  min: number;
+  max: number;
+  title: string;
+  guidance: string;
+}
+
+export type FaqCategory =
+  | 'Primeira Consulta'
+  | 'Ortodontia & Aparelhos'
+  | 'Sistema PRO-AID'
+  | 'DTM & Bruxismo'
+  | 'Ronco & Apneia'
+  | 'Localização & Atendimento';
+
+export interface FaqItem {
+  id: string;
+  category: FaqCategory;
+  question: string;
+  answer: string;
+}
+
+export interface RedirectEntry {
+  from: string;
+  to: string;
+  priority: 'alta' | 'media' | 'baixa';
+}
+
+export interface SocialLink {
+  id: string;
+  label: string;
+  url: string;
+  handle: string;
+  verified: boolean;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Metadados Globais & Constantes Institucionais                              */
+/* -------------------------------------------------------------------------- */
+
+export const siteUrl = 'https://www.ortodontiabenedecti.com.br';
+export const clinicName = 'Ortodontia Benedecti';
+export const clinicOfficialGoogleName = 'Clínica de Odontologia Benedecti';
+
+export const clinicRegistration = {
+  /** Nenhum registro EPAO/CL foi localizado no site Wix ou em fontes públicas — confirmar com o cliente. */
+  epaoOrClNumber: null as string | null,
+  epaoNeedsConfirmation: true,
+  cfoComplianceNote:
+    'Responsável Técnico sugerido conforme histórico clínico e registro mais antigo; confirmar formalmente junto ao CRO-SP.',
+} as const;
+
+export const responsibleDoctor = {
+  name: 'Dr. Douglas Benedecti',
+  cro: 'CRO-SP 22.747',
+  croShort: '22.747',
+  role: 'Cirurgião-Dentista · Ortodontia, Ortopedia Funcional e Dor Orofacial / DTM',
+} as const;
+
+export const clinicContact = {
+  phoneDisplay: '(13) 3232-1720',
+  phoneHref: 'tel:+551332321720',
+  phoneE164: '+55 13 3232-1720',
+  whatsappDisplay: '(13) 99157-5748',
+  whatsappNumber: '5513991575748',
+  whatsappBaseUrl: 'https://wa.me/5513991575748',
+  /** Nenhum endereço de e-mail constava nas 22 páginas Wix — confirmar com o cliente. */
+  email: null as string | null,
+  emailNeedsConfirmation: true,
+  address: {
+    street: 'Av. Conselheiro Nébias, 580',
+    complement: 'Conjunto 21',
+    neighborhood: 'Boqueirão',
+    city: 'Santos',
+    state: 'SP',
+    postalCode: '11045-002',
+    country: 'BR',
+    fullFormatted: 'Av. Conselheiro Nébias, 580, cj. 21 — Boqueirão, Santos - SP, CEP 11045-002',
+    shortFormatted: 'Av. Conselheiro Nébias, 580, cj. 21 · Boqueirão, Santos - SP',
+    latitude: -23.9593194,
+    longitude: -46.3232617,
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica%20de%20Odontologia%20Benedecti%20Av.%20Conselheiro%20N%C3%A9bias%20580%20Santos%20SP',
+    googleMapsDirectionsUrl:
+      'https://www.google.com/maps/dir/?api=1&destination=-23.9593194,-46.3232617',
+  },
+  hours: {
+    display: 'Segunda a sexta, das 9h às 18h',
+    weekendDisplay: 'Sábado e domingo: fechado',
+    legacyWixNote:
+      'O Google Perfil da Empresa registra segunda a sexta das 9h às 18h. A página /contato antiga do Wix registrava "2a à 6a das 8am às 12am / 14h às 18h" (provável erro de digitação em "12am"). Confirmar horário oficial atual e intervalo de almoço.',
+    hoursNeedsConfirmation: true,
+    schemaOpeningHours: ['Mo-Fr 09:00-18:00'],
+  },
+} as const;
+
+export function buildWhatsappUrl(message: string): string {
+  return `${clinicContact.whatsappBaseUrl}?text=${encodeURIComponent(message)}`;
+}
+
+export const whatsappMessages = {
+  general:
+    'Olá, gostaria de agendar uma avaliação na Ortodontia Benedecti.',
+  hero:
+    'Olá, vim pelo site e gostaria de agendar uma primeira avaliação odontológica em Santos.',
+  alinhadores:
+    'Olá, gostaria de conversar sobre avaliação para alinhadores transparentes (Invisalign).',
+  esteticos:
+    'Olá, tenho interesse em conhecer os aparelhos estéticos (safira, cerâmica) e a ortodontia lingual.',
+  proAid:
+    'Olá, gostaria de saber mais sobre o tratamento ortodôntico com o sistema de colagem indireta PRO-AID.',
+  interceptativa:
+    'Olá, gostaria de agendar uma avaliação ortodôntica ou de preparo ortodôntico-cirúrgico.',
+  dtm:
+    'Olá, apresento desconforto na mandíbula, face ou bruxismo e gostaria de agendar uma avaliação em DTM/Dor Orofacial.',
+  sono:
+    'Olá, gostaria de agendar uma avaliação em Odontologia do Sono (ronco e apneia).',
+  dtmGuide:
+    'Olá, utilizei o guia orientativo de sinais de DTM no site e gostaria de agendar uma avaliação presencial.',
+  sleepGuide:
+    'Olá, utilizei o guia orientativo de sono (Escala de Epworth) no site e gostaria de agendar uma avaliação presencial.',
+} as const;
+
+export const socialLinks: SocialLink[] = [
+  {
+    id: 'youtube',
+    label: 'YouTube',
+    url: 'https://www.youtube.com/@benedecti',
+    handle: '@benedecti',
+    verified: true,
+  },
+];
+
+/**
+ * Meta tags legadas do Wix citavam fb_admins_meta_tag="ortodontiabenedecti" e
+ * fb:pages="373579796011731", porém não havia links ativos de Facebook ou Instagram.
+ */
+export const unverifiedSocialPendingClientConfirmation = {
+  facebookAdminHint: 'ortodontiabenedecti',
+  facebookPageIdHint: '373579796011731',
+  instagram: null as string | null,
+} as const;
+
+export const redirectReference: RedirectEntry[] = [
+  { from: '/ortodontistas', to: '/#sobre', priority: 'alta' },
+  { from: '/douglas-benedecti', to: '/#sobre', priority: 'alta' },
+  { from: '/guilherme-benedecti', to: '/#sobre', priority: 'alta' },
+  { from: '/especialidades', to: '/#tratamentos', priority: 'alta' },
+  { from: '/ortodontia', to: '/#tratamentos', priority: 'alta' },
+  { from: '/tipos-de-aparelhos', to: '/#tratamentos', priority: 'alta' },
+  { from: '/invisalign-aparelho-transparente', to: '/#tratamentos', priority: 'alta' },
+  { from: '/colagem-indireta-1', to: '/#tratamentos', priority: 'alta' },
+  { from: '/casos-antes-e-depois', to: '/#tratamentos', priority: 'media' },
+  { from: '/atm-e-dor-orofacial', to: '/#tratamentos', priority: 'alta' },
+  { from: '/ronco-e-apneia', to: '/#tratamentos', priority: 'alta' },
+  { from: '/teste-dores-atm', to: '/#clinica', priority: 'media' },
+  { from: '/teste-disturbio-sono', to: '/#clinica', priority: 'media' },
+  { from: '/perguntas-mais-comuns', to: '/#duvidas', priority: 'media' },
+  { from: '/faqs-ortodontia', to: '/#duvidas', priority: 'alta' },
+  { from: '/perguntas-dores-faciais', to: '/#duvidas', priority: 'alta' },
+  { from: '/faqs-ronco-e-apnia', to: '/#duvidas', priority: 'alta' },
+  { from: '/contato', to: '/#contato', priority: 'alta' },
+  { from: '/obrigado', to: '/#contato', priority: 'baixa' },
+  { from: '/blog', to: '/#tratamentos', priority: 'baixa' },
+  {
+    from: '/single-post/2014/10/28/porque-usar-um-aparelho-transparente',
+    to: '/#tratamentos',
+    priority: 'baixa',
+  },
+  { from: '/blog/archive/2014/10', to: '/#tratamentos', priority: 'baixa' },
+];
+
+export const navigationLinks = [
+  { label: 'Tratamentos', href: '#tratamentos' },
+  { label: 'Corpo Clínico', href: '#sobre' },
+  { label: 'A Clínica', href: '#clinica' },
+  { label: 'Dúvidas', href: '#duvidas' },
+  { label: 'Contato', href: '#contato' },
+] as const;
+
+/* -------------------------------------------------------------------------- */
+/* Seção 1 — Hero (#inicio)                                                   */
+/* -------------------------------------------------------------------------- */
+
+export const heroContent = {
+  eyebrow: 'Santos · Boqueirão · Desde 1981',
+  headline: 'Ortodontia de precisão, cuidado da ATM e medicina do sono.',
+  headlineItalicHighlight: 'precisão',
+  subtitle:
+    'Duas gerações dedicadas ao diagnóstico criterioso e ao planejamento individualizado em Ortodontia, Dor Orofacial e Distúrbios do Sono — com serenidade, rigor científico e técnica autoral.',
+  primaryCta: {
+    label: 'Agendar Avaliação',
+    whatsappMessage: whatsappMessages.hero,
+  },
+  secondaryCta: {
+    label: 'Explorar Tratamentos',
+    href: '#tratamentos',
+  },
+  credentialLine: 'Dr. Douglas Benedecti · CRO-SP 22.747  |  Dr. Guilherme Benedecti · CRO-SP 94.804',
+  imageKey: 'hero-clinic-architecture' as const,
+  imageAlt:
+    'Recepção arquitetônica serena da clínica odontológica em tons de porcelana quente, madeira natural e luz costeira suave',
+  imageCaption: 'Av. Conselheiro Nébias, 580 · Conjunto 21 · Boqueirão, Santos',
+};
+
+/* -------------------------------------------------------------------------- */
+/* Seção 2 — Autoridade & 3 Pilares de Atendimento                            */
+/* -------------------------------------------------------------------------- */
+
+export const authoritySection = {
+  eyebrow: 'Fundamentos do Cuidado',
+  title: 'Ciência clínica, escuta atenta e tradição acadêmica em Santos.',
+  lead:
+    'Cada plano terapêutico nasce da compreensão integrada entre oclusão, articulação temporomandibular, função respiratória e estética facial — respeitando o ritmo e a individualidade de cada paciente.',
+  pillars: [
+    {
+      number: '01',
+      title: 'Experiência e Base Acadêmica',
+      description:
+        'Mais de quatro décadas de prática ortodôntica desde 1981, somadas à docência universitária na UNIMES, UNISANTA, Lusíadas e à atuação hospitalar no serviço de DTM/DOF do Instituto da Face e Pescoço (Hospital Ana Costa).',
+    },
+    {
+      number: '02',
+      title: 'Técnica Autoral PRO-AID',
+      description:
+        'Criadores da Técnica de Colagem Indireta de Bráquetes Colitti-Benedecti (Sistema PRO-AID), método difundido em cursos e palestras que busca maior exatidão no posicionamento dos acessórios e mais conforto na instalação.',
+    },
+    {
+      number: '03',
+      title: 'Visão Integrada: Ortodontia, DTM e Sono',
+      description:
+        'Diagnóstico que vai além do alinhamento dentário: avaliamos articulação temporomandibular, bruxismo, ronco e apneia do sono, articulando cuidado multidisciplinar quando necessário.',
+    },
+  ] satisfies PillarItem[],
+  metrics: [
+    { value: '1981', label: 'Início da trajetória clínica' },
+    { value: '5,0 / 5', label: 'Avaliação no Google (34 avaliações)' },
+    { value: '2', label: 'Gerações de especialistas em Santos' },
+  ],
+};
+
+/* -------------------------------------------------------------------------- */
+/* Seção 3 — Tratamentos e Especialidades (#tratamentos)                      */
+/* -------------------------------------------------------------------------- */
+
+export const treatmentsSection = {
+  eyebrow: 'Especialidades & Abordagens',
+  title: 'Planejamento individualizado para cada necessidade clínica.',
+  subtitle:
+    'Selecione uma área para conhecer as indicações, os princípios de cuidado e as possibilidades terapêuticas discutidas em consulta presencial.',
+  casesDisclaimer:
+    'Em respeito às diretrizes éticas do Conselho Federal de Odontologia (CFO), não expomos fotografias clínicas intraorais. Abaixo apresentamos descrições educacionais de condições tratadas em nossa prática.',
+  items: [
+    {
+      id: 'alinhadores-invisalign',
+      number: '01',
+      category: 'Ortodontia Digital',
+      title: 'Alinhadores Transparentes / Invisalign',
+      shortTitle: 'Alinhadores Transparentes',
+      cardSummary:
+        'Placas removíveis e discretas planejadas sob medida para alinhar os dentes com conforto no dia a dia.',
+      editorialImageKey: 'orthodontic-precision-detail',
+      fullDescription: [
+        'Os alinhadores transparentes — amplamente conhecidos pelo sistema Invisalign® — utilizam uma sequência individualizada de placas removíveis e lisas que promovem movimentações dentárias graduais, buscando equilíbrio oclusal e harmonia estética.',
+        'Por não utilizarem fios metálicos ou bráquetes externos, oferecem adaptação suave a bochechas e gengivas, além de facilitarem a alimentação e a higienização bucal. Quando indicado, discretos apoios em resina ("attachments") auxiliam movimentos mais específicos.',
+        'Cada etapa costuma ser substituída aproximadamente a cada duas semanas, conforme acompanhamento clínico. A indicação, o tempo estimado e a necessidade de recursos complementares são definidos exclusivamente após avaliação presencial.',
+      ],
+      indications: [
+        'Dentes apinhados ou desalinhados',
+        'Espaçamentos (diastemas)',
+        'Mordida cruzada anterior ou posterior',
+        'Sobremordida e alterações leves a moderadas da relação entre maxila e mandíbula',
+        'Pacientes adultos e adolescentes que valorizam discrição e facilidade de higiene',
+      ],
+      clinicalBenefits: [
+        'Discrição visual durante o uso social e profissional',
+        'Remoção para refeições e escovação completa',
+        'Superfície lisa, com tendência a menor irritação de tecidos moles',
+        'Sensação habitualmente restrita a uma leve pressão temporária na troca de alinhadores',
+      ],
+      treatedCases: [
+        {
+          title: 'Alinhamento e nivelamento com alinhadores removíveis',
+          classification: 'Apinhamentos e espaçamentos selecionados',
+          approach:
+            'Sequência personalizada de placas transparentes para correções dentárias pontuais ou planejamentos graduais, com acompanhamento periódico do encaixe e da resposta periodontal.',
+        },
+        {
+          title: 'Agenesia de incisivo lateral superior (elemento 12)',
+          classification: 'Má-oclusão Classe I com ausência dentária congênita',
+          approach:
+            'A ausência congênita de dentes pode ser conduzida com abertura de espaço para reabilitação futura ou fechamento controlado por movimentação dos dentes adjacentes — escolha definida conforme análise facial e oclusal.',
+        },
+      ],
+      clinicalGuidance: {
+        title: 'Orientações essenciais de uso e cuidado',
+        items: [
+          'Os alinhadores devem permanecer em boca por cerca de 20 a 22 horas por dia para favorecer a previsibilidade do planejamento.',
+          'Remova as placas para comer e ingerir bebidas quentes ou com corantes; higienize antes de recolocá-las.',
+          'O plano de tratamento e o investimento variam conforme a complexidade individual e a quantidade de etapas necessárias.',
+        ],
+      },
+      relatedVideos: [
+        {
+          youtubeId: 'Cn-HqQE2zzY',
+          title: 'Invisa é | Você sabe o que é um alinhador Invisalign®?',
+          channel: 'Invisalign Brasil',
+          url: 'https://www.youtube.com/watch?v=Cn-HqQE2zzY',
+          isAuthorial: false,
+        },
+      ],
+      whatsappMessage: whatsappMessages.alinhadores,
+    },
+    {
+      id: 'aparelhos-esteticos-lingual',
+      number: '02',
+      category: 'Ortodontia Fixa Contemporânea',
+      title: 'Aparelhos Estéticos Safira, Cerâmica & Ortodontia Lingual',
+      shortTitle: 'Safira, Cerâmica & Lingual',
+      cardSummary:
+        'Soluções fixas discretas em safira translúcida, cerâmica estável ou posicionadas na face interna dos dentes.',
+      editorialImageKey: 'orthodontic-precision-detail',
+      fullDescription: [
+        'Quando o tratamento ortodôntico fixo é a escolha mais indicada para o controle biomecânico do caso, existem alternativas de alta estética que se integram naturalmente à rotina de pacientes exigentes.',
+        'Os bráquetes de safira são translúcidos e apresentam excelente estabilidade de cor; os de cerâmica ou porcelana imitam o tom claro do esmalte sem amarelar ao longo do uso; e a ortodontia lingual posiciona o aparelho na face interna dos dentes, mantendo o tratamento oculto no convívio diário.',
+        'Para situações que demandam máxima robustez mecânica, o aparelho metálico convencional permanece como uma opção precisa e amplamente consagrada. A seleção do sistema ocorre em conjunto com o especialista, priorizando função, conforto e objetivo clínico.',
+      ],
+      indications: [
+        'Pacientes que necessitam de controle tridimensional preciso de aparelho fixo',
+        'Quem deseja discrição visual (safira, cerâmica ou ortodontia lingual)',
+        'Mordida profunda, apinhamentos acentuados e rotações dentárias complexas',
+        'Tratamentos ortodônticos em adultos com demandas estéticas e profissionais',
+      ],
+      clinicalBenefits: [
+        'Bráquetes estéticos com estabilidade cromática (não desbotam nem amarelam)',
+        'Opção lingual fixada na face interna para máxima invisibilidade externa',
+        'Compatibilidade com colagem indireta de precisão para maior conforto na instalação',
+        'Flexibilidade biomecânica aliada à escolha consciente do material',
+      ],
+      treatedCases: [
+        {
+          title: 'Mordida profunda anterior e apinhamento superior',
+          classification: 'Classe II divisão 2 de Angle',
+          approach:
+            'Planejamento ortodôntico direcionado ao destravamento da oclusão, nivelamento do segmento ântero-superior e melhora do equilíbrio funcional mandibular.',
+        },
+        {
+          title: 'Mordida cruzada posterior bilateral',
+          classification: 'Classe I com atresia maxilar',
+          approach:
+            'Expansão maxilar controlada (como aparelho quadrihélice em fases indicadas) integrada à aparatologia ortodôntica fixa para restabelecimento da relação transversal entre as arcadas.',
+        },
+      ],
+      clinicalGuidance: {
+        title: 'Cuidados práticos durante o uso do aparelho fixo',
+        items: [
+          'A higienização após as refeições evita o acúmulo de placa ao redor dos bráquetes — é a placa bacteriana, e não o aparelho em si, que pode causar descalcificações e manchas no esmalte.',
+          'Alimentos muito duros ou pegajosos (pipoca, gelo, balas mastigáveis, chicletes, milho na espiga) devem ser evitados; frutas e vegetais firmes podem ser cortados em pedaços menores.',
+        ],
+      },
+      whatsappMessage: whatsappMessages.esteticos,
+    },
+    {
+      id: 'sistema-pro-aid',
+      number: '03',
+      category: 'Técnica Autoral',
+      title: 'Sistema Autoral PRO-AID — Colagem Indireta Colitti-Benedecti',
+      shortTitle: 'Sistema Autoral PRO-AID',
+      cardSummary:
+        'Protocolo laboratorial e clínico desenvolvido pelo Dr. Douglas Benedecti para posicionar bráquetes com rigor e menor tempo de cadeira.',
+      editorialImageKey: 'clinical-suite-minimal',
+      fullDescription: [
+        'A instalação tradicional de bráquetes diretamente na boca costuma ser longa e cansativa tanto para o paciente quanto para o profissional. A partir de anos de estudo clínico e docência, o Dr. Douglas Benedecti desenvolveu a Técnica de Colagem Indireta de Bráquetes Ortodônticos Colitti-Benedecti (Sistema PRO-AID), com aperfeiçoamentos realizados em conjunto com o Dr. Guilherme Benedecti.',
+        'O protocolo divide o procedimento em duas etapas: uma fase laboratorial cuidadosa — em que cada acessório é planejado e posicionado sobre modelos de estudo com excelente visibilidade — seguida de uma fase clínica ágil, por meio de guias de transferência personalizadas.',
+        'Difundida em palestras e cursos em diversas cidades do país, a metodologia é aplicada na rotina da clínica com foco em conforto, higiene no momento da adesão e acabamento ortodôntico criterioso.',
+      ],
+      indications: [
+        'Pacientes que iniciarão tratamento com aparelho fixo estético ou metálico',
+        'Pessoas sensíveis a sessões odontológicas prolongadas',
+        'Casos em que o posicionamento milimétrico dos bráquetes é determinante para a finalização oclusal',
+      ],
+      clinicalBenefits: [
+        'Posicionamento planejado previamente em fase laboratorial, com foco em maior precisão',
+        'Redução expressiva do tempo de cadeira na consulta de instalação',
+        'Sessão clínica menos exaustiva e mais confortável para o paciente',
+        'Menor exposição à umidade/saliva durante o procedimento adesivo',
+        'Contribui para otimizar a sequência mecânica e o cuidado no acabamento final',
+      ],
+      treatedCases: [
+        {
+          title: 'Protocolo de instalação em ortodontia fixa estética e convencional',
+          classification: 'Aplicação transversal em tratamentos fixos',
+          approach:
+            'Planejamento prévio individualizado fora da cavidade bucal e transferência controlada por arcos/moldeiras, buscando menor necessidade de reposicionamentos tardios.',
+        },
+      ],
+      relatedVideos: [
+        {
+          youtubeId: '1uIOxND_hSc',
+          title: 'Técnica Colitti-Benedecti — Colagem Indireta de Bráquetes (Parte 1)',
+          channel: 'Dr. Douglas Benedecti (@benedecti)',
+          url: 'https://www.youtube.com/watch?v=1uIOxND_hSc',
+          isAuthorial: true,
+        },
+        {
+          youtubeId: 'U3Tqrw5qskE',
+          title: 'Técnica Colitti-Benedecti — Colagem Indireta de Bráquetes (Parte 2)',
+          channel: 'Dr. Douglas Benedecti (@benedecti)',
+          url: 'https://www.youtube.com/watch?v=U3Tqrw5qskE',
+          isAuthorial: true,
+        },
+      ],
+      whatsappMessage: whatsappMessages.proAid,
+    },
+    {
+      id: 'ortodontia-interceptativa-cirurgica',
+      number: '04',
+      category: 'Crescimento Facial & Casos Complexos',
+      title: 'Ortodontia Interceptativa, Adulta & Preparo Cirúrgico Ortognático',
+      shortTitle: 'Ortodontia & Preparo Cirúrgico',
+      cardSummary:
+        'Acompanhamento do desenvolvimento craniofacial na infância, reabilitação oclusal no adulto e preparo multidisciplinar para cirurgia ortognática.',
+      editorialImageKey: 'clinical-suite-minimal',
+      fullDescription: [
+        'A Ortodontia atua tanto na orientação do crescimento e desenvolvimento craniofacial em crianças quanto na correção oclusal em adolescentes e adultos. A primeira avaliação costuma ser recomendada por volta dos 6 anos — ou antes, diante de sinais esqueléticos ou hábitos persistentes como sucção digital e respiração bucal.',
+        'Em adultos com desarmonias esqueléticas acentuadas (como prognatismo mandibular, retrognatismo ou mordida aberta esquelética), o tratamento ortodôntico integra-se ao planejamento conjunto com o cirurgião bucomaxilofacial, fonoaudiólogo e equipe multidisciplinar.',
+        'A clínica fundamenta sua condução diagnóstica em princípios consolidados da terapia bioprogressiva e no uso de ancoragem esquelética (mini-implantes) quando clinicamente pertinente.',
+      ],
+      indications: [
+        'Primeira avaliação ortodôntica infantil (a partir de ~6 anos) e ortopedia funcional dos maxilares',
+        'Hábitos parafuncionais associados à má-oclusão (sucção digital, interposição lingual, respiração bucal)',
+        'Mordida aberta esquelética, protrusão maxilar ou prognatismo mandibular',
+        'Preparo ortodôntico-cirúrgico em parceria com equipe de cirurgia ortognática',
+      ],
+      clinicalBenefits: [
+        'Intervenção em época oportuna pode orientar o crescimento e reduzir agravamentos futuros',
+        'Planejamento multidisciplinar integrado com cirurgia bucomaxilofacial e fonoaudiologia',
+        'Atuação clínica em todas as faixas etárias, da dentição mista ao adulto maduro',
+        'Uso criterioso de recursos modernos como mini-implantes para ancoragem ortodôntica',
+      ],
+      treatedCases: [
+        {
+          title: 'Mordida aberta esquelética — abordagem orto-cirúrgica',
+          classification: 'Desarmonia esquelética vertical e transversal',
+          approach:
+            'Tratamento multidisciplinar combinando Ortodontia, expansão maxilar cirurgicamente assistida, cirurgia ortognática e apoio fonoaudiológico em acompanhamento de 18 meses.',
+        },
+        {
+          title: 'Prognatismo mandibular (Classe III de Angle)',
+          classification: 'Crescimento mandibular acentuado',
+          approach:
+            'Preparo ortodôntico em conjunto com cirurgia ortognática e fonoaudiologia para restabelecimento harmônico das bases ósseas e da função mastigatória.',
+        },
+        {
+          title: 'Protrusão maxilar em fase de crescimento (Classe II divisão 1)',
+          classification: 'Intervenção precoce em duas fases',
+          approach:
+            'Acompanhamento com ortopedia facial removível na primeira etapa e finalização com aparelho fixo, buscando evitar o agravamento da má-oclusão e uma potencial necessidade cirúrgica futura.',
+        },
+        {
+          title: 'Protrusão maxilar com hábitos associados',
+          classification: 'Classe II divisão 1 com sucção digital e interposição lingual',
+          approach:
+            'Distalização de molares (como aparelho Pendulum) e recurso impedidor de língua em atuação coordenada com fonoaudiologia e apoio comportamental.',
+        },
+      ],
+      whatsappMessage: whatsappMessages.interceptativa,
+    },
+    {
+      id: 'atm-dtm-bruxismo',
+      number: '05',
+      category: 'Dor Orofacial',
+      title: 'ATM, DTM, Bruxismo & Dor Orofacial',
+      shortTitle: 'ATM, DTM & Bruxismo',
+      cardSummary:
+        'Diagnóstico criterioso e manejo multidisciplinar de disfunções temporomandibulares, dores faciais, cefaleias tensionais e bruxismo.',
+      editorialImageKey: 'hero-clinic-architecture',
+      fullDescription: [
+        'A Articulação Temporomandibular (ATM) localiza-se na base do crânio, próxima aos ouvidos, e coordena movimentos essenciais como abrir a boca, falar e mastigar. Alterações em seu funcionamento caracterizam a Disfunção Temporomandibular (DTM), condição multifatorial que pode se manifestar como dores na face, cabeça, pescoço, região do ouvido, estalos ou dificuldade de abertura bucal.',
+        'O bruxismo — hábito voluntário ou involuntário de ranger ou apertar os dentes durante o sono ou em vigília — está frequentemente associado ao desgaste dental, fraturas, retração gengival, sensibilidade e sobrecarga articular.',
+        'O cuidado começa com anamnese detalhada, exame físico criterioso e, quando necessário, exames complementares (radiografias, tomografias e registros em articulador semi-ajustável). O plano terapêutico é individualizado e conservador, podendo envolver placas interoclusais rígidas sob medida, educação em autocuidado, controle de hábitos, fisioterapia, fonoaudiologia e encaminhamento integrado a outras especialidades médicas.',
+      ],
+      indications: [
+        'Estalos, crepitações ou travamento ao abrir e fechar a boca',
+        'Dor ou cansaço muscular na face, têmporas, pescoço ou próximo aos ouvidos',
+        'Dores de cabeça recorrentes e sensação de ouvido tampado ou zumbido sem causa otológica isolada',
+        'Bruxismo do sono ou vigília, desgaste dental, trincas ou sensibilidade acentuada',
+      ],
+      clinicalBenefits: [
+        'Avaliação direcionada à origem articular, muscular ou parafuncional do desconforto',
+        'Placas interoclusais rígidas confeccionadas segundo princípios oclusais e registros precisos',
+        'Conduta multidisciplinar (fisioterapia, fonoaudiologia, neurologia, otorrino e psicologia quando indicado)',
+        'Orientação prática de autocuidado para proteção dental e conforto mandibular',
+      ],
+      treatedCases: [
+        {
+          title: 'DTM articular com redução de disco — visão multidisciplinar',
+          classification: 'Abordagem científica publicada pelo corpo clínico',
+          approach:
+            'Protocolo diagnóstico e terapêutico integrado com foco no equilíbrio articular, controle de fatores desencadeantes e acompanhamento contínuo.',
+        },
+        {
+          title: 'Mordida aberta associada a DTM, ronco e apneia',
+          classification: 'Classe II divisão 1 com queixas funcionais combinadas',
+          approach:
+            'Condução integrada envolvendo Ortodontia, expansão cirúrgica assistida, cirurgia ortognática e terapia fonoaudiológica em plano de 14 meses.',
+        },
+      ],
+      clinicalGuidance: {
+        title: 'Placa rígida versus placa macia',
+        items: [
+          'Em protocolos clínicos de DTM e bruxismo, recomenda-se a placa interoclusal rígida, planejada individualmente com registros e montagem em articulador semi-ajustável.',
+          'Placas moles ou genéricas podem, em alguns casos, estimular ainda mais o apertamento dentário. A escolha correta depende sempre de exame presencial.',
+        ],
+      },
+      whatsappMessage: whatsappMessages.dtm,
+    },
+    {
+      id: 'odontologia-do-sono',
+      number: '06',
+      category: 'Medicina do Sono',
+      title: 'Odontologia do Sono — Ronco e Apneia',
+      shortTitle: 'Ronco e Apneia do Sono',
+      cardSummary:
+        'Atuação integrada ao diagnóstico médico para manejo do ronco e da apneia obstrutiva do sono leve a moderada com aparelhos intraorais.',
+      editorialImageKey: 'hero-clinic-architecture',
+      fullDescription: [
+        'O ronco ocorre por vibração e obstrução parcial das vias aéreas superiores durante o sono. Quando acompanhado de pausas respiratórias repetidas (apneias), deixa de ser apenas um incômodo sonoro e passa a exigir investigação médica estruturada, pois pode estar associado a sonolência diurna, cefaleia ao acordar e sobrecarga cardiovascular.',
+        'O diagnóstico definitivo da apneia do sono é realizado por exame médico de polissonografia, em clínica ou monitoramento domiciliar orientado por médico especialista. A partir desse resultado, definem-se terapias individualizadas — que podem incluir higiene do sono, fonoaudiologia, aparelhos intraorais de avanço mandibular, CPAP ou intervenções cirúrgicas em casos selecionados.',
+        'Os aparelhos intraorais discretos posicionam suavemente a mandíbula durante a noite para favorecer a passagem de ar. São comumente indicados para ronco primário, apneia obstrutiva leve a moderada e pacientes com baixa adaptação ao CPAP, sempre sob indicação e acompanhamento médico conjunto. Trata-se de um recurso de uso contínuo noturno — ele atua nas noites em que é utilizado, não configurando cura definitiva.',
+      ],
+      indications: [
+        'Ronco alto e frequente, especialmente quando associado a pausas respiratórias observadas',
+        'Apneia obstrutiva do sono leve a moderada diagnosticada por polissonografia',
+        'Cansaço persistente, dor de cabeça matinal ou sonolência diurna excessiva',
+        'Alternativa terapêutica em casos de intolerância ao CPAP, com indicação médica',
+      ],
+      clinicalBenefits: [
+        'Dispositivo noturno discreto, customizado e habitualmente bem tolerado',
+        'Trabalho alinhado ao médico do sono e ao exame de polissonografia',
+        'Associação com orientações estruturadas de higiene do sono e terapia fonoaudiológica',
+        'Acompanhamento odontológico da adaptação articular (ATM) e oclusal durante o uso',
+      ],
+      treatedCases: [
+        {
+          title: 'Conduta multidisciplinar em distúrbios respiratórios do sono',
+          classification: 'Ronco e apneia com avaliação integrada',
+          approach:
+            'Triagem clínica orientativa (incluindo Escala de Epworth), integração com polissonografia médica e definição conjunta entre higiene do sono, fonoaudiologia, aparelho intraoral ou encaminhamento ao CPAP/cirurgia.',
+        },
+      ],
+      clinicalGuidance: {
+        title: 'Pilares da higiene do sono',
+        items: [
+          'Mantenha horários regulares para deitar e acordar, em ambiente escuro, silencioso e com temperatura confortável.',
+          'Evite álcool, cafeína e nicotina próximo ao horário de dormir, bem como refeições pesadas ou exercícios intensos à noite.',
+          'Reduza telas e planejamento de tarefas nas horas que antecedem o sono e jamais utilize medicamentos para dormir sem prescrição médica.',
+        ],
+      },
+      whatsappMessage: whatsappMessages.sono,
+    },
+  ] satisfies TreatmentItem[],
+};
+
+/* -------------------------------------------------------------------------- */
+/* Seção 4 — Sobre os Profissionais (#sobre)                                  */
+/* -------------------------------------------------------------------------- */
+
+export const professionalsSection = {
+  eyebrow: 'Corpo Clínico',
+  title: 'Duas gerações unidas pelo rigor científico e pela atenção pessoal.',
+  subtitle:
+    'Na Ortodontia Benedecti, o acompanhamento é conduzido diretamente pelos especialistas — da primeira escuta clínica ao acabamento final.',
+  doctors: [
+    {
+      id: 'douglas-benedecti',
+      name: 'Dr. Douglas Benedecti',
+      shortName: 'Douglas Benedecti',
+      croDisplay: 'CRO-SP 22.747',
+      croNumber: '22.747',
+      isResponsibleDoctor: true,
+      role: 'Ortodontia · Ortopedia Funcional dos Maxilares · Dor Orofacial / DTM',
+      sinceYear: 1981,
+      graduation: 'Cirurgião-Dentista formado em 1981 pela Faculdade de Odontologia UNIMES — Santos/SP.',
+      summary:
+        'Com mais de quatro décadas de experiência clínica e acadêmica, fundamentou sua formação ortodôntica na Terapia Bioprogressiva de Dr. Robert Ricketts (cursos pela American Association of Orthodontists, Orlando/EUA). Desenvolveu a Técnica de Colagem Indireta de Bráquetes Colitti-Benedecti (Sistema PRO-AID), aplicada na clínica e difundida em palestras pelo país.',
+      highlights: [
+        'Mestrado em Odontologia',
+        'Especialista em Ortodontia e Ortopedia Funcional dos Maxilares',
+        'Pós-graduado em Dor Orofacial / DTM',
+        'Criador do Sistema PRO-AID (Colagem Indireta Colitti-Benedecti)',
+      ],
+      academicAppointments: [
+        'Ex-professor de graduação e pós-graduação na UNIMES, Lusíadas e UNISANTA (Santos/SP) e na Associação dos Cirurgiões-Dentistas de Ribeirão Preto/SP',
+        'Ex-coordenador e professor no Centro de Atualização em Ortodontia do Litoral Paulista (1995)',
+        'Ex-professor do curso de DOF/DTM — UNISANTA/SP',
+        'Professor do Curso de Diagnóstico e Planejamento em Cirurgia Ortognática',
+        'Professor convidado do Instituto Brasileiro de Terapia Bioprogressiva (IBTB)',
+      ],
+      publications: [
+        'Colagem Indireta de Bráquetes — Técnica Colitti & Benedecti',
+        'Paciente portador de desordem temporomandibular de origem articular com redução do disco — Uma Visão Multidisciplinar',
+      ],
+      lattesUrl: 'http://lattes.cnpq.br/2804839377111635',
+      portraitArchiveFilename: '82eb23_b6761ec268db5b25c860bde76e42fd2f.jpg',
+      portraitNaturalWidth: 505,
+      portraitNaturalHeight: 673,
+      portraitAlt: 'Retrato do Dr. Douglas Benedecti, cirurgião-dentista, CRO-SP 22.747',
+      portraitNote:
+        'Resolução nativa 505×673 (fundo claro). Limitar exibição a ~380–420px de largura ou solicitar novo retrato editorial em alta resolução.',
+    },
+    {
+      id: 'guilherme-benedecti',
+      name: 'Dr. Guilherme Maluf Palei Benedecti',
+      shortName: 'Guilherme Benedecti',
+      croDisplay: 'CRO-SP 94.804',
+      croNumber: '94.804',
+      isResponsibleDoctor: false,
+      role: 'Dor Orofacial / DTM · Ortodontia · Cirurgia Ortognática',
+      sinceYear: 2007,
+      graduation:
+        'Cirurgião-Dentista formado em 2007 pela Faculdade de Odontologia de Ribeirão Preto — USP (FORP-USP).',
+      summary:
+        'Dá continuidade ao legado familiar aliando sólida base acadêmica USP, coordenação hospitalar em Dor Orofacial e DTM e participação ativa no aperfeiçoamento do Sistema PRO-AID. Atuou na clínica de ortodontia para adultos da Faculdade de Odontologia da USP (FOUSP) e ministra palestras sobre ortodontia clínica, colagem indireta e DTM.',
+      highlights: [
+        'Especialista em Dor Orofacial / DTM',
+        'Pós-graduado em Dor Orofacial / DTM — UNISANTA/SP',
+        'Capacitado em Ancoragem Ortodôntica com Mini-implantes — ILAPEO/PR',
+        'Co-desenvolvedor de melhorias e palestrante do Sistema PRO-AID',
+      ],
+      academicAppointments: [
+        'Coordenador do serviço de DOF/DTM do Instituto da Face e Pescoço (IFP) do Hospital Ana Costa — Santos/SP',
+        'Professor auxiliar do Curso de Diagnóstico e Planejamento em Cirurgia Ortognática',
+        'Assistente no curso de Aperfeiçoamento em Desordens Temporomandibulares — UNISANTA/SP',
+        'Atuação clínica em Ortodontia para adultos — Faculdade de Odontologia da USP (FOUSP)',
+        'Atividade acadêmica de pós-graduação/mestrado em Bio Odontologia — UNIB/SP',
+      ],
+      publications: [],
+      lattesUrl: 'http://lattes.cnpq.br/3536575840944315?id=K4272162P1',
+      portraitArchiveFilename: '82eb23_9fd8e7715b3041b1b4c46ea6c51f4831.jpg',
+      portraitNaturalWidth: 316,
+      portraitNaturalHeight: 422,
+      portraitAlt: 'Retrato do Dr. Guilherme Maluf Palei Benedecti, cirurgião-dentista, CRO-SP 94.804',
+      portraitNote:
+        'Resolução nativa 316×422 (fundo escuro). Limitar exibição a ~260–316px ou harmonizar com tratamento monocromático / nova fotografia unificada.',
+      verificationNote:
+        'No site Wix legado, o resumo mencionava "Mestrado em Odontologia" enquanto o texto corrido citava "mestrando na UNIB/SP". Confirmar titulação atual concluída com o cliente.',
+    },
+  ] satisfies DoctorProfile[],
+};
+
+/* -------------------------------------------------------------------------- */
+/* Seção 5 — A Clínica, Jornada & Guia Orientativo DTM/Sono (#clinica)        */
+/* -------------------------------------------------------------------------- */
+
+export const clinicExperienceSection = {
+  eyebrow: 'A Clínica · Boqueirão, Santos',
+  title: 'Um ambiente pensado para calma, clareza e tempo dedicado a você.',
+  subtitle:
+    'Localizada na Av. Conselheiro Nébias, no Boqueirão, a clínica prioriza consultas pontuais, diálogo transparente e planejamento criterioso antes de qualquer intervenção.',
+  imageKey: 'clinical-suite-minimal' as const,
+  imageAlt:
+    'Sala clínica minimalista com iluminação natural filtrada por linho claro, paleta neutra e atmosfera de tranquilidade e assepsia',
+  journeySteps: [
+    {
+      number: '01',
+      title: 'Escuta & Avaliação Inicial',
+      description:
+        'Conversa aprofundada sobre queixas, histórico de saúde, sono, dores faciais e expectativas estéticas ou funcionais.',
+    },
+    {
+      number: '02',
+      title: 'Diagnóstico Integrado',
+      description:
+        'Análise oclusal, articular e facial apoiada, quando necessário, em exames de imagem, modelos de estudo, articulador semi-ajustável ou polissonografia.',
+    },
+    {
+      number: '03',
+      title: 'Plano Individualizado',
+      description:
+        'Apresentação clara das opções terapêuticas (alinhadores, aparelhos estéticos, PRO-AID, placas rígidas ou atuação multidisciplinar), sem pressa ou imposições.',
+    },
+    {
+      number: '04',
+      title: 'Acompanhamento Próximo',
+      description:
+        'Evolução conduzida diretamente pelo Dr. Douglas ou pelo Dr. Guilherme Benedecti, com foco em conforto, higiene e estabilidade ao longo do tempo.',
+    },
+  ] satisfies JourneyStep[],
+};
+
+export const orientativeSymptomGuide = {
+  eyebrow: 'Ferramenta Educativa · Não Diagnóstica',
+  title: 'Guia Orientativo de Sinais e Sintomas (DTM & Sono)',
+  subtitle:
+    'Uma auto-observação tranquila para organizar seus sinais antes de uma conversa com o especialista.',
+  clinicalDisclaimer:
+    'Aviso clínico importante: este guia tem finalidade exclusivamente educativa e informativa. A auto-observação não substitui a consulta odontológica presencial, exames complementares ou o exame de polissonografia para diagnóstico definitivo de DTM, bruxismo ou apneia do sono.',
+  legacySourceNote:
+    'O conteúdo abaixo consolida os sinais descritos em /perguntas-dores-faciais (o widget antigo de /teste-dores-atm não estava mais ativo no Wix) e os 8 itens integrais da Escala de Sonolência de Epworth presentes em /teste-disturbio-sono.',
+  dtmTab: {
+    label: 'Sinais de DTM & Bruxismo',
+    intro:
+      'Marque os sinais que você tem percebido com frequência no dia a dia. Se reconhecer dois ou mais itens — sobretudo associados a dor —, uma avaliação presencial poderá ajudar a investigar a origem.',
+    items: [
+      {
+        id: 'estalos-mandibula',
+        group: 'articulares',
+        label: 'Estalos ou ruídos ao abrir e fechar a boca ou mastigar',
+        explanation: 'Podem sinalizar sobrecarga ou alteração na dinâmica da ATM.',
+      },
+      {
+        id: 'travamento-boca',
+        group: 'articulares',
+        label: 'Dificuldade para abrir totalmente a boca ou sensação de travamento',
+        explanation: 'Limitações de abertura merecem investigação articular cuidadosa.',
+      },
+      {
+        id: 'dor-face-cansaco',
+        group: 'dor-e-musculatura',
+        label: 'Dor ou cansaço muscular na face, bochechas ou mandíbula',
+        explanation: 'Frequentes ao acordar ou após períodos prolongados de fala e mastigação.',
+      },
+      {
+        id: 'dor-cabeca-pescoco',
+        group: 'dor-e-musculatura',
+        label: 'Dores de cabeça recorrentes, tensão no pescoço ou ombros',
+        explanation: 'Muitas cefaleias tensionais podem apresentar relação com a DTM.',
+      },
+      {
+        id: 'ouvido-zumbido',
+        group: 'dor-e-musculatura',
+        label: 'Dor próxima ao ouvido, sensação de ouvido tampado ou zumbido',
+        explanation: 'A proximidade anatômica entre ATM e ouvido pode gerar sintomas reflexos.',
+      },
+      {
+        id: 'apertamento-bruxismo',
+        group: 'habitos-e-bruxismo',
+        label: 'Hábito de apertar ou ranger os dentes (de dia ou durante o sono)',
+        explanation: 'O bruxismo é um dos principais fatores de sobrecarga articular e dental.',
+      },
+      {
+        id: 'desgaste-sensibilidade',
+        group: 'habitos-e-bruxismo',
+        label: 'Desgaste visível nos dentes, trincas ou aumento de sensibilidade',
+        explanation: 'Sinais indiretos de forças excessivas sobre o esmalte e raízes.',
+      },
+      {
+        id: 'olhos-tontura',
+        group: 'dor-e-musculatura',
+        label: 'Desconforto atrás dos olhos ou tonturas associadas a tensão facial',
+        explanation: 'Devem ser avaliados de forma multidisciplinar em consulta.',
+      },
+    ] satisfies DtmSymptomItem[],
+    thresholds: [
+      {
+        min: 0,
+        max: 1,
+        title: 'Poucos sinais observados',
+        guidance:
+          'Se não houver dor ou desconforto relevante, mantenha o acompanhamento odontológico de rotina e observe eventual evolução ao longo do tempo.',
+      },
+      {
+        min: 2,
+        max: 3,
+        title: 'Sinais que merecem atenção',
+        guidance:
+          'A presença recorrente de alguns desses sintomas pode estar ligada a sobrecarga muscular ou bruxismo. Uma avaliação presencial ajuda a esclarecer a causa com tranquilidade.',
+      },
+      {
+        min: 4,
+        max: 8,
+        title: 'Recomendação de avaliação presencial',
+        guidance:
+          'Vários sinais concomitantes sugerem benefício em realizar exame clínico detalhado de ATM, musculatura mastigatória e oclusão junto a um especialista em Dor Orofacial / DTM.',
+      },
+    ],
+    ctaLabel: 'Conversar sobre avaliação de DTM',
+    whatsappMessage: whatsappMessages.dtmGuide,
+  },
+  sleepTab: {
+    label: 'Sono & Escala de Epworth',
+    intro:
+      'Utilizada amplamente como triagem orientativa de sonolência diurna, a Escala de Epworth convida você a refletir sobre a chance de cochilar em oito situações cotidianas — diferenciando sonolência de cansaço ocasional.',
+    helperNote: 'Quando possível, peça também a percepção de quem convive com você.',
+    scaleOptions: [
+      { score: 0, label: 'Nenhuma chance', shortLabel: '0' },
+      { score: 1, label: 'Chance pequena', shortLabel: '1' },
+      { score: 2, label: 'Chance moderada', shortLabel: '2' },
+      { score: 3, label: 'Chance alta', shortLabel: '3' },
+    ] satisfies EpworthScaleOption[],
+    items: [
+      { id: 'epw-1', situation: 'Sentado e lendo' },
+      { id: 'epw-2', situation: 'Assistindo à TV' },
+      { id: 'epw-3', situation: 'Sentado inativo em local público (teatro ou cinema)' },
+      { id: 'epw-4', situation: 'Como passageiro, em carro ou ônibus, numa viagem de uma hora sem paradas' },
+      { id: 'epw-5', situation: 'Deitado para descansar à tarde' },
+      { id: 'epw-6', situation: 'Sentado e conversando com alguém' },
+      { id: 'epw-7', situation: 'Sentado sossegadamente após o almoço, sem ter ingerido bebida alcoólica' },
+      { id: 'epw-8', situation: 'Em um carro, parado por alguns minutos no trânsito' },
+    ] satisfies EpworthItem[],
+    interpretationBands: [
+      {
+        min: 0,
+        max: 10,
+        title: 'Pontuação dentro da faixa habitual (0 a 10)',
+        guidance:
+          'Baixo indício de sonolência diurna pela triagem de Epworth. Ainda assim, caso haja ronco alto frequente ou pausas respiratórias relatadas, vale comentar em consulta.',
+      },
+      {
+        min: 11,
+        max: 15,
+        title: 'Sonolência diurna significativa (11 a 15)',
+        guidance:
+          'Sugere atenção à qualidade do sono. Recomenda-se conversar com médico do sono e cirurgião-dentista habilitado para investigar fatores respiratórios.',
+      },
+      {
+        min: 16,
+        max: 24,
+        title: 'Sonolência acentuada — investigação prioritária (16 a 24)',
+        guidance:
+          'Pontuações acima de 15 são um possível indicador de sonolência excessiva presente em quadros como apneia do sono. O diagnóstico definitivo somente pode ser realizado por meio de polissonografia médica.',
+      },
+    ] satisfies EpworthInterpretationBand[],
+    ctaLabel: 'Conversar sobre avaliação do sono',
+    whatsappMessage: whatsappMessages.sleepGuide,
+  },
+};
+
+/* -------------------------------------------------------------------------- */
+/* Seção 6 — Prova Social / Reputação Verificada (SEM depoimentos inventados) */
+/* -------------------------------------------------------------------------- */
+
+export const reputationSection = {
+  eyebrow: 'Reputação & Trajetória Verificada',
+  title: 'Confiança construída paciente a paciente desde 1981.',
+  /**
+   * Transparência factual: não existiam depoimentos textuais no site Wix legado.
+   * Por ética (e para nunca fabricar citações), exibimos apenas dados verificados.
+   */
+  hasLegacyWrittenTestimonials: false,
+  googleRating: {
+    scoreDisplay: '5,0',
+    maxScore: '5,0',
+    reviewCount: 34,
+    label: 'Avaliação média no Google',
+    sourceLabel: 'Clínica de Odontologia Benedecti · Boqueirão, Santos - SP',
+    verifiedAt: 'Dezembro de 2026',
+    url: clinicContact.address.googleMapsUrl,
+    ctaLabel: 'Ver avaliações reais no Google',
+  },
+  credentialsStrip: [
+    {
+      title: '4+ décadas de prática',
+      detail: 'Atuação ininterrupta em Santos desde 1981.',
+    },
+    {
+      title: 'Produção e difusão científica',
+      detail: 'Técnica PRO-AID apresentada em cursos e palestras no Brasil.',
+    },
+    {
+      title: 'Integração hospitalar',
+      detail: 'Coordenação de DOF/DTM no IFP do Hospital Ana Costa (Santos).',
+    },
+  ],
+};
+
+/* -------------------------------------------------------------------------- */
+/* Seção 7 — FAQ Estratégico (#duvidas)                                       */
+/* -------------------------------------------------------------------------- */
+
+export const faqSection = {
+  eyebrow: 'Dúvidas Frequentes',
+  title: 'Esclarecimentos objetivos antes da sua consulta.',
+  subtitle:
+    'Respostas diretas baseadas nas perguntas mais recebidas em nossa clínica sobre Ortodontia, Sistema PRO-AID, DTM e Odontologia do Sono.',
+  categories: [
+    'Todas',
+    'Primeira Consulta',
+    'Ortodontia & Aparelhos',
+    'Sistema PRO-AID',
+    'DTM & Bruxismo',
+    'Ronco & Apneia',
+    'Localização & Atendimento',
+  ] as const,
+  items: [
+    {
+      id: 'faq-01',
+      category: 'Primeira Consulta',
+      question: 'Qual é a melhor idade para levar uma criança ao ortodontista?',
+      answer:
+        'A primeira avaliação ortodôntica costuma ser indicada por volta dos 6 anos, período em que nascem os primeiros molares permanentes. Porém, quando há alterações esqueléticas, mordida cruzada ou hábitos como sucção digital e respiração bucal, vale realizar a consulta ainda mais cedo.',
+    },
+    {
+      id: 'faq-02',
+      category: 'Primeira Consulta',
+      question: 'Quanto custa um tratamento ortodôntico ou com alinhadores?',
+      answer:
+        'Cada correção é individualizada e depende da complexidade do caso, dos objetivos clínicos, da técnica escolhida e do tempo estimado. Por respeito às normas éticas e à precisão diagnóstica, o planejamento e os valores são apresentados somente após avaliação presencial com o especialista.',
+    },
+    {
+      id: 'faq-03',
+      category: 'Ortodontia & Aparelhos',
+      question: 'Adultos podem fazer tratamento ortodôntico?',
+      answer:
+        'Sim. Com a evolução dos materiais e da biomecânica ortodôntica — incluindo alinhadores transparentes, bráquetes de safira, cerâmica e ortodontia lingual —, o atendimento de pacientes adultos é cada vez mais frequente e adaptável à rotina profissional e social.',
+    },
+    {
+      id: 'faq-04',
+      category: 'Ortodontia & Aparelhos',
+      question: 'Em média, quanto tempo dura um tratamento ortodôntico?',
+      answer:
+        'A duração média costuma variar em torno de 12 a 24 meses, mas casos interceptativos, estéticos pontuais ou ortodôntico-cirúrgicos seguem prazos próprios. A estimativa responsável só pode ser definida após o exame clínico e a análise da documentação.',
+    },
+    {
+      id: 'faq-05',
+      category: 'Ortodontia & Aparelhos',
+      question: 'O aparelho ortodôntico fixo mancha os dentes?',
+      answer:
+        'Não. O que provoca manchas e descalcificação do esmalte é o acúmulo de placa bacteriana ao redor dos bráquetes quando a higienização não é feita adequadamente após as refeições. Com escovação atenta e orientações preventivas, os dentes permanecem saudáveis durante todo o tratamento.',
+    },
+    {
+      id: 'faq-06',
+      category: 'Ortodontia & Aparelhos',
+      question: 'Usar alinhadores transparentes (Invisalign) dói?',
+      answer:
+        'Como as placas são lisas e removíveis, não há fios ou bráquetes metálicos irritando bochechas e gengivas. A sensação mais comum é uma leve pressão passageira nos primeiros dias após a troca de cada conjunto de alinhadores, sinal de adaptação ao movimento planejado.',
+    },
+    {
+      id: 'faq-07',
+      category: 'Sistema PRO-AID',
+      question: 'O que é a técnica de colagem indireta Colitti-Benedecti (Sistema PRO-AID)?',
+      answer:
+        'É um protocolo autoral desenvolvido pelo Dr. Douglas Benedecti (com aperfeiçoamentos junto ao Dr. Guilherme Benedecti) que realiza o posicionamento dos bráquetes primeiramente em laboratório, sobre modelos, transferindo-os depois com agilidade para os dentes em consultório. Isso reduz o tempo de cadeira na instalação, diminui o cansaço do paciente e favorece maior precisão no posicionamento dos acessórios.',
+    },
+    {
+      id: 'faq-08',
+      category: 'DTM & Bruxismo',
+      question: 'Devo me preocupar com estalos na mandíbula ou dores de cabeça frequentes?',
+      answer:
+        'Estalos ao abrir a boca, especialmente quando acompanhados de dor, sensação de ouvido tampado, zumbido, fadiga facial ou travamento mandibular, podem sinalizar disfunção temporomandibular (DTM). Uma avaliação criteriosa permite identificar a origem e orientar cuidados conservadores antes que o quadro se agrave.',
+    },
+    {
+      id: 'faq-09',
+      category: 'DTM & Bruxismo',
+      question: 'Para DTM e bruxismo, é melhor placa macia ou placa rígida?',
+      answer:
+        'Os protocolos odontológicos de referência priorizam a placa interoclusal rígida, confeccionada sob medida a partir de registros e montagem em articulador semi-ajustável. Como DTM e bruxismo são multifatoriais, a placa atua dentro de um cuidado mais amplo que pode incluir autocuidado, fisioterapia, fonoaudiologia e avaliação oclusal.',
+    },
+    {
+      id: 'faq-10',
+      category: 'Ronco & Apneia',
+      question: 'Todo mundo que ronca tem apneia do sono? Como é feito o diagnóstico?',
+      answer:
+        'Nem toda pessoa que ronca tem apneia, mas o ronco frequente e intenso merece investigação — especialmente se houver pausas respiratórias ou sonolência diurna. O diagnóstico definitivo é médico e realizado por meio do exame de polissonografia.',
+    },
+    {
+      id: 'faq-11',
+      category: 'Ronco & Apneia',
+      question: 'Como funciona o aparelho intraoral para ronco e apneia? Ele cura o problema?',
+      answer:
+        'O aparelho intraoral de avanço mandibular é usado apenas para dormir e mantém as vias aéreas mais abertas, sendo comumente indicado para ronco, apneia leve a moderada e pacientes que não se adaptam ao CPAP (com indicação médica). Ele não cura definitivamente o quadro: funciona como um óculos, atuando durante as noites em que é utilizado.',
+    },
+    {
+      id: 'faq-12',
+      category: 'Localização & Atendimento',
+      question: 'Onde fica a clínica e como agendar uma avaliação?',
+      answer:
+        'Estamos na Av. Conselheiro Nébias, 580, conjunto 21, bairro Boqueirão, em Santos - SP (CEP 11045-002). Você pode agendar diretamente pelo WhatsApp (13) 99157-5748, pelo telefone (13) 3232-1720 ou enviando sua preferência de período pelo formulário de contato abaixo.',
+    },
+  ] satisfies FaqItem[],
+};
+
+/* -------------------------------------------------------------------------- */
+/* Seção 8 — Localização, Horários & Contato (#contato)                       */
+/* -------------------------------------------------------------------------- */
+
+export const contactSection = {
+  eyebrow: 'Localização & Agendamento',
+  title: 'Agende sua avaliação em Santos.',
+  subtitle:
+    'Atendimento com hora marcada no Boqueirão. Escolha o canal mais conveniente — nossa equipe retornará com opções de horário.',
+  mapFacade: {
+    label: 'Av. Conselheiro Nébias, 580 · cj. 21 · Boqueirão, Santos - SP',
+    ctaLabel: 'Abrir no Google Maps',
+    loadInteractiveLabel: 'Carregar mapa interativo',
+    directionsLabel: 'Traçar rota',
+    embedUrl:
+      'https://maps.google.com/maps?q=-23.9593194,-46.3232617&z=16&output=embed',
+  },
+  form: {
+    title: 'Envie uma mensagem para nossa equipe',
+    subtitle: 'Informe o melhor período para seu atendimento e o assunto de interesse.',
+    fields: {
+      name: { label: 'Nome completo', placeholder: 'Como prefere ser chamado(a)', required: true },
+      phone: { label: 'Telefone / WhatsApp', placeholder: '(13) 99999-9999', required: true },
+      email: { label: 'E-mail (opcional)', placeholder: 'voce@exemplo.com', required: false },
+      interest: {
+        label: 'Assunto de interesse',
+        options: [
+          'Primeira avaliação ortodôntica',
+          'Alinhadores transparentes / Invisalign',
+          'Aparelhos estéticos ou lingual',
+          'Sistema PRO-AID (colagem indireta)',
+          'ATM, DTM, bruxismo ou dor orofacial',
+          'Ronco e apneia do sono',
+          'Outro assunto',
+        ],
+      },
+      message: {
+        label: 'Mensagem e preferência de horário',
+        placeholder: 'Conte brevemente como podemos ajudar e se prefere manhã ou tarde.',
+        required: false,
+      },
+    },
+    submitLabel: 'Continuar no WhatsApp',
+    privacyNote:
+      'Seus dados são utilizados apenas para compor a mensagem de agendamento diretamente com a clínica — sem envio para listas de marketing.',
+    successTitle: 'Mensagem pronta para envio',
+    successDescription:
+      'Retornaremos seu contato assim que possível pelo WhatsApp. Se preferir, ligue diretamente para (13) 3232-1720.',
+  },
+  footer: {
+    tagline:
+      'Ortodontia, Ortopedia Funcional dos Maxilares, Dor Orofacial / DTM e Odontologia do Sono em Santos desde 1981.',
+    ethicalNotice:
+      'Conteúdo informativo elaborado em consonância com as diretrizes éticas do Conselho Federal de Odontologia (Res. CFO 118/2012 e 196/2019). As informações deste site não substituem avaliação clínica presencial.',
+    copyrightYear: 2026,
+  },
+};
+
+export const clinicContent = {
+  siteUrl,
+  clinicName,
+  clinicOfficialGoogleName,
+  clinicRegistration,
+  responsibleDoctor,
+  clinicContact,
+  whatsappMessages,
+  socialLinks,
+  unverifiedSocialPendingClientConfirmation,
+  redirectReference,
+  navigationLinks,
+  heroContent,
+  authoritySection,
+  treatmentsSection,
+  professionalsSection,
+  clinicExperienceSection,
+  orientativeSymptomGuide,
+  reputationSection,
+  faqSection,
+  contactSection,
+} as const;
+
+export default clinicContent;
