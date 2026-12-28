@@ -1,6 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
-import heroClinicImage from '../assets/editorial/hero-clinic-architecture.png';
+import heroEditorialImage from '../assets/editorial/hero-editorial-harmony.png';
 import Icon from './Icon.astro';
 import { buildWhatsappUrl, heroContent } from '../data/clinicContent';
 
@@ -40,7 +40,7 @@ const credentials = heroContent.credentialLine.split('|').map((item) => item.tri
 
       <hr class="hairline-rule hero__rule" />
 
-      <ul class="hero__credentials" aria-label="Registro profissional dos especialistas">
+      <ul class="hero__credentials" aria-label="Registro profissional do especialista">
         {
           credentials.map((entry) => (
             <li class="hero__credential-item tabular-nums">{entry}</li>
@@ -52,8 +52,9 @@ const credentials = heroContent.credentialLine.split('|').map((item) => item.tri
     <figure class="hero__media">
       <div class="hero__image-frame">
         <Picture
-          src={heroClinicImage}
+          src={heroEditorialImage}
           formats={['avif', 'webp']}
+          fallbackFormat="webp"
           widths={[480, 680, 864]}
           sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), 40vw"
           alt={heroContent.imageAlt}
@@ -184,7 +185,7 @@ const credentials = heroContent.credentialLine.split('|').map((item) => item.tri
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 44%;
+    object-position: 50% 18%;
   }
 
   .hero__caption {

@@ -3,7 +3,7 @@
  * da Clínica de Ortodontia Benedecti — Santos/SP.
  *
  * Single Source of Truth: todos os dados factuais (NAP, CRO-SP, horários,
- * tratamentos, corpo clínico, avaliação verificada Google e FAQ) são
+ * tratamentos, especialista responsável, avaliação verificada Google e FAQ) são
  * importados diretamente de `./clinicContent` para garantir 100% de
  * consistência entre HTML visível, Schema.org e `/llms.txt`.
  */
@@ -33,14 +33,14 @@ export const seoDefaults = {
   description:
     'Ortodontia em Santos/SP (Boqueirão): Invisalign, aparelhos estéticos, Técnica PRO-AID, DTM/bruxismo e ronco/apneia. Dr. Douglas Benedecti, CRO-SP 22.747.',
   robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-  themeColor: '#F8F6F2',
+  themeColor: '#F7F8FA',
   locale: 'pt_BR',
   language: 'pt-BR',
   ogImage: `${canonicalUrl}og-cover.png`,
   ogImageWidth: 1200,
   ogImageHeight: 630,
   ogImageAlt:
-    'Ortodontia Benedecti — Ortodontia, Dor Orofacial (DTM) e Odontologia do Sono no Boqueirão, Santos/SP. CRO-SP 22.747 e CRO-SP 94.804.',
+    'Ortodontia Benedecti — Ortodontia, Dor Orofacial (DTM) e Odontologia do Sono no Boqueirão, Santos/SP. Dr. Douglas Benedecti, CRO-SP 22.747.',
   geoRegion: 'BR-SP',
   geoPlacename: clinicContact.address.city,
   geoPosition: `${clinicContact.address.latitude};${clinicContact.address.longitude}`,
@@ -138,32 +138,6 @@ const doctorMetadataById: Record<
         name: 'Especialista em Ortodontia e Ortopedia Funcional dos Maxilares',
       },
       { category: 'Pós-graduação', name: 'Pós-graduado em Dor Orofacial / DTM' },
-    ],
-  },
-  'guilherme-benedecti': {
-    alumniName: 'Faculdade de Odontologia de Ribeirão Preto — Universidade de São Paulo (FORP-USP)',
-    alumniLocation: 'Ribeirão Preto, SP, Brasil',
-    knowsAbout: [
-      'Dor Orofacial e Disfunção Temporomandibular (DTM)',
-      'Bruxismo',
-      'Ortodontia Adulta e Clínica',
-      'Ancoragem Ortodôntica com Mini-implantes',
-      'Colagem Indireta de Bráquetes (Sistema PRO-AID)',
-      'Diagnóstico e Planejamento em Cirurgia Ortognática',
-    ],
-    affiliation: {
-      name: 'Instituto da Face e Pescoço (IFP) — Hospital Ana Costa',
-      location: 'Santos, SP, Brasil',
-    },
-    extraCredentials: [
-      {
-        category: 'Especialidade Odontológica',
-        name: 'Especialista em Dor Orofacial / DTM',
-      },
-      {
-        category: 'Capacitação',
-        name: 'Ancoragem Ortodôntica com Mini-implantes (ILAPEO/PR)',
-      },
     ],
   },
 };
@@ -392,12 +366,10 @@ export const clinicJsonLd = {
     {
       '@type': 'ImageObject',
       '@id': schemaIds.logo,
-      url: `${canonicalUrl}favicon.svg`,
-      contentUrl: `${canonicalUrl}favicon.svg`,
-      width: 512,
-      height: 512,
-      encodingFormat: 'image/svg+xml',
-      caption: `Monograma ${clinicName}`,
+      url: `${canonicalUrl}logo-benedecti.png`,
+      contentUrl: `${canonicalUrl}logo-benedecti.png`,
+      encodingFormat: 'image/png',
+      caption: `Logo ${clinicName}`,
     },
     {
       '@type': 'WebSite',

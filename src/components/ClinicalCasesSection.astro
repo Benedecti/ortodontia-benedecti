@@ -1,0 +1,1031 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { clinicalCasesSection } from '../data/clinicContent';
+
+import case01Step1 from '../assets/cases/case-01-step-1.png';
+import case01Step2 from '../assets/cases/case-01-step-2.png';
+import case01Step3 from '../assets/cases/case-01-step-3.png';
+import case02Step1 from '../assets/cases/case-02-step-1.png';
+import case02Step2 from '../assets/cases/case-02-step-2.png';
+import case02Step3 from '../assets/cases/case-02-step-3.png';
+import case03Step1 from '../assets/cases/case-03-step-1.png';
+import case03Step2 from '../assets/cases/case-03-step-2.png';
+import case04Step1 from '../assets/cases/case-04-step-1.png';
+import case04Step2 from '../assets/cases/case-04-step-2.png';
+import case04Step3 from '../assets/cases/case-04-step-3.png';
+import case05Step1 from '../assets/cases/case-05-step-1.png';
+import case05Step2 from '../assets/cases/case-05-step-2.png';
+import case05Step3 from '../assets/cases/case-05-step-3.png';
+import case06Step1 from '../assets/cases/case-06-step-1.png';
+import case06Step2 from '../assets/cases/case-06-step-2.png';
+import case07Step1 from '../assets/cases/case-07-step-1.png';
+import case07Step2 from '../assets/cases/case-07-step-2.png';
+import case07Step3 from '../assets/cases/case-07-step-3.png';
+import case08Step1 from '../assets/cases/case-08-step-1.png';
+import case08Step2 from '../assets/cases/case-08-step-2.png';
+import case08Step3 from '../assets/cases/case-08-step-3.png';
+import case09Step1 from '../assets/cases/case-09-step-1.png';
+import case09Step2 from '../assets/cases/case-09-step-2.png';
+import case09Step3 from '../assets/cases/case-09-step-3.png';
+import case10Step1 from '../assets/cases/case-10-step-1.png';
+
+const caseImages: Record<string, ImageMetadata> = {
+  'case-01-step-1': case01Step1,
+  'case-01-step-2': case01Step2,
+  'case-01-step-3': case01Step3,
+  'case-02-step-1': case02Step1,
+  'case-02-step-2': case02Step2,
+  'case-02-step-3': case02Step3,
+  'case-03-step-1': case03Step1,
+  'case-03-step-2': case03Step2,
+  'case-04-step-1': case04Step1,
+  'case-04-step-2': case04Step2,
+  'case-04-step-3': case04Step3,
+  'case-05-step-1': case05Step1,
+  'case-05-step-2': case05Step2,
+  'case-05-step-3': case05Step3,
+  'case-06-step-1': case06Step1,
+  'case-06-step-2': case06Step2,
+  'case-07-step-1': case07Step1,
+  'case-07-step-2': case07Step2,
+  'case-07-step-3': case07Step3,
+  'case-08-step-1': case08Step1,
+  'case-08-step-2': case08Step2,
+  'case-08-step-3': case08Step3,
+  'case-09-step-1': case09Step1,
+  'case-09-step-2': case09Step2,
+  'case-09-step-3': case09Step3,
+  'case-10-step-1': case10Step1,
+};
+
+function shortStageLabel(label: string): string {
+  if (label === 'Etapa Inicial') return 'Inicial';
+  if (label === 'Em Tratamento') return 'Tratamento';
+  return label;
+}
+
+const serializedCases = clinicalCasesSection.items.map((item) => ({
+  id: item.id,
+  number: item.number,
+  categoryLabel: item.categoryLabel,
+  title: item.title,
+  classification: item.classification,
+  stages: item.stages.map((s) => ({
+    imageKey: s.imageKey,
+    label: s.label,
+    caption: s.caption,
+  })),
+}));
+---
+
+<section
+  id="casos"
+  class="cases surface-mineral below-fold-section--tall"
+  aria-labelledby="cases-heading"
+>
+  <div class="container">
+    <div class="cases__header reveal-on-scroll">
+      <div>
+        <p class="editorial-eyebrow section-eyebrow">{clinicalCasesSection.eyebrow}</p>
+        <h2 id="cases-heading" class="section-title">{clinicalCasesSection.title}</h2>
+      </div>
+      <p class="cases__subtitle">{clinicalCasesSection.subtitle}</p>
+    </div>
+
+    <div
+      class="cases__filters reveal-on-scroll"
+      role="group"
+      aria-label="Filtrar casos clínicos por categoria"
+    >
+      {
+        clinicalCasesSection.categories.map((cat, index) => (
+          <button
+            type="button"
+            class="cases-filter"
+            data-case-filter={cat.id}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            {cat.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <p class="sr-only" aria-live="polite" data-cases-status>
+      Exibindo {clinicalCasesSection.items.length} casos clínicos documentados.
+    </p>
+
+    <div class="cases__grid">
+      {
+        clinicalCasesSection.items.map((item, idx) => (
+          <article
+            class:list={[
+              'case-card',
+              'reveal-on-scroll',
+              idx % 2 === 1 && 'reveal-delay-1',
+            ]}
+            data-case-card={item.id}
+            data-case-category={item.category}
+            data-active-stage="0"
+          >
+            <div class="case-card__plate-wrap">
+              <button
+                type="button"
+                class="case-card__plate-btn"
+                data-open-lightbox={item.id}
+                aria-label={`Ampliar prancha do caso ${item.number}: ${item.title}`}
+              >
+                {item.stages.map((stage, stageIndex) => {
+                  const src = caseImages[stage.imageKey];
+                  if (!src) {
+                    throw new Error(`Imagem de caso não encontrada: ${stage.imageKey}`);
+                  }
+                  return (
+                    <span
+                      class="case-card__stage"
+                      data-stage-panel={stageIndex}
+                      data-stage-key={stage.imageKey}
+                      hidden={stageIndex !== 0}
+                    >
+                      <Picture
+                        src={src}
+                        formats={['avif', 'webp']}
+                        fallbackFormat="webp"
+                        widths={[480, 768, 1080]}
+                        sizes="(max-width: 959px) calc(100vw - 40px), 44vw"
+                        alt={`${item.title} — ${stage.label}: ${stage.caption}`}
+                        width={1248}
+                        height={832}
+                        loading="lazy"
+                        decoding="async"
+                        quality={80}
+                        class="case-card__img"
+                      />
+                    </span>
+                  );
+                })}
+                <span class="case-card__zoom-hint" aria-hidden="true">
+                  <Icon name="arrow-up-right" size={14} />
+                  <span>Ampliar</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="case-card__controls">
+              <div
+                class="case-card__stages"
+                role="group"
+                aria-label={`Etapas do caso ${item.number}: ${item.title}`}
+              >
+                {item.stages.map((stage, stageIndex) => (
+                  <button
+                    type="button"
+                    class="stage-btn tabular-nums"
+                    data-stage-btn={stageIndex}
+                    aria-pressed={stageIndex === 0 ? 'true' : 'false'}
+                    aria-label={`Ver ${stage.label} do caso ${item.number}`}
+                  >
+                    <span class="stage-btn__num">{String(stageIndex + 1).padStart(2, '0')}</span>
+                    <span>{shortStageLabel(stage.label)}</span>
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                class="case-card__expand"
+                data-open-lightbox={item.id}
+              >
+                <span>Ampliar prancha</span>
+                <Icon name="arrow-up-right" size={14} />
+              </button>
+            </div>
+
+            <p class="case-card__caption" data-stage-caption>
+              <strong>{item.stages[0].label}:</strong> {item.stages[0].caption}
+            </p>
+
+            <div class="case-card__body">
+              <div class="case-card__meta">
+                <span class="editorial-numeral case-card__number">{item.number}</span>
+                <div class="case-card__meta-text">
+                  <span class="editorial-eyebrow case-card__category">{item.categoryLabel}</span>
+                  <span class="case-card__class tabular-nums">{item.classification}</span>
+                </div>
+              </div>
+
+              <h3 class="case-card__title">{item.title}</h3>
+              <p class="case-card__summary">{item.summary}</p>
+              <p class="case-card__approach">{item.approach}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <aside class="cases-disclaimer reveal-on-scroll" aria-label="Nota ética CFO Resolução 196/2019">
+      <p>{clinicalCasesSection.ethicalDisclaimer}</p>
+    </aside>
+  </div>
+
+  <script
+    id="clinical-cases-data"
+    type="application/json"
+    set:html={JSON.stringify(serializedCases)}
+  />
+
+  <dialog
+    id="case-lightbox"
+    class="case-lightbox"
+    aria-labelledby="lightbox-title"
+    aria-describedby="lightbox-caption"
+  >
+    <div class="case-lightbox__shell">
+      <div class="case-lightbox__head">
+        <div class="case-lightbox__titles">
+          <p class="editorial-eyebrow case-lightbox__eyebrow tabular-nums" data-lightbox-eyebrow>
+            Caso Clínico
+          </p>
+          <h3 id="lightbox-title" class="case-lightbox__title" data-lightbox-title>
+            Prancha clínica
+          </h3>
+          <p class="case-lightbox__class tabular-nums" data-lightbox-class></p>
+        </div>
+
+        <button
+          type="button"
+          class="case-lightbox__close"
+          aria-label="Fechar visualização ampliada"
+          data-lightbox-close
+        >
+          <Icon name="close" size={20} />
+        </button>
+      </div>
+
+      <div class="case-lightbox__media" data-lightbox-media></div>
+
+      <div class="case-lightbox__foot">
+        <div class="case-lightbox__caption-wrap">
+          <span class="case-lightbox__stage-badge tabular-nums" data-lightbox-stage-label>
+            Etapa
+          </span>
+          <p id="lightbox-caption" class="case-lightbox__caption" data-lightbox-caption></p>
+        </div>
+
+        <div class="case-lightbox__nav" data-lightbox-nav>
+          <button
+            type="button"
+            class="btn-secondary case-lightbox__nav-btn"
+            data-lightbox-prev
+          >
+            Anterior
+          </button>
+          <span class="case-lightbox__counter tabular-nums" data-lightbox-counter>1 / 1</span>
+          <button
+            type="button"
+            class="btn-secondary case-lightbox__nav-btn"
+            data-lightbox-next
+          >
+            Próxima
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  interface StageMeta {
+    imageKey: string;
+    label: string;
+    caption: string;
+  }
+
+  interface CaseMeta {
+    id: string;
+    number: string;
+    categoryLabel: string;
+    title: string;
+    classification: string;
+    stages: StageMeta[];
+  }
+
+  const dataEl = document.querySelector<HTMLScriptElement>('#clinical-cases-data');
+  const casesData: CaseMeta[] = dataEl?.textContent ? JSON.parse(dataEl.textContent) : [];
+  const casesById = new Map<string, CaseMeta>(casesData.map((c) => [c.id, c]));
+
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-case-card]'));
+  const cardsById = new Map<string, HTMLElement>(
+    cards.map((card) => [card.dataset.caseCard ?? '', card]),
+  );
+
+  // Category filter pills
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-case-filter]'));
+  const statusEl = document.querySelector<HTMLElement>('[data-cases-status]');
+
+  for (const btn of filterBtns) {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.caseFilter ?? 'todos';
+      for (const other of filterBtns) {
+        other.setAttribute('aria-pressed', String(other === btn));
+      }
+
+      let visible = 0;
+      for (const card of cards) {
+        const matches = target === 'todos' || card.dataset.caseCategory === target;
+        card.hidden = !matches;
+        if (matches) {
+          card.classList.add('is-visible');
+          visible += 1;
+        }
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `Exibindo ${visible} ${visible === 1 ? 'caso clínico' : 'casos clínicos'} na categoria ${btn.textContent?.trim() ?? target}.`;
+      }
+    });
+  }
+
+  // Stage switcher + eager warm-up on card hover (keeps inactive panels hidden until selected)
+  const setCardStage = (card: HTMLElement, stageIndex: number) => {
+    const caseId = card.dataset.caseCard ?? '';
+    const meta = casesById.get(caseId);
+    if (!meta || !meta.stages[stageIndex]) return;
+
+    card.dataset.activeStage = String(stageIndex);
+
+    const panels = Array.from(card.querySelectorAll<HTMLElement>('[data-stage-panel]'));
+    for (const panel of panels) {
+      const isActive = Number(panel.dataset.stagePanel) === stageIndex;
+      panel.hidden = !isActive;
+      if (isActive) {
+        const img = panel.querySelector('img');
+        if (img) img.loading = 'eager';
+      }
+    }
+
+    const stageButtons = Array.from(card.querySelectorAll<HTMLButtonElement>('[data-stage-btn]'));
+    for (const sBtn of stageButtons) {
+      sBtn.setAttribute('aria-pressed', String(Number(sBtn.dataset.stageBtn) === stageIndex));
+    }
+
+    const captionEl = card.querySelector<HTMLElement>('[data-stage-caption]');
+    if (captionEl) {
+      const stage = meta.stages[stageIndex];
+      captionEl.textContent = '';
+      const strong = document.createElement('strong');
+      strong.textContent = `${stage.label}: `;
+      captionEl.append(strong, document.createTextNode(stage.caption));
+    }
+  };
+
+  for (const card of cards) {
+    const stageButtons = Array.from(card.querySelectorAll<HTMLButtonElement>('[data-stage-btn]'));
+    for (const sBtn of stageButtons) {
+      sBtn.addEventListener('click', () => {
+        const index = Number(sBtn.dataset.stageBtn ?? 0);
+        setCardStage(card, index);
+      });
+    }
+
+    card.addEventListener(
+      'pointerenter',
+      () => {
+        const imgs = card.querySelectorAll<HTMLImageElement>('img[loading="lazy"]');
+        for (const img of imgs) img.loading = 'eager';
+      },
+      { once: true, passive: true },
+    );
+  }
+
+  // Lightbox dialog
+  const lightbox = document.querySelector<HTMLDialogElement>('#case-lightbox');
+  const lbClose = lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+  const lbEyebrow = lightbox?.querySelector<HTMLElement>('[data-lightbox-eyebrow]');
+  const lbTitle = lightbox?.querySelector<HTMLElement>('[data-lightbox-title]');
+  const lbClass = lightbox?.querySelector<HTMLElement>('[data-lightbox-class]');
+  const lbMedia = lightbox?.querySelector<HTMLElement>('[data-lightbox-media]');
+  const lbStageLabel = lightbox?.querySelector<HTMLElement>('[data-lightbox-stage-label]');
+  const lbCaption = lightbox?.querySelector<HTMLElement>('[data-lightbox-caption]');
+  const lbNav = lightbox?.querySelector<HTMLElement>('[data-lightbox-nav]');
+  const lbPrev = lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-prev]');
+  const lbNext = lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-next]');
+  const lbCounter = lightbox?.querySelector<HTMLElement>('[data-lightbox-counter]');
+
+  let activeCaseId = '';
+  let activeStageIdx = 0;
+  let lastTrigger: HTMLElement | null = null;
+
+  const renderLightboxStage = () => {
+    const meta = casesById.get(activeCaseId);
+    const card = cardsById.get(activeCaseId);
+    if (!meta || !card || !lbMedia) return;
+
+    const stage = meta.stages[activeStageIdx];
+    if (!stage) return;
+
+    if (lbEyebrow) lbEyebrow.textContent = `Caso ${meta.number} · ${meta.categoryLabel}`;
+    if (lbTitle) lbTitle.textContent = meta.title;
+    if (lbClass) lbClass.textContent = meta.classification;
+    if (lbStageLabel) lbStageLabel.textContent = stage.label;
+    if (lbCaption) lbCaption.textContent = stage.caption;
+    if (lbCounter) lbCounter.textContent = `${activeStageIdx + 1} / ${meta.stages.length}`;
+
+    if (lbNav) {
+      lbNav.hidden = meta.stages.length <= 1;
+    }
+
+    const panel = card.querySelector<HTMLElement>(`[data-stage-panel="${activeStageIdx}"]`);
+    const sourcePicture = panel?.querySelector('picture');
+    lbMedia.textContent = '';
+
+    if (sourcePicture) {
+      const cloned = sourcePicture.cloneNode(true) as HTMLPictureElement;
+      for (const source of cloned.querySelectorAll('source')) {
+        source.sizes = '(max-width: 959px) 92vw, min(90vw, 1040px)';
+      }
+      const img = cloned.querySelector('img');
+      if (img) {
+        img.loading = 'eager';
+        img.sizes = '(max-width: 959px) 92vw, min(90vw, 1040px)';
+        img.className = 'case-lightbox__img';
+      }
+      lbMedia.append(cloned);
+    }
+
+    // Keep card synced with lightbox stage
+    setCardStage(card, activeStageIdx);
+  };
+
+  const openLightbox = (caseId: string, trigger: HTMLElement) => {
+    if (!lightbox) return;
+    const card = cardsById.get(caseId);
+    const meta = casesById.get(caseId);
+    if (!card || !meta) return;
+
+    lastTrigger = trigger;
+    activeCaseId = caseId;
+    activeStageIdx = Number(card.dataset.activeStage ?? 0);
+    renderLightboxStage();
+
+    if (!lightbox.open) {
+      lightbox.showModal();
+      window.__benedectiMotion?.pause();
+      lbClose?.focus();
+    }
+  };
+
+  const stepLightbox = (delta: number) => {
+    const meta = casesById.get(activeCaseId);
+    if (!meta || meta.stages.length <= 1) return;
+    activeStageIdx = (activeStageIdx + delta + meta.stages.length) % meta.stages.length;
+    renderLightboxStage();
+  };
+
+  const openTriggers = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-open-lightbox]'),
+  );
+  for (const trigger of openTriggers) {
+    trigger.addEventListener('click', () => {
+      const id = trigger.dataset.openLightbox;
+      if (id) openLightbox(id, trigger);
+    });
+  }
+
+  lbClose?.addEventListener('click', () => lightbox?.close());
+  lbPrev?.addEventListener('click', () => stepLightbox(-1));
+  lbNext?.addEventListener('click', () => stepLightbox(1));
+
+  lightbox?.addEventListener('click', (event) => {
+    if (event.target === lightbox) {
+      lightbox.close();
+    }
+  });
+
+  lightbox?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      stepLightbox(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      stepLightbox(1);
+    }
+  });
+
+  lightbox?.addEventListener('close', () => {
+    window.__benedectiMotion?.resume();
+    if (lbMedia) lbMedia.textContent = '';
+    lastTrigger?.focus();
+    lastTrigger = null;
+  });
+</script>
+
+<style>
+  .cases {
+    padding-block: var(--section-py);
+  }
+
+  .cases__header {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: end;
+    margin-bottom: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+  }
+
+  @media (min-width: 960px) {
+    .cases__header {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 3rem;
+    }
+  }
+
+  .cases__subtitle {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.64;
+    color: var(--ink-secondary);
+    max-width: 46ch;
+  }
+
+  .cases__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.6rem;
+    margin-bottom: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+  }
+
+  .cases-filter {
+    min-height: 42px;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    background-color: var(--bg-surface);
+    color: var(--ink-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast) var(--ease-smooth),
+      background-color var(--dur-fast) var(--ease-smooth),
+      color var(--dur-fast) var(--ease-smooth);
+  }
+
+  .cases-filter:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+  }
+
+  .cases-filter[aria-pressed='true'] {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--ink-on-dark);
+  }
+
+  .cases__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
+  }
+
+  @media (min-width: 960px) {
+    .cases__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+
+  .case-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: clamp(1rem, 0.85rem + 0.6vw, 1.35rem);
+    transition: border-color var(--dur-base) var(--ease-editorial);
+  }
+
+  .case-card[hidden] {
+    display: none;
+  }
+
+  .case-card:hover {
+    border-color: var(--accent-bronze-hairline);
+  }
+
+  .case-card__plate-wrap {
+    position: relative;
+    width: 100%;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    background-color: #ffffff;
+    overflow: hidden;
+  }
+
+  .case-card__plate-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    padding: 0;
+    border: 0;
+    background-color: #ffffff;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+
+  .case-card__stage {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .case-card__stage[hidden] {
+    display: none;
+  }
+
+  .case-card__stage :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .case-card__stage :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--dur-slow) var(--ease-editorial);
+  }
+
+  .case-card__plate-btn:hover .case-card__stage :global(img) {
+    transform: scale(1.018);
+  }
+
+  .case-card__zoom-hint {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--radius-xs);
+    background-color: rgba(10, 30, 54, 0.82);
+    color: var(--ink-on-dark);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.92;
+    transition: opacity var(--dur-fast) var(--ease-smooth);
+  }
+
+  .case-card__plate-btn:hover .case-card__zoom-hint,
+  .case-card__plate-btn:focus-visible .case-card__zoom-hint {
+    opacity: 1;
+  }
+
+  .case-card__controls {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .case-card__stages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .stage-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 36px;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    background-color: var(--bg-porcelain);
+    color: var(--ink-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-smooth),
+      border-color var(--dur-fast) var(--ease-smooth),
+      color var(--dur-fast) var(--ease-smooth);
+  }
+
+  .stage-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+  }
+
+  .stage-btn[aria-pressed='true'] {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--ink-on-dark);
+  }
+
+  .stage-btn__num {
+    font-size: 0.7rem;
+    opacity: 0.78;
+  }
+
+  .case-card__expand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 36px;
+    padding: 0.25rem 0.1rem;
+    border: 0;
+    background: transparent;
+    color: var(--accent-bronze-text);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color var(--dur-fast) var(--ease-smooth);
+  }
+
+  .case-card__expand:hover {
+    color: var(--accent-primary);
+  }
+
+  .case-card__caption {
+    margin: 0.65rem 0 0;
+    font-size: 0.82rem;
+    line-height: 1.48;
+    color: var(--ink-muted);
+    min-height: 2.5em;
+  }
+
+  .case-card__caption strong {
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  .case-card__body {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .case-card__meta {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .case-card__number {
+    font-size: 1.65rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .case-card__meta-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .case-card__category {
+    font-size: 0.7rem;
+    color: var(--accent-bronze-text);
+  }
+
+  .case-card__class {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .case-card__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.22rem, 1.08rem + 0.45vw, 1.48rem);
+    font-weight: 400;
+    line-height: 1.24;
+    letter-spacing: -0.014em;
+    color: var(--ink-primary);
+  }
+
+  .case-card__summary {
+    margin: 0.65rem 0 0;
+    font-size: 0.91rem;
+    line-height: 1.58;
+    color: var(--ink-secondary);
+  }
+
+  .case-card__approach {
+    margin: 0.55rem 0 0;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: var(--ink-primary);
+  }
+
+  .cases-disclaimer {
+    margin-top: clamp(2.25rem, 1.75rem + 1.5vw, 3.25rem);
+    padding: 1.1rem 1.35rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-bronze);
+    border-radius: var(--radius-xs);
+  }
+
+  .cases-disclaimer p {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+
+  /* Centered Accessible Lightbox */
+  .case-lightbox {
+    margin: auto;
+    padding: 0;
+    width: min(94vw, 1100px);
+    max-width: 1100px;
+    max-height: 92dvh;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+    box-shadow: 0 24px 64px -20px rgba(10, 30, 54, 0.42);
+    overflow: hidden;
+  }
+
+  .case-lightbox::backdrop {
+    background-color: var(--bg-scrim);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .case-lightbox__shell {
+    display: flex;
+    flex-direction: column;
+    max-height: 92dvh;
+  }
+
+  .case-lightbox__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .case-lightbox__titles {
+    min-width: 0;
+  }
+
+  .case-lightbox__eyebrow {
+    margin: 0;
+    color: var(--accent-bronze-text);
+  }
+
+  .case-lightbox__title {
+    margin: 0.25rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.55rem);
+    font-weight: 400;
+    line-height: 1.22;
+    color: var(--ink-primary);
+  }
+
+  .case-lightbox__class {
+    margin: 0.2rem 0 0;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .case-lightbox__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    background-color: transparent;
+    color: var(--ink-primary);
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-smooth);
+  }
+
+  .case-lightbox__close:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+
+  .case-lightbox__media {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    padding: 0.75rem;
+    overflow: auto;
+  }
+
+  .case-lightbox__media :global(picture) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .case-lightbox__media :global(.case-lightbox__img) {
+    display: block;
+    max-width: 100%;
+    max-height: 62dvh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .case-lightbox__foot {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--border-subtle);
+    background-color: var(--bg-porcelain);
+  }
+
+  @media (min-width: 768px) {
+    .case-lightbox__foot {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+  }
+
+  .case-lightbox__caption-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .case-lightbox__stage-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-bronze-text);
+  }
+
+  .case-lightbox__caption {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  .case-lightbox__nav {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+  }
+
+  .case-lightbox__nav[hidden] {
+    display: none;
+  }
+
+  .case-lightbox__nav-btn {
+    min-height: 40px;
+    padding: 0.45rem 0.95rem;
+  }
+
+  .case-lightbox__counter {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    min-width: 3ch;
+    text-align: center;
+  }
+</style>

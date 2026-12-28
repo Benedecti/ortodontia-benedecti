@@ -9,65 +9,67 @@
 
 :root {
   /* ------------------------------------------------------------------------
-     1. Superfícies & Canvas
+     1. Superfícies & Canvas (Paleta Azul Institucional — Logos Oficiais)
+     Amostras base da marca: #0A213F | #0B4A6F | #096D93 | #00A3C9 / #46C3DE
      ------------------------------------------------------------------------ */
-  --bg-porcelain: #F8F6F2;           /* Canvas principal off-white/porcelana quente */
-  --bg-mineral: #EFECE6;             /* Pedra mineral suave para alternância sutil */
+  --bg-porcelain: #F7F8FA;           /* Canvas principal alabastro frio limpo */
+  --bg-mineral: #EEF1F5;             /* Pedra mineral azulada suave para alternância */
   --bg-surface: #FFFFFF;             /* Superfície limpa para cards e drawers */
-  --bg-surface-warm: #FCFAF7;        /* Superfície sutil para inputs em foco / hover */
-  --bg-obsidian: #181C1B;            /* Faixa editorial única de autoridade em alto contraste */
-  --bg-obsidian-elevated: #212625;   /* Cards ou divisões sutis sobre obsidian */
-  --bg-header-glass: rgba(248, 246, 242, 0.88); /* Sticky header translúcido refinado */
-  --bg-scrim: rgba(24, 28, 27, 0.44);/* Backdrop do drawer <dialog> e menu mobile */
+  --bg-surface-warm: #FAFBFD;        /* Superfície sutil para inputs em foco / hover */
+  --bg-obsidian: #0A1E36;            /* Azul-marinho profundo sério (faixa de autoridade) */
+  --bg-obsidian-elevated: #102947;   /* Cards ou divisões sutis sobre obsidian */
+  --bg-header-glass: rgba(247, 248, 250, 0.90); /* Sticky header translúcido refinado */
+  --bg-scrim: rgba(10, 30, 54, 0.48);/* Backdrop do drawer <dialog> e menu mobile */
 
   /* ------------------------------------------------------------------------
      2. Tintas (Contrastes verificados WCAG 2.1 AA/AAA)
-     Porcelain (#F8F6F2): primary 15.39:1 | secondary 8.53:1 | muted 5.98:1
-     Mineral   (#EFECE6): primary 14.09:1 | secondary 7.81:1 | muted 5.48:1
-     Surface   (#FFFFFF): primary 16.61:1 | secondary 9.21:1 | muted 6.46:1
-     Obsidian  (#181C1B): on-dark 15.94:1 | secondary 11.99:1 | muted 9.10:1
+     Porcelain (#F7F8FA): primary 16.37:1 | secondary 9.39:1 | muted 5.89:1
+     Mineral   (#EEF1F5): primary 15.35:1 | secondary 8.80:1 | muted 5.53:1
+     Surface   (#FFFFFF): primary 17.39:1 | secondary 9.98:1 | muted 6.26:1
+     Obsidian  (#0A1E36): on-dark 15.79:1 | secondary 11.64:1 | muted 8.45:1
+     Elev.     (#102947): on-dark 13.82:1 | muted 7.39:1
      ------------------------------------------------------------------------ */
-  --ink-primary: #1C1F1E;
-  --ink-secondary: #434946;
-  --ink-muted: #59605C;
-  --ink-on-dark: #F8F6F2;
-  --ink-on-dark-secondary: #D6D8D5;
-  --ink-on-dark-muted: #B8BEB9;
+  --ink-primary: #0D1B2A;
+  --ink-secondary: #334457;
+  --ink-muted: #516275;
+  --ink-on-dark: #F7F8FA;
+  --ink-on-dark-secondary: #CED8E4;
+  --ink-on-dark-muted: #A9BACB;
 
   /* ------------------------------------------------------------------------
-     3. Acentos de Marca (Verde-Sálvia/Eucalipto Profundo + Bronze Fosco)
+     3. Acentos de Marca (Azul-Marinho Profundo + Azul Cerúleo Institucional)
      ------------------------------------------------------------------------ */
-  --accent-primary: #264338;          /* 10.02:1 vs porcelain | 10.02:1 texto claro */
-  --accent-primary-hover: #1B3129;    /* 12.82:1 vs #F8F6F2 */
-  --accent-primary-soft: rgba(38, 67, 56, 0.07);
-  --accent-sage-on-dark: #A8C1B6;     /* 8.98:1 sobre obsidian */
+  --accent-primary: #0B3559;          /* 11.85:1 vs porcelain | 12.59:1 surface | 11.85:1 ink-on-dark */
+  --accent-primary-hover: #07243E;    /* 14.85:1 vs porcelain | 14.85:1 ink-on-dark */
+  --accent-primary-soft: rgba(11, 74, 111, 0.08);
+  --accent-sage-on-dark: #6CCCE6;     /* 9.12:1 sobre obsidian */
 
-  /* Bronze/champanhe fosco para numerais grandes (01-08), progress bar 2px e filetes */
-  --accent-bronze: #8C6D46;           /* 4.78:1 white | 4.43:1 porcelain (Large/UI) | 4.06:1 mineral */
-  /* Variante acessível para texto pequeno em bronze sobre fundos claros */
-  --accent-bronze-text: #755834;      /* 6.08:1 porcelain | 5.56:1 mineral | 6.56:1 white */
-  /* Variante champanhe para texto/numerais sobre obsidian */
-  --accent-bronze-on-dark: #C9AD86;   /* 8.03:1 sobre obsidian */
-  --accent-bronze-hairline: rgba(140, 109, 70, 0.28);
+  /* Azul cerúleo institucional para numerais grandes (01-08), progress bar 2px e filetes */
+  --accent-bronze: #096D93;           /* 5.80:1 surface | 5.46:1 porcelain | 5.12:1 mineral (AA) */
+  /* Variante acessível reforçada para texto pequeno sobre fundos claros */
+  --accent-bronze-text: #085E80;      /* 6.76:1 porcelain | 6.34:1 mineral | 7.18:1 surface (AAA) */
+  /* Variante ciano elegante para texto/numerais sobre obsidian */
+  --accent-bronze-on-dark: #46C3DE;   /* 8.08:1 sobre obsidian | 7.08:1 sobre obsidian-elevated */
+  --accent-bronze-hairline: rgba(9, 109, 147, 0.26);
 
   /* Estados semânticos sóbrios (formulário & feedback ético) */
-  --status-success: #244A39;          /* 9.94:1 sobre surface */
-  --status-success-bg: rgba(36, 74, 57, 0.08);
-  --status-error: #7D2E28;            /* 9.16:1 sobre surface */
+  --status-success: #0B4A6F;          /* 9.45:1 sobre surface (AAA) */
+  --status-success-bg: rgba(11, 74, 111, 0.08);
+  --status-error: #7D2E28;            /* 9.16:1 sobre surface | 8.62:1 porcelain (AAA) */
   --status-error-bg: rgba(125, 46, 40, 0.07);
 
   /* ------------------------------------------------------------------------
      4. Bordas Hairline & Sombras Arquitetônicas Discretas
      ------------------------------------------------------------------------ */
-  --border-subtle: rgba(28, 31, 30, 0.10);      /* ~#E2E1DD sobre porcelain */
-  --border-strong: rgba(28, 31, 30, 0.20);      /* ~#CCCBC8 sobre porcelain */
-  --border-on-dark: rgba(248, 246, 242, 0.14);
+  --border-subtle: rgba(13, 27, 42, 0.10);      /* Hairline fria sobre porcelain */
+  --border-strong: rgba(13, 27, 42, 0.20);      /* Contraste sutil para inputs/botões */
+  --border-on-dark: rgba(247, 248, 250, 0.14);
   --border-focus: var(--accent-primary);
 
   /* Sombras ultra-contidas apenas para elementos sobrepostos (header, drawer, FAB) */
   --shadow-hairline: 0 0 0 1px var(--border-subtle);
-  --shadow-float: 0 10px 28px -12px rgba(24, 28, 27, 0.18), 0 0 0 1px rgba(28, 31, 30, 0.06);
-  --shadow-drawer: -20px 0 60px -24px rgba(24, 28, 27, 0.26);
+  --shadow-float: 0 10px 28px -12px rgba(10, 30, 54, 0.18), 0 0 0 1px rgba(13, 27, 42, 0.06);
+  --shadow-drawer: -20px 0 60px -24px rgba(10, 30, 54, 0.28);
 
   /* ------------------------------------------------------------------------
      5. Tipografia Editorial
@@ -361,7 +363,7 @@ textarea {
    Utilitários de Movimento 60fps & Performance (GPU-only: transform / opacity)
    ========================================================================== */
 
-/* 1. Barra de progresso de leitura no topo (2px bronze fosco) */
+/* 1. Barra de progresso de leitura no topo (2px azul cerúleo institucional) */
 .reading-progress {
   position: fixed;
   top: 0;
@@ -505,7 +507,7 @@ textarea {
   }
 }
 
-/* 6. Navegação ativa (Scrollspy) — filete inferior bronze sutil */
+/* 6. Navegação ativa (Scrollspy) — filete inferior azul cerúleo sutil */
 .nav-link {
   position: relative;
   display: inline-flex;

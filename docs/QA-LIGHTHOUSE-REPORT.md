@@ -1,121 +1,104 @@
-# Relatório de QA, Lighthouse, Infraestrutura Cloudflare Pages & Migração
+# Relatório de QA, Lighthouse, Infraestrutura Cloudflare Pages & Deploy (V2)
 
-> **Projeto:** Migração `https://www.ortodontiabenedecti.com.br/` → One Page Estática Boutique (Astro 5 + Tailwind v4)  
+> **Projeto:** `https://www.ortodontiabenedecti.com.br/` — One Page Estática Boutique (Astro 5 + Tailwind v4) — **Release V2**  
+> **Escopo V2:** Identidade visual azul sóbria, logos oficiais, retrato real do Dr. Douglas Benedecti (`CRO-SP 22.747`), foto real do consultório, seção **Casos Clínicos** (`10` séries / `26` pranchas com filtro e Lightbox `<dialog>`), remoção integral de `<form>`, de referências legadas ao Dr. Guilherme (`94.804`) e de fallbacks PNG pesados (`fallbackFormat="webp"`).  
 > **Data da auditoria:** 28/12/2026  
-> **Ambiente de teste:** Servidor estático local Node.js na porta `4322` com compressão `gzip`, emulando integralmente `dist/_redirects` e `dist/_headers` (processo encerrado após a validação)  
-> **Ferramentas:** Lighthouse CLI `13.9.1` (`/usr/bin/google-chrome --headless=new`) · Playwright (Python) em Chromium headless
+> **Ambiente de teste:** Servidor estático local Node.js na porta `4322` com compressão `gzip`, emulando `dist/_redirects` (`58` regras) e `dist/_headers` (`9` blocos) — processo encerrado após a validação.  
+> **Ferramentas:** Lighthouse CLI `13.9.1` (`/usr/bin/google-chrome --headless=new --no-sandbox --disable-dev-shm-usage`) · Playwright (Python) em Chromium headless.
 
 ---
 
 ## 1. Resumo Executivo
 
-| Categoria (Lighthouse 13.9.1) | Mobile (v1) | Mobile (v2 — final) | Desktop (v1) | Desktop (v2 — final) | Meta |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Performance** | 97 | **100** | 100 | **100** | ≥ 95 |
-| **Accessibility** | 97 | **100** | 97 | **100** | ≥ 95 |
-| **Best Practices** | 100 | **100** | 100 | **100** | ≥ 95 |
-| **SEO** | 100 | **100** | 100 | **100** | ≥ 95 |
-| **Agentic Browsing** *(bônus LH 13)* | 67 | **100** | 67 | **100** | — |
+| Categoria (Lighthouse 13.9.1) | Mobile (V2) | Desktop (V2) | Meta | Status |
+| :--- | :---: | :---: | :---: | :---: |
+| **Performance** | **100** | **100** | ≥ 95 | PASS |
+| **Accessibility** | **100** | **100** | ≥ 95 | PASS |
+| **Best Practices** | **100** | **100** | ≥ 95 | PASS |
+| **SEO** | **100** | **100** | ≥ 95 | PASS |
+| **Agentic Browsing** *(LH 13)* | **100** | **100** | — | PASS |
 
-- **Suíte E2E Chromium (Playwright):** **23/23 checks aprovados** (`0` erros de console, `0` erros de página, `0` requisições ≥ 400).
-- **Redirecionamentos 301 (`public/_redirects`):** **58 regras** (`54` estáticas + `4` dinâmicas com splat, `0` duplicatas, `0` regra circular em `/`); **32/32 rotas testadas via `curl`** retornaram `301` com `Location` exato.
-- **Headers de segurança & cache (`public/_headers`):** validados em `/`, `/llms.txt`, `/sitemap.xml`, `/robots.txt`, `/favicon.svg` e `/og-cover.png`.
-- **Artefatos de `dist/`:** `index.html` (`270.555 B` raw / `53,2 KB` gzipped), `_astro/` (`54` arquivos otimizados), `_redirects`, `_headers`, `llms.txt`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `og-cover.png`. Nenhuma screenshot foi colocada dentro de `public/`.
+- **Auditoria de resíduos (`dist/index.html`, `dist/llms.txt`, `sitemap.xml`, `robots.txt`, `_headers`, `_astro/*.js`, `_astro/*.css`):** **`0` ocorrências** de `guilherme`, `94.804`, `duas gerações`, `2 gerações`, `<form`, `#264338`, `38, 67, 56`, `36, 74, 57`.
+- **Suíte E2E Chromium (Playwright):** **`27/27` checks aprovados** (`0` erros de console, `0` erros de página, `0` respostas HTTP ≥ 400, `0px` de overflow horizontal em `1440px`, `1080px`, `390px` e `375px`).
+- **Redirecionamentos 301 (`public/_redirects`):** **`58` regras** (`54` estáticas + `4` splats), incluindo `/casos-antes-e-depois` → `/#casos` (`301`) e `/guilherme-benedecti` → `/` (`301`); `8/8` rotas testadas via `curl` retornaram `301` com `Location` exato.
+- **Pacote `dist/` otimizado:** **`19 MB` total** (`index.html`: `350.022 B` raw / **`61.373 B`** gzipped; `dist/_astro/`: `263` arquivos / **`16.98 MB`**, com **`0` `.png`** — `119` `.avif` / `8.67 MB`, `123` `.webp` / `5.95 MB`, `11` `.jpg` / `2.06 MB`, `9` `.woff2` / `0.27 MB`, `1` `.js` / `0.03 MB`).
+- **Ativos de marca/SEO em `dist/`:** `favicon.ico` (`8.184 B`), `favicon.png` (`6.441 B`), `favicon-32x32.png` (`2.357 B`), `apple-touch-icon.png` (`17.353 B`), `favicon.svg` (`24.086 B`), `logo-benedecti.png` (`135.443 B`), `og-cover.png` (`359.983 B`), `.nojekyll`, `_redirects`, `_headers`, `robots.txt`, `sitemap.xml`, `llms.txt`.
 
 ---
 
-## 2. Core Web Vitals & Métricas de Desempenho (v2 — final)
+## 2. Core Web Vitals & Métricas de Desempenho (V2)
 
-| Métrica | Mobile (throttling simulado) | Desktop (`--preset=desktop`) | Evolução v1 → v2 (Mobile) |
-| :--- | :---: | :---: | :--- |
-| **FCP** (*First Contentful Paint*) | **`0.9 s`** (score 1.00) | **`0.3 s`** (score 1.00) | mantido (`0.9 s`) |
-| **LCP** (*Largest Contentful Paint*) | **`1.9 s`** (score 0.98) | **`0.4 s`** (score 1.00) | mantido (`1.9 s`) |
-| **CLS** (*Cumulative Layout Shift*) | **`0.019`** (score 1.00) | **`0.008`** (score 1.00) | mantido (`0.019`) |
-| **TBT** (*Total Blocking Time*) | **`50 ms`** (score 1.00) | **`0 ms`** (score 1.00) | **`160 ms` → `50 ms`** (`-68,8%`) |
-| **Speed Index** | **`0.9 s`** (score 1.00) | **`0.3 s`** (score 1.00) | mantido (`0.9 s`) |
-| **TTI** (*Time to Interactive*) | **`1.9 s`** (score 0.99) | **`0.4 s`** (score 1.00) | **`2.1 s` → `1.9 s`** |
+| Métrica | Mobile (throttling simulado) | Desktop (`--preset=desktop`) | Score |
+| :--- | :---: | :---: | :---: |
+| **FCP** (*First Contentful Paint*) | **`1.0 s`** | **`0.3 s`** | `1.00` / `1.00` |
+| **LCP** (*Largest Contentful Paint*) | **`1.0 s`** | **`0.4 s`** | `1.00` / `1.00` |
+| **CLS** (*Cumulative Layout Shift*) | **`0.018`** | **`0.006`** | `1.00` / `1.00` |
+| **TBT** (*Total Blocking Time*) | **`10 ms`** | **`0 ms`** | `1.00` / `1.00` |
+| **Speed Index** | **`1.0 s`** | **`0.3 s`** | `1.00` / `1.00` |
+| **TTI** (*Time to Interactive*) | **`1.1 s`** | **`0.4 s`** | `1.00` / `1.00` |
 
 ### Observações técnicas não bloqueantes (Lighthouse 13.9.1)
-- `unused-css-rules` (Mobile): economia estimada de `10 KiB` (CSS Tailwind v4 inline; sem stylesheet render-blocking).
-- `image-delivery-insight` (Desktop): economia estimada de `60 KiB` (imagens já em AVIF/WebP com Sharp e `sizes` responsivos).
-- `network-dependency-tree-insight`: cadeia enxuta com HTML gzip (`~53 KB`), fontes self-hosted `woff2` e hero AVIF `loading="eager"`.
-- O insight `forced-reflow-insight` (~36 ms em v1) foi **eliminado** na v2 após `@engenharia-astro` agendar `updateScrollUI()` e leituras de `getBoundingClientRect()` em `requestAnimationFrame`.
+- `unused-css-rules`: economia estimada de `10 KiB` no Mobile (score `1.00` no Desktop).
+- `image-delivery-insight`: economia estimada de `6 KiB` no Mobile e `44 KiB` no Desktop (todas as imagens já entregues em AVIF/WebP com `sizes` responsivos).
+- `network-dependency-tree-insight`: cadeia de carregamento leve (`61 KB` HTML gzip, fontes `woff2` self-hosted, hero AVIF eager).
 
 ---
 
-## 3. Loop de Correções Aplicadas (v1 → v2)
-
-A auditoria inicial (v1) identificou **3 ajustes cirúrgicos** (mais 1 melhoria bônus de reflow) corrigidos por `@engenharia-astro` e re-validados em novo `npm run build`:
-
-| # | Arquivo | Problema detectado na v1 | Correção aplicada | Resultado na v2 |
-| :-: | :--- | :--- | :--- | :--- |
-| 1 | `src/components/ReputationSection.astro:27` | Lighthouse `aria-prohibited-attr` e `agent-accessibility-tree` falharam porque `aria-label` estava em `<div>` genérico sem `role`. | Adicionado `role="img"` em `.reputation__stars`. | Accessibility **`97` → `100`** · Agentic Browsing **`67` → `100`** |
-| 2 | `src/components/Footer.astro:58` | Único check E2E falho (`whatsapp_links_prefilled`: `10/11`): link de WhatsApp do rodapé apontava para `whatsappBaseUrl` sem `?text=`. | Trocado para `buildWhatsappUrl(whatsappMessages.general)`. | **`11/11`** links `wa.me` pré-preenchidos (`PASS`) |
-| 3 | `src/components/Footer.astro:89,94` | Screenshot `desktop-contact-footer.png` mostrou quebra em `CRO-` / `SP 94.804` (`.footer__cro` já existia no CSS, mas não no markup). | Envolvidos `{responsibleDoctor.cro}` e `{secondDoctor.croDisplay}` em `<span class="footer__cro">` (`white-space: nowrap;`) com quebra limpa antes do registro do Dr. Guilherme. | Visualmente confirmado em `desktop-contact-footer.png` (`CRO-SP 94.804` íntegro) |
-| 4 | `src/layouts/BaseLayout.astro:137-169` | *(Bônus)* `forced-reflow-insight` (~36 ms no load). | `updateScrollUI()` e leituras `getBoundingClientRect()` agrupados via `requestAnimationFrame`. | Mobile TBT **`160 ms` → `50 ms`**, Performance **`97` → `100`** |
-
----
-
-## 4. Checklist Completo E2E (Playwright / Chromium Headless)
+## 3. Checklist Completo E2E (Playwright / Chromium Headless — 27/27 PASS)
 
 | Check | Status | Evidência |
 | :--- | :---: | :--- |
-| Único `<h1>` | PASS | `count=1` (`Ortodontia de precisão, cuidado da ATM e medicina do sono.`) |
-| Fontes carregadas | PASS | `Newsreader Variable (normal)`, `Newsreader Variable (italic)`, `Plus Jakarta Sans Variable (normal)` |
-| 6 âncoras no menu sticky | PASS | `#inicio`, `#tratamentos`, `#sobre`, `#clinica`, `#duvidas`, `#contato` (todos os alvos existem) |
-| `scrollspy` ao rolar | PASS | `#tratamentos` marcado com `aria-current="true"` |
-| Side-Drawer `<dialog>` | PASS | Abriu `Sistema Autoral PRO-AID — Colagem Indireta Colitti-Benedecti`; fechou via `Escape` e via botão X |
-| Guia DTM & Epworth (abas + soma) | PASS | DTM `3` sinais; Epworth `12/24` (`Sonolência diurna significativa (11 a 15)`); aviso ético CFO visível; links WhatsApp dinâmicos com pontuação |
-| Filtro FAQ + acordeão | PASS | `12` perguntas totais → `2` filtradas em `DTM & Bruxismo`; `aria-expanded` alternou `false → true` |
-| Map Facade click-to-load | PASS | `0` iframes no load inicial → `1` iframe Google Maps após clique em `Carregar mapa interativo` |
-| Formulário estático + handoff WhatsApp | PASS | Exibiu painel de confirmação com link `wa.me/5513991575748` contendo dados preenchidos codificados |
-| Links WhatsApp pré-preenchidos | PASS | `11/11` links `wa.me/5513991575748` possuem parâmetro `?text=` |
-| NAP texto puro + CRO-SP + zero vazamentos | PASS | Endereço (`Av. Conselheiro Nébias, 580`, `Boqueirão`, `11045-002`) e telefones em `#contato` e `<footer>`; `CRO-SP 22.747` e `94.804` visíveis; `0` vazamentos (`verificationNote`, `mestrando`, `EPAO`, `Paquetá`, `11045-000`) |
-| Imagens (`width`/`height`/`alt`/upscale) | PASS | `5/5` imagens com dimensões e `alt`; retratos renderizados em `294×393px` sobre `296×394/395px` nativos (zero upscale) |
-| Head sem duplicatas | PASS | `1` charset, `1` viewport, `1` `<title>` (`63` chars), `1` meta description (`153` chars), `1` canonical, `llms.txt` e `og-cover.png` presentes |
-| JSON-LD `@graph` | PASS | `1` script, `15` nós, `27` `@id`s únicos, **`0` referências quebradas** |
-| Animações & tema | PASS | `0` elementos `.reveal-on-scroll` presos em `opacity: 0`; exatamente `1` faixa `.surface-obsidian` |
-| Overflow horizontal | PASS | `0px` em `375px`, `0px` em `390px` e `0px` em `1440px` |
-| Erros de runtime/rede | PASS | `0` console errors, `0` page errors, `0` respostas HTTP ≥ 400 |
+| `fonts_loaded` | PASS | `Newsreader Variable (normal)`, `Newsreader Variable (italic)`, `Plus Jakarta Sans Variable (normal)` |
+| `header_1440` | PASS | Logo oficial horizontal visível, `7` links em linha única (`spread=0px`, `wrapped=0`), sem hamburger |
+| `overflow_1440` | PASS | `0px` |
+| `header_1080` | PASS | Logo oficial horizontal visível, `7` links em linha única (`spread=0px`, `wrapped=[]`, `right_ovf=[]`), sem hamburger |
+| `overflow_1080` | PASS | `0px` |
+| `header_1079_hamburger` | PASS | Abaixo de `1080px`: `nav` oculta e botão hamburger visível |
+| `overflow_390` / `overflow_375` | PASS | `0px` em ambos |
+| `mobile_drawer_390` | PASS | Drawer `<dialog id="mobile-nav">` abre e fecha corretamente |
+| `hero_section` | PASS | Único `<h1>`, imagem `hero-editorial-harmony` (`576×768` AVIF), apenas `Dr. Douglas Benedecti · CRO-SP 22.747` |
+| `cases_count_10` | PASS | `10` cards presentes e visíveis em `#casos` |
+| `cases_filter_agenesia` | PASS | Filtro `Agenesia & Alinhadores` reduz para `2` cards visíveis |
+| `cases_stage_switch` | PASS | `caso-01-agenesia-incisivo-lateral`: botão etapa `02` altera `activeStage=1`, oculta painel `0`, exibe painel `1` (`naturalWidth=633`) |
+| `cases_lightbox` | PASS | `<dialog id="case-lightbox">` abre (`imgW=1040`, `2 / 3`), navega `ArrowLeft` (`1 / 3`) / `ArrowRight` (`2 / 3`) e fecha via `Escape` |
+| `specialist_section` | PASS | `1` único card, foto real `dr-douglas-benedecti` (`400×500` AVIF), sem Guilherme/`94.804` |
+| `clinic_section` | PASS | Título exato `"Um ambiente pensado para calma, clareza e tempo dedicado a você."` + foto `consultorio-benedecti` (`662×496` AVIF) posicionada abaixo |
+| `zero_forms` | PASS | `0` tags `<form>` em toda a página |
+| `contact_direct_links` | PASS | `2` links `tel:` e `10/10` links `wa.me` com `?text=` pré-preenchido |
+| `map_facade` | PASS | `0 → 1` iframe Google Maps após clique em `[data-map-load]` |
+| `footer_brand_and_cro` | PASS | Logo oficial horizontal visível + apenas `Dr. Douglas Benedecti · CRO-SP 22.747` |
+| `reveal_animations` | PASS | `0` elementos `.reveal-on-scroll` presos em `opacity < 0.1` |
+| `json_ld_valid` | PASS | `1` script JSON-LD válido (`14` nós `@graph`), `0` Guilherme / `94.804` |
+| `visible_images_loaded` | PASS | `0` imagens visíveis quebradas |
+| `console_errors` / `page_errors` / `http_4xx_5xx` | PASS | `0` erros em Desktop (`1440px`) e Mobile (`390px`) |
 
 ---
 
-## 5. Auditoria de Infraestrutura Cloudflare Pages
+## 4. Redirecionamentos Spot-Check (`curl` em `127.0.0.1:4322`)
 
-### 5.1 `public/_headers` (validado em `dist/_headers`)
-- `/*`: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`. Sem CSP excessivo para não bloquear estilos inline do Astro, JSON-LD ou o iframe do Google Maps carregado ao clicar no facade.
-- `/` e `/index.html`: `Cache-Control: public, max-age=0, must-revalidate`.
-- `/_astro/*`: `Cache-Control: public, max-age=31536000, immutable`.
-- `/favicon.svg`: `Cache-Control: public, max-age=31536000`.
-- `/og-cover.png`: `Cache-Control: public, max-age=2592000, stale-while-revalidate=86400`.
-- `/llms.txt`, `/robots.txt`, `/sitemap.xml`: `Cache-Control: public, max-age=3600` com `Content-Type` explícito (`utf-8`).
-
-### 5.2 `public/_redirects` — 58 Regras 301 (54 estáticas + 4 splats)
-
-| Grupo | Origens (com e sem `/` quando aplicável) | Destino (`301`) |
-| :--- | :--- | :--- |
-| Corpo Clínico (6) | `/ortodontistas`, `/douglas-benedecti`, `/guilherme-benedecti` | `/#sobre` |
-| Tratamentos & Casos (16) | `/especialidades`, `/ortodontia`, `/tipos-de-aparelhos`, `/invisalign-aparelho-transparente`, `/colagem-indireta-1`, `/casos-antes-e-depois`, `/atm-e-dor-orofacial`, `/ronco-e-apneia` | `/#tratamentos` |
-| Autoavaliações (4) | `/teste-dores-atm`, `/teste-disturbio-sono` | `/#clinica` |
-| FAQs (8) | `/perguntas-mais-comuns`, `/faqs-ortodontia`, `/perguntas-dores-faciais`, `/faqs-ronco-e-apnia` *(typo legado preservado)* | `/#duvidas` |
-| Contato (4) | `/contato`, `/obrigado` | `/#contato` |
-| Blog & Taxonomias (13) | `/blog`, `/single-post/2014/10/28/porque-usar-um-aparelho-transparente`, `/blog/archive/2014/10`, `/blog/hashtags/dicas`, `/blog/hashtags/aparelhoinvis%C3%ADvel`, `/blog/hashtags/infogr%C3%A1fico`, `/blog-feed.xml` | `/#tratamentos` |
-| Sitemaps Wix (3) | `/pages-sitemap.xml`, `/blog-posts-sitemap.xml`, `/blog-categories-sitemap.xml` | `/sitemap.xml` |
-| Splats dinâmicos (4) | `/blog/archive/*`, `/blog/hashtags/*`, `/blog/*`, `/single-post/*` | `/#tratamentos` |
-
-> **Regra de segurança verificada:** não há nenhuma regra em `/` (zero risco de loop circular), e todas as rotas estáticas precedem as dinâmicas conforme exigido pelo Cloudflare Pages.
+| Rota | Status | `Location` |
+| :--- | :---: | :--- |
+| `/guilherme-benedecti` | `301` | `/` |
+| `/guilherme-benedecti/` | `301` | `/` |
+| `/casos-antes-e-depois` | `301` | `/#casos` |
+| `/casos-antes-e-depois/` | `301` | `/#casos` |
+| `/ortodontistas` | `301` | `/#sobre` |
+| `/douglas-benedecti` | `301` | `/#sobre` |
+| `/invisalign-aparelho-transparente` | `301` | `/#tratamentos` |
+| `/faqs-ronco-e-apnia` | `301` | `/#duvidas` |
 
 ---
 
-## 6. Screenshots de QA (`docs/qa-screenshots/`)
+## 5. Screenshots de QA V2 (`docs/qa-screenshots/`)
 
 | Arquivo | Viewport | Tamanho | Verificação visual |
 | :--- | :---: | :---: | :--- |
-| `desktop-hero.png` | `1440×900` | `397 KB` | Header sticky limpo, H1 em 3 linhas, foto editorial da recepção, CTAs e CRO-SP acima da dobra. |
-| `desktop-treatments.png` | `1440×900` | `339 KB` | Scrollspy em `Tratamentos`, nota ética CFO discreta, Card 01 split horizontal e Card 02 alinhados. |
-| `desktop-drawer-open.png` | `1440×900` | `270 KB` | Side-drawer `<dialog>` do Sistema PRO-AID aberto, tipografia legível, botão X e CTA WhatsApp fixo no rodapé. |
-| `desktop-professionals.png` | `1440×900` | `233 KB` | Retrato do Dr. Douglas em Gallery Mat (`294×393px`, sem pixelização), `CRO-SP 22.747` e bio editorial. |
-| `desktop-clinic-guide.png` | `1440×900` | `299 KB` | Sala clínica minimalista + jornada numerada `01`–`04` (Bronze fosco) com excelente respiro. |
-| `desktop-contact-footer.png` | `1440×900` | `129 KB` | *(Atualizada pós-fix)* Formulário + rodapé mineral em 4 colunas, **`CRO-SP 94.804` íntegro sem quebra**, nota CFO e LGPD. |
-| `mobile-hero.png` | `390×844` | `121 KB` | Cabeçalho mobile limpo, H1 balanceado, CTA acessível e imagem hero aparecendo na dobra inicial. |
-| `mobile-full-check.png` | `390×844` | `170 KB` | Seção de tratamentos em 1 coluna, nota CFO, imagem macro nítida, botão WhatsApp discreto e zero overflow. |
+| `v2-desktop-hero.png` | `1440×900` | `405 KB` | Header azul sóbrio com logo oficial horizontal e 7 links em 1 linha, H1, foto `hero-editorial-harmony`, CTAs e `Dr. Douglas Benedecti · CRO-SP 22.747`. |
+| `v2-desktop-treatments.png` | `1440×900` | `248 KB` | Nota ética CFO referenciando `#casos`, Card 01 com macro de alinhador e Card 02 alinhados na paleta azul. |
+| `v2-desktop-cases.png` | `1440×900` | `525 KB` | Grade de Casos Clínicos com filtros, pranchas nítidas, controles de etapa (`01` / `02` / `03`) e botão `Ampliar prancha`. |
+| `v2-desktop-cases-lightbox.png` | `1440×900` | `588 KB` | Lightbox `<dialog>` aberto com prancha ampliada, tarja de privacidade sóbria, legenda da etapa e navegação `Anterior` / `2 / 3` / `Próxima`. |
+| `v2-desktop-specialist.png` | `1440×900` | `255 KB` | Retrato real do Dr. Douglas Benedecti em Gallery Mat com jaleco oficial, `CRO-SP 22.747` e card único editorial. |
+| `v2-desktop-clinic.png` | `1440×900` | `364 KB` | Foto real do consultório com logotipo azul iluminado na parede posicionada abaixo do título e ao lado da jornada numerada `01`–`04`. |
+| `v2-desktop-contact-footer.png` | `1440×900` | `121 KB` | Contato sem formulário (links diretos + Map Facade) e rodapé em 4 colunas com logo oficial horizontal e apenas `Dr. Douglas Benedecti · CRO-SP 22.747`. |
+| `v2-mobile-hero.png` | `390×844` | `100 KB` | Header mobile limpo com logo e hamburger, H1 balanceado, CTA e foto editorial acima/na dobra inicial. |
+| `v2-mobile-cases.png` | `390×844` | `112 KB` | Filtros quebrados de forma limpa em 1 coluna, primeiro card de caso clínico sem overflow horizontal. |

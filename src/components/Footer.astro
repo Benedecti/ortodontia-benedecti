@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import logoHorizontal from '../assets/images/logo-benedecti-horizontal.png';
 import Icon from './Icon.astro';
 import {
   buildWhatsappUrl,
@@ -7,7 +9,6 @@ import {
   clinicOfficialGoogleName,
   contactSection,
   navigationLinks,
-  professionalsSection,
   responsibleDoctor,
   socialLinks,
   whatsappMessages,
@@ -15,7 +16,6 @@ import {
 
 const navItems = [{ label: 'Início', href: '#inicio' }, ...navigationLinks];
 const youtubeLink = socialLinks.find((item) => item.id === 'youtube');
-const secondDoctor = professionalsSection.doctors[1];
 const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
 ---
 
@@ -24,8 +24,17 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     <div class="footer__grid">
       <div class="footer__col footer__brand-col">
         <a class="footer-brand" href="#inicio" aria-label={`${clinicName} — voltar ao topo`}>
-          <Icon name="monogram" size={30} class="footer-brand__monogram" />
-          <span class="footer-brand__name">{clinicName}</span>
+          <Image
+            src={logoHorizontal}
+            alt={clinicName}
+            widths={[240, 360, 480]}
+            sizes="114px"
+            width={1200}
+            height={380}
+            loading="lazy"
+            decoding="async"
+            class="footer-brand__logo"
+          />
         </a>
         <p class="footer__tagline">{contactSection.footer.tagline}</p>
       </div>
@@ -91,15 +100,6 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
           <br />
           {responsibleDoctor.name} · <span class="footer__cro">{responsibleDoctor.cro}</span>
         </p>
-        {
-          secondDoctor && (
-            <p class="footer__rt footer__rt--secondary tabular-nums">
-              {secondDoctor.name}
-              <br />
-              <span class="footer__cro">{secondDoctor.croDisplay}</span>
-            </p>
-          )
-        }
         <p class="footer__notice">{contactSection.footer.ethicalNotice}</p>
       </div>
     </div>
@@ -145,20 +145,14 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
   .footer-brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    color: var(--ink-primary);
     text-decoration: none;
   }
 
-  .footer-brand :global(.footer-brand__monogram) {
-    color: var(--accent-primary);
-  }
-
-  .footer-brand__name {
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-    font-weight: 400;
-    letter-spacing: -0.015em;
+  .footer-brand__logo {
+    display: block;
+    height: 36px;
+    width: auto;
+    max-width: none;
   }
 
   .footer__tagline {
@@ -235,11 +229,6 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     font-size: var(--text-sm);
     line-height: 1.58;
     color: var(--ink-primary);
-  }
-
-  .footer__rt--secondary {
-    margin-top: 0.5rem;
-    color: var(--ink-secondary);
   }
 
   .footer__cro {

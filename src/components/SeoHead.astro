@@ -62,7 +62,10 @@ const safeJsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 <link rel="alternate" hreflang="x-default" href={canonical} />
 
 <!-- Ícones, Sitemap & GEO (llmstxt.org) -->
+<link rel="icon" href={`${base}/favicon.ico`} sizes="48x48" />
 <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+<link rel="icon" type="image/png" sizes="32x32" href={`${base}/favicon-32x32.png`} />
+<link rel="apple-touch-icon" sizes="180x180" href={`${base}/apple-touch-icon.png`} />
 <link rel="sitemap" type="application/xml" title="Sitemap" href={`${base}/sitemap.xml`} />
 <link
   rel="alternate"

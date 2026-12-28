@@ -1,6 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
-import clinicalSuiteImage from '../assets/editorial/clinical-suite-minimal.png';
+import consultorioImage from '../assets/images/consultorio-benedecti.jpg';
 import Icon from './Icon.astro';
 import {
   buildWhatsappUrl,
@@ -31,23 +31,23 @@ const sleepWaHref = buildWhatsappUrl(sleepGuide.whatsappMessage);
       <figure class="clinic__media reveal-on-scroll">
         <div class="parallax-frame clinic__image-frame" data-parallax-frame>
           <Picture
-            src={clinicalSuiteImage}
+            src={consultorioImage}
             formats={['avif', 'webp']}
-            widths={[480, 768, 1152]}
+            widths={[480, 768, 1152, 1600]}
             sizes="(max-width: 1023px) calc(100vw - 40px), 46vw"
             alt={clinicExperienceSection.imageAlt}
-            width={1152}
-            height={864}
+            width={2000}
+            height={1500}
             loading="lazy"
             decoding="async"
-            quality={78}
+            quality={82}
             class="parallax-media clinic__img"
             style="--parallax-scale: 1.07;"
             data-parallax-media
           />
         </div>
         <figcaption class="clinic__caption">
-          Ambiente projetado para serenidade, ergonomia e rigor de biossegurança — Boqueirão, Santos.
+          Consultório real da Clínica de Ortodontia Benedecti no Boqueirão, Santos — duas cadeiras clínicas, luz natural e biossegurança rigorosa.
         </figcaption>
       </figure>
 
@@ -388,6 +388,7 @@ const sleepWaHref = buildWhatsappUrl(sleepGuide.whatsappMessage);
 <style>
   .clinic {
     padding-block: var(--section-py);
+    border-top: 1px solid var(--border-subtle);
   }
 
   .clinic__intro {

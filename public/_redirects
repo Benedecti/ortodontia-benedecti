@@ -7,17 +7,17 @@
 # proxies/crawlers que ignoram fragmentos caem na URL canonica "/".
 
 # ---------------------------------------------------------------------------
-# 1. Corpo Clinico (#sobre) — 3 subpaginas Wix (com e sem barra final)
+# 1. Especialista (#sobre) & pagina removida (/) — 3 subpaginas Wix
 # ---------------------------------------------------------------------------
 /ortodontistas /#sobre 301
 /ortodontistas/ /#sobre 301
 /douglas-benedecti /#sobre 301
 /douglas-benedecti/ /#sobre 301
-/guilherme-benedecti /#sobre 301
-/guilherme-benedecti/ /#sobre 301
+/guilherme-benedecti / 301
+/guilherme-benedecti/ / 301
 
 # ---------------------------------------------------------------------------
-# 2. Tratamentos, Especialidades & Casos (#tratamentos) — 8 subpaginas Wix
+# 2. Tratamentos, Especialidades (#tratamentos) & Casos (#casos) — 8 subpaginas Wix
 # ---------------------------------------------------------------------------
 /especialidades /#tratamentos 301
 /especialidades/ /#tratamentos 301
@@ -29,8 +29,8 @@
 /invisalign-aparelho-transparente/ /#tratamentos 301
 /colagem-indireta-1 /#tratamentos 301
 /colagem-indireta-1/ /#tratamentos 301
-/casos-antes-e-depois /#tratamentos 301
-/casos-antes-e-depois/ /#tratamentos 301
+/casos-antes-e-depois /#casos 301
+/casos-antes-e-depois/ /#casos 301
 /atm-e-dor-orofacial /#tratamentos 301
 /atm-e-dor-orofacial/ /#tratamentos 301
 /ronco-e-apneia /#tratamentos 301

@@ -8,15 +8,15 @@
  * - API oEmbed do YouTube (@benedecti e @invisalignbrasil)
  *
  * Compliance ético (Resoluções CFO 118/2012 e 196/2019):
- * - CRO-SP confirmados exibidos explicitamente; nenhum registro/EPAO inventado.
+ * - CRO-SP confirmado exibido explicitamente; nenhum registro/EPAO inventado.
  * - Sem promessas garantidas de resultado, preços, descontos ou sensacionalismo.
- * - Sem fotos clínicas intraorais de "antes e depois" na landing page boutique;
- *   os casos reais de /casos-antes-e-depois foram convertidos em descrições educacionais.
+ * - Acervo de 10 séries clínicas reais em `#casos` com caráter estritamente
+ *   educativo e identidade dos pacientes preservada (Res. CFO 196/2019).
  * - Nenhum depoimento fictício: reputação baseada exclusivamente em dados verificados.
  */
 
 export interface DoctorProfile {
-  id: 'douglas-benedecti' | 'guilherme-benedecti';
+  id: 'douglas-benedecti';
   name: string;
   shortName: string;
   croDisplay: string;
@@ -44,6 +44,36 @@ export interface TreatedCaseSummary {
   classification: string;
   approach: string;
   note?: string;
+}
+
+export type ClinicalCaseCategory =
+  | 'todos'
+  | 'ortodontia-ortopedia'
+  | 'ortognatica-multidisciplinar'
+  | 'agenesia-alinhadores';
+
+export interface ClinicalCaseCategoryOption {
+  id: ClinicalCaseCategory;
+  label: string;
+}
+
+export interface ClinicalCaseStage {
+  imageKey: string;
+  label: string;
+  caption: string;
+}
+
+export interface ClinicalCaseItem {
+  id: string;
+  number: string;
+  category: Exclude<ClinicalCaseCategory, 'todos'>;
+  categoryLabel: string;
+  title: string;
+  classification: string;
+  duration?: string;
+  summary: string;
+  approach: string;
+  stages: ClinicalCaseStage[];
 }
 
 export interface RelatedVideo {
@@ -260,13 +290,13 @@ export const unverifiedSocialPendingClientConfirmation = {
 export const redirectReference: RedirectEntry[] = [
   { from: '/ortodontistas', to: '/#sobre', priority: 'alta' },
   { from: '/douglas-benedecti', to: '/#sobre', priority: 'alta' },
-  { from: '/guilherme-benedecti', to: '/#sobre', priority: 'alta' },
+  { from: '/guilherme-benedecti', to: '/', priority: 'alta' },
   { from: '/especialidades', to: '/#tratamentos', priority: 'alta' },
   { from: '/ortodontia', to: '/#tratamentos', priority: 'alta' },
   { from: '/tipos-de-aparelhos', to: '/#tratamentos', priority: 'alta' },
   { from: '/invisalign-aparelho-transparente', to: '/#tratamentos', priority: 'alta' },
   { from: '/colagem-indireta-1', to: '/#tratamentos', priority: 'alta' },
-  { from: '/casos-antes-e-depois', to: '/#tratamentos', priority: 'media' },
+  { from: '/casos-antes-e-depois', to: '/#casos', priority: 'media' },
   { from: '/atm-e-dor-orofacial', to: '/#tratamentos', priority: 'alta' },
   { from: '/ronco-e-apneia', to: '/#tratamentos', priority: 'alta' },
   { from: '/teste-dores-atm', to: '/#clinica', priority: 'media' },
@@ -288,7 +318,8 @@ export const redirectReference: RedirectEntry[] = [
 
 export const navigationLinks = [
   { label: 'Tratamentos', href: '#tratamentos' },
-  { label: 'Corpo Clínico', href: '#sobre' },
+  { label: 'Casos Clínicos', href: '#casos' },
+  { label: 'Especialista', href: '#sobre' },
   { label: 'A Clínica', href: '#clinica' },
   { label: 'Dúvidas', href: '#duvidas' },
   { label: 'Contato', href: '#contato' },
@@ -303,7 +334,7 @@ export const heroContent = {
   headline: 'Ortodontia de precisão, cuidado da ATM e medicina do sono.',
   headlineItalicHighlight: 'precisão',
   subtitle:
-    'Duas gerações dedicadas ao diagnóstico criterioso e ao planejamento individualizado em Ortodontia, Dor Orofacial e Distúrbios do Sono — com serenidade, rigor científico e técnica autoral.',
+    'Mais de quatro décadas dedicadas ao diagnóstico criterioso e ao planejamento individualizado em Ortodontia, Dor Orofacial e Distúrbios do Sono — com atendimento conduzido pessoalmente pelo especialista, rigor científico e técnica autoral.',
   primaryCta: {
     label: 'Agendar Avaliação',
     whatsappMessage: whatsappMessages.hero,
@@ -312,11 +343,12 @@ export const heroContent = {
     label: 'Explorar Tratamentos',
     href: '#tratamentos',
   },
-  credentialLine: 'Dr. Douglas Benedecti · CRO-SP 22.747  |  Dr. Guilherme Benedecti · CRO-SP 94.804',
+  credentialLine:
+    'Dr. Douglas Benedecti · CRO-SP 22.747 · Mestre e Especialista em Ortodontia e Dor Orofacial',
   imageKey: 'hero-clinic-architecture' as const,
   imageAlt:
-    'Recepção arquitetônica serena da clínica odontológica em tons de porcelana quente, madeira natural e luz costeira suave',
-  imageCaption: 'Av. Conselheiro Nébias, 580 · Conjunto 21 · Boqueirão, Santos',
+    'Retrato editorial representando harmonia facial, equilíbrio oclusal e serenidade — Clínica de Ortodontia Benedecti em Santos',
+  imageCaption: 'Harmonia facial, equilíbrio oclusal e qualidade do sono · Boqueirão, Santos',
 };
 
 /* -------------------------------------------------------------------------- */
@@ -333,13 +365,13 @@ export const authoritySection = {
       number: '01',
       title: 'Experiência e Base Acadêmica',
       description:
-        'Mais de quatro décadas de prática ortodôntica desde 1981, somadas à docência universitária na UNIMES, UNISANTA, Lusíadas e à atuação hospitalar no serviço de DTM/DOF do Instituto da Face e Pescoço (Hospital Ana Costa).',
+        'Mais de quatro décadas de prática ortodôntica desde 1981, somadas à docência universitária na UNIMES, UNISANTA, Lusíadas e à atuação como professor convidado do IBTB e do Curso de Diagnóstico e Planejamento em Cirurgia Ortognática.',
     },
     {
       number: '02',
       title: 'Técnica Autoral PRO-AID',
       description:
-        'Criadores da Técnica de Colagem Indireta de Bráquetes Colitti-Benedecti (Sistema PRO-AID), método difundido em cursos e palestras que busca maior exatidão no posicionamento dos acessórios e mais conforto na instalação.',
+        'Criada pelo Dr. Douglas Benedecti, a Técnica de Colagem Indireta de Bráquetes Colitti-Benedecti (Sistema PRO-AID) é difundida em cursos e palestras pelo país, buscando maior exatidão no posicionamento dos acessórios e mais conforto na instalação.',
     },
     {
       number: '03',
@@ -351,7 +383,7 @@ export const authoritySection = {
   metrics: [
     { value: '1981', label: 'Início da trajetória clínica' },
     { value: '5,0 / 5', label: 'Avaliação no Google (34 avaliações)' },
-    { value: '2', label: 'Gerações de especialistas em Santos' },
+    { value: 'PRO-AID', label: 'Técnica autoral de colagem indireta difundida no país' },
   ],
 };
 
@@ -365,7 +397,7 @@ export const treatmentsSection = {
   subtitle:
     'Selecione uma área para conhecer as indicações, os princípios de cuidado e as possibilidades terapêuticas discutidas em consulta presencial.',
   casesDisclaimer:
-    'Em respeito às diretrizes éticas do Conselho Federal de Odontologia (CFO), não expomos fotografias clínicas intraorais. Abaixo apresentamos descrições educacionais de condições tratadas em nossa prática.',
+    'As séries clínicas documentadas do nosso acervo estão reunidas na seção Casos Clínicos (#casos), com identidade dos pacientes preservada e caráter estritamente informativo e educacional sob responsabilidade técnica do Dr. Douglas Benedecti (CRO-SP 22.747), em conformidade com a Res. CFO 196/2019.',
   items: [
     {
       id: 'alinhadores-invisalign',
@@ -486,7 +518,7 @@ export const treatmentsSection = {
         'Protocolo laboratorial e clínico desenvolvido pelo Dr. Douglas Benedecti para posicionar bráquetes com rigor e menor tempo de cadeira.',
       editorialImageKey: 'clinical-suite-minimal',
       fullDescription: [
-        'A instalação tradicional de bráquetes diretamente na boca costuma ser longa e cansativa tanto para o paciente quanto para o profissional. A partir de anos de estudo clínico e docência, o Dr. Douglas Benedecti desenvolveu a Técnica de Colagem Indireta de Bráquetes Ortodônticos Colitti-Benedecti (Sistema PRO-AID), com aperfeiçoamentos realizados em conjunto com o Dr. Guilherme Benedecti.',
+        'A instalação tradicional de bráquetes diretamente na boca costuma ser longa e cansativa tanto para o paciente quanto para o profissional. A partir de anos de estudo clínico e docência, o Dr. Douglas Benedecti desenvolveu a Técnica de Colagem Indireta de Bráquetes Ortodônticos Colitti-Benedecti (Sistema PRO-AID).',
         'O protocolo divide o procedimento em duas etapas: uma fase laboratorial cuidadosa — em que cada acessório é planejado e posicionado sobre modelos de estudo com excelente visibilidade — seguida de uma fase clínica ágil, por meio de guias de transferência personalizadas.',
         'Difundida em palestras e cursos em diversas cidades do país, a metodologia é aplicada na rotina da clínica com foco em conforto, higiene no momento da adesão e acabamento ortodôntico criterioso.',
       ],
@@ -611,7 +643,7 @@ export const treatmentsSection = {
       treatedCases: [
         {
           title: 'DTM articular com redução de disco — visão multidisciplinar',
-          classification: 'Abordagem científica publicada pelo corpo clínico',
+          classification: 'Abordagem científica publicada pelo Dr. Douglas Benedecti',
           approach:
             'Protocolo diagnóstico e terapêutico integrado com foco no equilíbrio articular, controle de fatores desencadeantes e acompanhamento contínuo.',
         },
@@ -679,14 +711,309 @@ export const treatmentsSection = {
 };
 
 /* -------------------------------------------------------------------------- */
-/* Seção 4 — Sobre os Profissionais (#sobre)                                  */
+/* Seção 3B — Casos Clínicos Documentados (#casos)                            */
+/* -------------------------------------------------------------------------- */
+
+export const clinicalCasesSection = {
+  eyebrow: 'Acervo Clínico · Caráter Educativo',
+  title: 'Séries clínicas documentadas ao longo de décadas de prática.',
+  subtitle:
+    'Dez casos reais do acervo da Ortodontia Benedecti ilustrando diferentes diagnósticos e abordagens — da ortopedia precoce ao preparo ortodôntico-cirúrgico e aos alinhadores transparentes.',
+  ethicalDisclaimer:
+    'Nota ética (Res. CFO 196/2019): imagens e descrições possuem finalidade estritamente educativa e informativa, com identidade dos pacientes preservada. Cada caso é individual e conduzido sob responsabilidade técnica do Dr. Douglas Benedecti (CRO-SP 22.747). Os resultados apresentados são específicos de cada paciente e não configuram garantia de resultado idêntico.',
+  categories: [
+    { id: 'todos', label: 'Todos' },
+    { id: 'ortodontia-ortopedia', label: 'Ortodontia & Ortopedia' },
+    { id: 'ortognatica-multidisciplinar', label: 'Cirurgia Ortognática & DTM' },
+    { id: 'agenesia-alinhadores', label: 'Agenesia & Alinhadores' },
+  ] satisfies ClinicalCaseCategoryOption[],
+  items: [
+    {
+      id: 'caso-01-agenesia-incisivo-lateral',
+      number: '01',
+      category: 'agenesia-alinhadores',
+      categoryLabel: 'Agenesia & Alinhadores',
+      title: 'Ausência do Dente Incisivo Lateral (Agenesia do 12)',
+      classification: 'Classe I de Angle',
+      summary:
+        'A agenesia — ausência congênita de dentes na arcada — é uma condição frequente (podendo acometer até cerca de 15% da população conforme o elemento específico) e pode ser abordada com fechamento ortodôntico do espaço ou abertura para reabilitação com implante.',
+      approach:
+        'Neste caso de agenesia do elemento 12 em má-oclusão Classe I de Angle, optou-se pelo fechamento controlado do espaço por meio da mesialização da bateria superior direita.',
+      stages: [
+        {
+          imageKey: 'case-01-step-1',
+          label: 'Etapa Inicial',
+          caption: 'Registro inicial evidenciando ausência congênita do incisivo lateral superior (elemento 12).',
+        },
+        {
+          imageKey: 'case-01-step-2',
+          label: 'Em Tratamento',
+          caption: 'Acompanhamento da mecânica ortodôntica de mesialização para fechamento gradual do espaço.',
+        },
+        {
+          imageKey: 'case-01-step-3',
+          label: 'Finalização',
+          caption: 'Arcadas alinhadas com fechamento do espaço e equilíbrio oclusal ao término do tratamento.',
+        },
+      ],
+    },
+    {
+      id: 'caso-02-mordida-aberta-esqueletica',
+      number: '02',
+      category: 'ortognatica-multidisciplinar',
+      categoryLabel: 'Cirurgia Ortognática & DTM',
+      title: 'Mordida Aberta Esquelética (Ortognática)',
+      classification: 'Abordagem Multidisciplinar · 18 meses',
+      duration: '18 meses',
+      summary:
+        'A mordida aberta esquelética não se resolve exclusivamente com aparatologia ortodôntica, exigindo planejamento integrado entre Ortodontia, Cirurgia Ortognática, Fonoaudiologia, Psicologia e Clínica Geral.',
+      approach:
+        'Tratamento conduzido em 18 meses com duas etapas cirúrgicas: inicialmente expansão maxilar orto-assistida e, posteriormente, cirurgia ortognática para reposicionamento das bases esqueléticas.',
+      stages: [
+        {
+          imageKey: 'case-02-step-1',
+          label: 'Etapa Inicial',
+          caption: 'Documentação inicial demonstrando mordida aberta esquelética e desarmonia transversal.',
+        },
+        {
+          imageKey: 'case-02-step-2',
+          label: 'Em Tratamento',
+          caption: 'Fase de preparo ortodôntico e acompanhamento multidisciplinar após expansão maxilar orto-assistida.',
+        },
+        {
+          imageKey: 'case-02-step-3',
+          label: 'Finalização',
+          caption: 'Estabilidade oclusal e harmonia facial após cirurgia ortognática e apoio fonoaudiológico.',
+        },
+      ],
+    },
+    {
+      id: 'caso-03-prognatismo-mandibular',
+      number: '03',
+      category: 'ortognatica-multidisciplinar',
+      categoryLabel: 'Cirurgia Ortognática & DTM',
+      title: 'Prognatismo Mandibular (Classe III)',
+      classification: 'Ortodontia & Cirurgia Ortognática · 18 meses',
+      duration: '18 meses',
+      summary:
+        'O prognatismo mandibular Classe III de Angle caracteriza-se por crescimento excessivo da mandíbula, frequentemente associado a queixas funcionais e estéticas.',
+      approach:
+        'Planejamento multidisciplinar realizado em 18 meses integrando Ortodontia, Fonoaudiologia e Cirurgia Ortognática para reposicionamento harmônico das bases ósseas.',
+      stages: [
+        {
+          imageKey: 'case-03-step-1',
+          label: 'Etapa Inicial',
+          caption: 'Avaliação inicial do padrão facial e oclusal de Classe III por prognatismo mandibular.',
+        },
+        {
+          imageKey: 'case-03-step-2',
+          label: 'Finalização',
+          caption: 'Finalização após preparo ortodôntico, cirurgia ortognática e acompanhamento fonoaudiológico.',
+        },
+      ],
+    },
+    {
+      id: 'caso-04-mordida-aberta-dtm-sono',
+      number: '04',
+      category: 'ortognatica-multidisciplinar',
+      categoryLabel: 'Cirurgia Ortognática & DTM',
+      title: 'Mordida Aberta, DTM, Ronco e Apneia',
+      classification: 'Classe II Div. 1 · 14 meses',
+      duration: '14 meses',
+      summary:
+        'Quadro combinado envolvendo desordem temporomandibular (DTM), má-oclusão Classe II divisão 1 de Angle, mordida aberta anterior, mordida cruzada posterior, ronco e apneia.',
+      approach:
+        'Conduzido em 14 meses com Ortodontia, expansão orto-cirúrgica assistida, cirurgia ortognática e acompanhamento fonoaudiológico.',
+      stages: [
+        {
+          imageKey: 'case-04-step-1',
+          label: 'Etapa Inicial',
+          caption: 'Registro inicial evidenciando mordida aberta anterior, cruzamento posterior e padrão Classe II div. 1.',
+        },
+        {
+          imageKey: 'case-04-step-2',
+          label: 'Em Tratamento',
+          caption: 'Evolução do preparo orto-cirúrgico e da coordenação entre as arcadas.',
+        },
+        {
+          imageKey: 'case-04-step-3',
+          label: 'Finalização',
+          caption: 'Finalização oclusal e funcional após intervenção ortodôntico-cirúrgica e terapia fonoaudiológica.',
+        },
+      ],
+    },
+    {
+      id: 'caso-05-protrusao-maxilar-1',
+      number: '05',
+      category: 'ortodontia-ortopedia',
+      categoryLabel: 'Ortodontia & Ortopedia',
+      title: 'Protrusão Maxilar I (Ortopedia Precoce)',
+      classification: 'Classe II Div. 1 · 2 fases (24 + 24 meses)',
+      duration: '24 + 24 meses',
+      summary:
+        'Má-oclusão Classe II divisão 1 de Angle tratada precocemente em duas etapas para orientar o crescimento e reduzir o risco de agravamento esquelético.',
+      approach:
+        'Primeira fase com aparelho ortopédico removível (24 meses), seguida de aparatologia ortodôntica fixa (24 meses) — evitando a progressão da má-oclusão e uma possível necessidade cirúrgica na fase adulta.',
+      stages: [
+        {
+          imageKey: 'case-05-step-1',
+          label: 'Etapa Inicial',
+          caption: 'Avaliação inicial em fase de crescimento apresentando protrusão maxilar (Classe II div. 1).',
+        },
+        {
+          imageKey: 'case-05-step-2',
+          label: 'Em Tratamento',
+          caption: 'Acompanhamento intermediário com resposta ortopédica e transição para a fase fixa.',
+        },
+        {
+          imageKey: 'case-05-step-3',
+          label: 'Finalização',
+          caption: 'Relação oclusal e perfil equilibrados ao término das duas fases de acompanhamento.',
+        },
+      ],
+    },
+    {
+      id: 'caso-06-protrusao-maxilar-2',
+      number: '06',
+      category: 'ortodontia-ortopedia',
+      categoryLabel: 'Ortodontia & Ortopedia',
+      title: 'Protrusão Maxilar II',
+      classification: 'Classe II · Aparelho Extra-Oral & Fixo',
+      summary:
+        'Correção ortodôntica de má-oclusão Classe II com controle de ancoragem e mecânica direcionada em arcos segmentados.',
+      approach:
+        'Utilizou-se aparelho extra-oral associado à aparatologia ortodôntica fixa, com forças coadjuvantes de elásticos de Classe II intermaxilares em arcos segmentados.',
+      stages: [
+        {
+          imageKey: 'case-06-step-1',
+          label: 'Etapa Inicial',
+          caption: 'Registro diagnóstico evidenciando protrusão maxilar em má-oclusão de Classe II.',
+        },
+        {
+          imageKey: 'case-06-step-2',
+          label: 'Finalização',
+          caption: 'Encaixe oclusal ajustado e harmonia do perfil após uso do aparelho extra-oral e mecânica fixa.',
+        },
+      ],
+    },
+    {
+      id: 'caso-07-protrusao-maxilar-3',
+      number: '07',
+      category: 'ortodontia-ortopedia',
+      categoryLabel: 'Ortodontia & Ortopedia',
+      title: 'Protrusão Maxilar III (Pêndulum)',
+      classification: 'Classe II Div. 1 · Apoio Fonoaudiológico',
+      summary:
+        'Má-oclusão Classe II divisão 1 de Angle associada a hábitos de sucção digital e interposição lingual (deglutição atípica anterior).',
+      approach:
+        'Conduzido com aparelho "Pêndulum" para distalização dos molares e grade impedidora de língua, em atuação conjunta com apoio fonoaudiológico e psicológico.',
+      stages: [
+        {
+          imageKey: 'case-07-step-1',
+          label: 'Etapa Inicial',
+          caption: 'Documentação inicial revelando protrusão maxilar associada a sucção digital e interposição lingual.',
+        },
+        {
+          imageKey: 'case-07-step-2',
+          label: 'Em Tratamento',
+          caption: 'Fase ativa com distalização de molares (Pêndulum), grade impedidora e acompanhamento multidisciplinar.',
+        },
+        {
+          imageKey: 'case-07-step-3',
+          label: 'Finalização',
+          caption: 'Finalização com adequação do trespasse anterior e estabilidade funcional.',
+        },
+      ],
+    },
+    {
+      id: 'caso-08-mordida-profunda-apinhamento',
+      number: '08',
+      category: 'ortodontia-ortopedia',
+      categoryLabel: 'Ortodontia & Ortopedia',
+      title: 'Mordida Profunda Anterior e Apinhamento',
+      classification: 'Classe II Div. 2',
+      summary:
+        'Caso de Classe II divisão 2 de Angle caracterizado por sobremordida profunda e apinhamento do segmento ântero-superior.',
+      approach:
+        'Tratamento ortodôntico direcionado ao destravamento da oclusão, nivelamento dos incisivos superiores e reposicionamento mandibular anterior.',
+      stages: [
+        {
+          imageKey: 'case-08-step-1',
+          label: 'Etapa Inicial',
+          caption: 'Registro inicial com sobremordida profunda e apinhamento do segmento ântero-superior.',
+        },
+        {
+          imageKey: 'case-08-step-2',
+          label: 'Em Tratamento',
+          caption: 'Evolução do destravamento oclusal e alinhamento progressivo dos incisivos.',
+        },
+        {
+          imageKey: 'case-08-step-3',
+          label: 'Finalização',
+          caption: 'Arcadas niveladas, sobremordida controlada e guia anterior equilibrada.',
+        },
+      ],
+    },
+    {
+      id: 'caso-09-mordida-cruzada-posterior',
+      number: '09',
+      category: 'ortodontia-ortopedia',
+      categoryLabel: 'Ortodontia & Ortopedia',
+      title: 'Mordida Cruzada Posterior Bilateral',
+      classification: 'Classe I · Quadrihelix & Fixo',
+      summary:
+        'Má-oclusão Classe I de Angle acompanhada de mordida cruzada posterior bilateral por atresia transversal da maxila.',
+      approach:
+        'Tratamento realizado com aparelho quadrihelix para expansão maxilar controlada, integrado à aparatologia ortodôntica fixa para refinamento oclusal.',
+      stages: [
+        {
+          imageKey: 'case-09-step-1',
+          label: 'Etapa Inicial',
+          caption: 'Condição inicial evidenciando mordida cruzada posterior bilateral em Classe I.',
+        },
+        {
+          imageKey: 'case-09-step-2',
+          label: 'Em Tratamento',
+          caption: 'Expansão transversal da maxila com aparelho quadrihelix associada ao alinhamento fixo.',
+        },
+        {
+          imageKey: 'case-09-step-3',
+          label: 'Finalização',
+          caption: 'Relação transversal corrigida entre as arcadas e engrenamento oclusal final.',
+        },
+      ],
+    },
+    {
+      id: 'caso-10-alinhador-transparente',
+      number: '10',
+      category: 'agenesia-alinhadores',
+      categoryLabel: 'Agenesia & Alinhadores',
+      title: 'Alinhador Transparente',
+      classification: 'Aparelho Removível Estético',
+      summary:
+        'Os alinhadores transparentes são placas removíveis e discretas utilizadas em pequenas movimentações dentárias, proporcionando alinhamento e nivelamento confortáveis.',
+      approach:
+        'Documentação educativa exemplificando o uso do alinhador dental removível sob planejamento e acompanhamento ortodôntico individualizado.',
+      stages: [
+        {
+          imageKey: 'case-10-step-1',
+          label: 'Documentação & Alinhador',
+          caption: 'Painel ilustrativo de documentação clínica e adaptação do alinhador transparente removível.',
+        },
+      ],
+    },
+  ] satisfies ClinicalCaseItem[],
+};
+
+/* -------------------------------------------------------------------------- */
+/* Seção 4 — Sobre o Especialista (#sobre)                                    */
 /* -------------------------------------------------------------------------- */
 
 export const professionalsSection = {
-  eyebrow: 'Corpo Clínico',
-  title: 'Duas gerações unidas pelo rigor científico e pela atenção pessoal.',
+  eyebrow: 'DIREÇÃO CLÍNICA & TRAJETÓRIA',
+  title: 'Mais de quatro décadas de prática clínica, docência e atendimento pessoal.',
   subtitle:
-    'Na Ortodontia Benedecti, o acompanhamento é conduzido diretamente pelos especialistas — da primeira escuta clínica ao acabamento final.',
+    'Na Ortodontia Benedecti, todo o acompanhamento é conduzido diretamente pelo Dr. Douglas Benedecti — da primeira escuta clínica ao acabamento oclusal.',
   doctors: [
     {
       id: 'douglas-benedecti',
@@ -718,49 +1045,13 @@ export const professionalsSection = {
         'Paciente portador de desordem temporomandibular de origem articular com redução do disco — Uma Visão Multidisciplinar',
       ],
       lattesUrl: 'http://lattes.cnpq.br/2804839377111635',
-      portraitArchiveFilename: '82eb23_b6761ec268db5b25c860bde76e42fd2f.jpg',
-      portraitNaturalWidth: 505,
-      portraitNaturalHeight: 673,
-      portraitAlt: 'Retrato do Dr. Douglas Benedecti, cirurgião-dentista, CRO-SP 22.747',
+      portraitArchiveFilename: 'dr-douglas-benedecti.jpg',
+      portraitNaturalWidth: 1360,
+      portraitNaturalHeight: 1700,
+      portraitAlt:
+        'Retrato profissional do Dr. Douglas Benedecti de jaleco branco com emblema azul da Clínica Benedecti, CRO-SP 22.747',
       portraitNote:
-        'Resolução nativa 505×673 (fundo claro). Limitar exibição a ~380–420px de largura ou solicitar novo retrato editorial em alta resolução.',
-    },
-    {
-      id: 'guilherme-benedecti',
-      name: 'Dr. Guilherme Maluf Palei Benedecti',
-      shortName: 'Guilherme Benedecti',
-      croDisplay: 'CRO-SP 94.804',
-      croNumber: '94.804',
-      isResponsibleDoctor: false,
-      role: 'Dor Orofacial / DTM · Ortodontia · Cirurgia Ortognática',
-      sinceYear: 2007,
-      graduation:
-        'Cirurgião-Dentista formado em 2007 pela Faculdade de Odontologia de Ribeirão Preto — USP (FORP-USP).',
-      summary:
-        'Dá continuidade ao legado familiar aliando sólida base acadêmica USP, coordenação hospitalar em Dor Orofacial e DTM e participação ativa no aperfeiçoamento do Sistema PRO-AID. Atuou na clínica de ortodontia para adultos da Faculdade de Odontologia da USP (FOUSP) e ministra palestras sobre ortodontia clínica, colagem indireta e DTM.',
-      highlights: [
-        'Especialista em Dor Orofacial / DTM',
-        'Pós-graduado em Dor Orofacial / DTM — UNISANTA/SP',
-        'Capacitado em Ancoragem Ortodôntica com Mini-implantes — ILAPEO/PR',
-        'Co-desenvolvedor de melhorias e palestrante do Sistema PRO-AID',
-      ],
-      academicAppointments: [
-        'Coordenador do serviço de DOF/DTM do Instituto da Face e Pescoço (IFP) do Hospital Ana Costa — Santos/SP',
-        'Professor auxiliar do Curso de Diagnóstico e Planejamento em Cirurgia Ortognática',
-        'Assistente no curso de Aperfeiçoamento em Desordens Temporomandibulares — UNISANTA/SP',
-        'Atuação clínica em Ortodontia para adultos — Faculdade de Odontologia da USP (FOUSP)',
-        'Atividade acadêmica de pós-graduação/mestrado em Bio Odontologia — UNIB/SP',
-      ],
-      publications: [],
-      lattesUrl: 'http://lattes.cnpq.br/3536575840944315?id=K4272162P1',
-      portraitArchiveFilename: '82eb23_9fd8e7715b3041b1b4c46ea6c51f4831.jpg',
-      portraitNaturalWidth: 316,
-      portraitNaturalHeight: 422,
-      portraitAlt: 'Retrato do Dr. Guilherme Maluf Palei Benedecti, cirurgião-dentista, CRO-SP 94.804',
-      portraitNote:
-        'Resolução nativa 316×422 (fundo escuro). Limitar exibição a ~260–316px ou harmonizar com tratamento monocromático / nova fotografia unificada.',
-      verificationNote:
-        'No site Wix legado, o resumo mencionava "Mestrado em Odontologia" enquanto o texto corrido citava "mestrando na UNIB/SP". Confirmar titulação atual concluída com o cliente.',
+        'Retrato profissional em alta resolução (1360×1700) localizado em src/assets/images/dr-douglas-benedecti.jpg.',
     },
   ] satisfies DoctorProfile[],
 };
@@ -776,7 +1067,7 @@ export const clinicExperienceSection = {
     'Localizada na Av. Conselheiro Nébias, no Boqueirão, a clínica prioriza consultas pontuais, diálogo transparente e planejamento criterioso antes de qualquer intervenção.',
   imageKey: 'clinical-suite-minimal' as const,
   imageAlt:
-    'Sala clínica minimalista com iluminação natural filtrada por linho claro, paleta neutra e atmosfera de tranquilidade e assepsia',
+    'Consultório da Clínica de Ortodontia Benedecti no Boqueirão, Santos, com duas cadeiras clínicas e logotipo azul iluminado na parede.',
   journeySteps: [
     {
       number: '01',
@@ -800,7 +1091,7 @@ export const clinicExperienceSection = {
       number: '04',
       title: 'Acompanhamento Próximo',
       description:
-        'Evolução conduzida diretamente pelo Dr. Douglas ou pelo Dr. Guilherme Benedecti, com foco em conforto, higiene e estabilidade ao longo do tempo.',
+        'Evolução conduzida diretamente pelo Dr. Douglas Benedecti, com foco em conforto, higiene e estabilidade ao longo do tempo.',
     },
   ] satisfies JourneyStep[],
 };
@@ -975,8 +1266,8 @@ export const reputationSection = {
       detail: 'Técnica PRO-AID apresentada em cursos e palestras no Brasil.',
     },
     {
-      title: 'Integração hospitalar',
-      detail: 'Coordenação de DOF/DTM no IFP do Hospital Ana Costa (Santos).',
+      title: 'Docência e cirurgia ortognática',
+      detail: 'Professor convidado do IBTB e do Curso de Diagnóstico em Cirurgia Ortognática.',
     },
   ],
 };
@@ -1047,7 +1338,7 @@ export const faqSection = {
       category: 'Sistema PRO-AID',
       question: 'O que é a técnica de colagem indireta Colitti-Benedecti (Sistema PRO-AID)?',
       answer:
-        'É um protocolo autoral desenvolvido pelo Dr. Douglas Benedecti (com aperfeiçoamentos junto ao Dr. Guilherme Benedecti) que realiza o posicionamento dos bráquetes primeiramente em laboratório, sobre modelos, transferindo-os depois com agilidade para os dentes em consultório. Isso reduz o tempo de cadeira na instalação, diminui o cansaço do paciente e favorece maior precisão no posicionamento dos acessórios.',
+        'É um protocolo autoral desenvolvido pelo Dr. Douglas Benedecti que realiza o posicionamento dos bráquetes primeiramente em laboratório, sobre modelos, transferindo-os depois com agilidade para os dentes em consultório. Isso reduz o tempo de cadeira na instalação, diminui o cansaço do paciente e favorece maior precisão no posicionamento dos acessórios.',
     },
     {
       id: 'faq-08',
@@ -1082,7 +1373,7 @@ export const faqSection = {
       category: 'Localização & Atendimento',
       question: 'Onde fica a clínica e como agendar uma avaliação?',
       answer:
-        'Estamos na Av. Conselheiro Nébias, 580, conjunto 21, bairro Boqueirão, em Santos - SP (CEP 11045-002). Você pode agendar diretamente pelo WhatsApp (13) 99157-5748, pelo telefone (13) 3232-1720 ou enviando sua preferência de período pelo formulário de contato abaixo.',
+        'Estamos na Av. Conselheiro Nébias, 580, conjunto 21, bairro Boqueirão, em Santos - SP (CEP 11045-002). O agendamento é feito diretamente pelo WhatsApp (13) 99157-5748 ou pelo telefone (13) 3232-1720.',
     },
   ] satisfies FaqItem[],
 };
@@ -1095,7 +1386,7 @@ export const contactSection = {
   eyebrow: 'Localização & Agendamento',
   title: 'Agende sua avaliação em Santos.',
   subtitle:
-    'Atendimento com hora marcada no Boqueirão. Escolha o canal mais conveniente — nossa equipe retornará com opções de horário.',
+    'Atendimento com hora marcada no Boqueirão. Fale diretamente com nossa equipe pelo WhatsApp ou telefone para consultar os horários disponíveis.',
   mapFacade: {
     label: 'Av. Conselheiro Nébias, 580 · cj. 21 · Boqueirão, Santos - SP',
     ctaLabel: 'Abrir no Google Maps',
@@ -1104,43 +1395,22 @@ export const contactSection = {
     embedUrl:
       'https://maps.google.com/maps?q=-23.9593194,-46.3232617&z=16&output=embed',
   },
-  form: {
-    title: 'Envie uma mensagem para nossa equipe',
-    subtitle: 'Informe o melhor período para seu atendimento e o assunto de interesse.',
-    fields: {
-      name: { label: 'Nome completo', placeholder: 'Como prefere ser chamado(a)', required: true },
-      phone: { label: 'Telefone / WhatsApp', placeholder: '(13) 99999-9999', required: true },
-      email: { label: 'E-mail (opcional)', placeholder: 'voce@exemplo.com', required: false },
-      interest: {
-        label: 'Assunto de interesse',
-        options: [
-          'Primeira avaliação ortodôntica',
-          'Alinhadores transparentes / Invisalign',
-          'Aparelhos estéticos ou lingual',
-          'Sistema PRO-AID (colagem indireta)',
-          'ATM, DTM, bruxismo ou dor orofacial',
-          'Ronco e apneia do sono',
-          'Outro assunto',
-        ],
-      },
-      message: {
-        label: 'Mensagem e preferência de horário',
-        placeholder: 'Conte brevemente como podemos ajudar e se prefere manhã ou tarde.',
-        required: false,
-      },
-    },
-    submitLabel: 'Continuar no WhatsApp',
-    privacyNote:
-      'Seus dados são utilizados apenas para compor a mensagem de agendamento diretamente com a clínica — sem envio para listas de marketing.',
-    successTitle: 'Mensagem pronta para envio',
-    successDescription:
-      'Retornaremos seu contato assim que possível pelo WhatsApp. Se preferir, ligue diretamente para (13) 3232-1720.',
+  directChannels: {
+    title: 'Agendamento direto',
+    subtitle:
+      'Converse diretamente com a recepção da clínica pelo WhatsApp ou telefone — atendimento ágil, pessoal e sem formulários.',
+    whatsappLabel: 'WhatsApp',
+    whatsappDescription: 'Envie uma mensagem para consultar datas e horários disponíveis para avaliação.',
+    whatsappCtaLabel: 'Agendar pelo WhatsApp',
+    phoneLabel: 'Telefone',
+    phoneDescription: 'Prefere ligar? Nossa equipe atende de segunda a sexta, das 9h às 18h.',
+    phoneCtaLabel: 'Ligar para (13) 3232-1720',
   },
   footer: {
     tagline:
       'Ortodontia, Ortopedia Funcional dos Maxilares, Dor Orofacial / DTM e Odontologia do Sono em Santos desde 1981.',
     ethicalNotice:
-      'Conteúdo informativo elaborado em consonância com as diretrizes éticas do Conselho Federal de Odontologia (Res. CFO 118/2012 e 196/2019). As informações deste site não substituem avaliação clínica presencial.',
+      'Conteúdo informativo elaborado em consonância com as diretrizes éticas do Conselho Federal de Odontologia (Res. CFO 118/2012 e 196/2019), sob responsabilidade técnica do Dr. Douglas Benedecti (CRO-SP 22.747). As informações e séries clínicas deste site não substituem avaliação presencial nem garantem resultados idênticos.',
     copyrightYear: 2026,
   },
 };
@@ -1160,6 +1430,7 @@ export const clinicContent = {
   heroContent,
   authoritySection,
   treatmentsSection,
+  clinicalCasesSection,
   professionalsSection,
   clinicExperienceSection,
   orientativeSymptomGuide,

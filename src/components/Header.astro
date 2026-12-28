@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import logoHorizontal from '../assets/images/logo-benedecti-horizontal.png';
 import Icon from './Icon.astro';
 import {
   buildWhatsappUrl,
@@ -15,8 +17,17 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
 <header class="site-header" data-site-header>
   <div class="container container--wide site-header__inner">
     <a class="brand" href="#inicio" aria-label={`${clinicName} — ir para o início`}>
-      <Icon name="monogram" size={28} class="brand__monogram" />
-      <span class="brand__wordmark">{clinicName}</span>
+      <Image
+        src={logoHorizontal}
+        alt={clinicName}
+        widths={[240, 360, 480]}
+        sizes="(max-width: 1079px) 108px, 126px"
+        width={1200}
+        height={380}
+        loading="eager"
+        decoding="async"
+        class="brand__logo"
+      />
     </a>
 
     <nav class="site-nav" aria-label="Navegação principal">
@@ -60,9 +71,18 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
 <dialog id="mobile-nav" class="drawer-dialog mobile-nav-dialog" aria-label="Menu de navegação">
   <div class="mobile-nav__shell">
     <div class="mobile-nav__head">
-      <a class="brand brand--drawer" href="#inicio" data-mobile-nav-link>
-        <Icon name="monogram" size={26} class="brand__monogram" />
-        <span class="brand__wordmark">{clinicName}</span>
+      <a class="brand brand--drawer" href="#inicio" data-mobile-nav-link aria-label={`${clinicName} — ir para o início`}>
+        <Image
+          src={logoHorizontal}
+          alt={clinicName}
+          widths={[240, 360]}
+          sizes="104px"
+          width={1200}
+          height={380}
+          loading="eager"
+          decoding="async"
+          class="brand__logo brand__logo--drawer"
+        />
       </a>
       <button
         type="button"
@@ -174,7 +194,7 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     border-bottom-color: var(--border-subtle);
   }
 
-  @media (max-width: 1023px) {
+  @media (max-width: 1079px) {
     .site-header {
       height: var(--header-height-mobile);
     }
@@ -185,54 +205,65 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
+    gap: clamp(0.9rem, 1.4vw, 1.5rem);
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.7rem;
-    color: var(--ink-primary);
+    flex-shrink: 0;
     text-decoration: none;
-    white-space: nowrap;
     min-height: 44px;
   }
 
-  .brand :global(.brand__monogram) {
-    color: var(--accent-primary);
+  .brand__logo {
+    display: block;
+    height: 32px;
+    width: auto;
+    max-width: none;
   }
 
-  .brand__wordmark {
-    font-family: var(--font-display);
-    font-size: 1.18rem;
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    line-height: 1;
+  @media (min-width: 1080px) {
+    .brand__logo {
+      height: 38px;
+    }
+  }
+
+  .brand__logo--drawer {
+    height: 32px;
   }
 
   .site-nav {
     display: none;
+    min-width: 0;
   }
 
   .site-nav__list {
     display: flex;
     align-items: center;
-    gap: clamp(1.2rem, 1.8vw, 2rem);
+    gap: clamp(0.9rem, 1.3vw, 1.6rem);
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+
+  .site-nav__list :global(.nav-link) {
+    font-size: clamp(0.8125rem, 0.72rem + 0.12vw, 0.85rem);
+    white-space: nowrap;
   }
 
   .site-header__actions {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    flex-shrink: 0;
   }
 
   .header-cta {
     display: none;
-    min-height: 44px;
-    padding: 0.55rem 1.2rem;
+    min-height: 42px;
+    padding: 0.5rem 1.05rem;
+    font-size: 0.84rem;
     white-space: nowrap;
   }
 
@@ -255,7 +286,7 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     border-color: var(--border-strong);
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1080px) {
     .site-nav {
       display: block;
     }
