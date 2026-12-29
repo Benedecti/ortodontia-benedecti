@@ -27,9 +27,9 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
           <Image
             src={logoHorizontal}
             alt={clinicName}
-            widths={[280, 420, 640]}
-            sizes="140px"
-            width={1200}
+            widths={[440, 680, 960]}
+            sizes="253px"
+            width={1780}
             height={380}
             loading="lazy"
             decoding="async"
@@ -150,9 +150,10 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
 
   .footer-brand__logo {
     display: block;
-    height: 44px;
+    height: 54px;
     width: auto;
-    max-width: none;
+    max-width: 100%;
+    object-fit: contain;
   }
 
   .footer__tagline {

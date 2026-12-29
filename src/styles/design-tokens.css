@@ -133,8 +133,8 @@
   --container-narrow: 54rem;     /* 864px (FAQ, leitura editorial) */
   --gutter: clamp(1.25rem, 0.85rem + 2.0vw, 3rem);            /* 20px → 48px */
   --grid-gap: clamp(1.25rem, 1rem + 1.25vw, 2.5rem);          /* 20px → 40px */
-  --header-height: 4.75rem;      /* 76px desktop */
-  --header-height-mobile: 4rem;  /* 64px mobile */
+  --header-height: 5.125rem;     /* 82px desktop */
+  --header-height-mobile: 4.25rem; /* 68px mobile */
 
   /* ------------------------------------------------------------------------
      7. Raios Arquitetônicos Contidos
