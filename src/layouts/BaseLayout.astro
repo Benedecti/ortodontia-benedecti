@@ -170,7 +170,7 @@ import SeoHead from '../components/SeoHead.astro';
           if (lenisInstance) {
             lenisInstance.scrollTo(targetY, { immediate, force: true });
           } else {
-            window.scrollTo({ top: targetY, behavior: immediate ? 'auto' : 'smooth' });
+            window.scrollTo({ top: targetY, behavior: immediate ? 'instant' : 'smooth' });
           }
           return;
         }
@@ -203,7 +203,7 @@ import SeoHead from '../components/SeoHead.astro';
         if (lenisInstance) {
           lenisInstance.scrollTo(targetY, { immediate, force: true });
         } else {
-          window.scrollTo({ top: targetY, behavior: immediate ? 'auto' : 'smooth' });
+          window.scrollTo({ top: targetY, behavior: immediate ? 'instant' : 'smooth' });
         }
 
         if (options?.pushState !== false && window.location.hash !== hash) {

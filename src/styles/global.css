@@ -15,10 +15,12 @@ html.lenis body {
   height: auto;
 }
 
+html.lenis,
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
 
+html.lenis [data-lenis-prevent],
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }

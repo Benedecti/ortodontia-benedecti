@@ -822,6 +822,7 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
   const featuredViewport = document.querySelector<HTMLElement>('[data-featured-viewport]');
   const featuredZoomBtn = document.querySelector<HTMLButtonElement>('[data-featured-zoom]');
   const featuredBadge = document.querySelector<HTMLElement>('[data-featured-badge]');
+  const featuredCue = document.querySelector<HTMLElement>('[data-featured-cue]');
   const featuredPlates = [0, 1, 2].map((idx) =>
     document.querySelector<HTMLElement>(`[data-featured-plate="${idx}"]`),
   );
@@ -907,60 +908,60 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
 
     const applyProgress = (rawProgress: number) => {
       const p = clamp(0, 1, rawProgress);
+      const isReduced = reducedMotionQuery.matches;
 
       const alpha1 = p <= 0.24 ? 0 : p >= 0.42 ? 1 : smoothstep((p - 0.24) / 0.18);
       const alpha2 = p <= 0.58 ? 0 : p >= 0.76 ? 1 : smoothstep((p - 0.58) / 0.18);
 
       setPlateState(plate0, 1, 1);
-      setPlateState(plate1, alpha1, 1.016 - 0.016 * alpha1);
-      setPlateState(plate2, alpha2, 1.016 - 0.016 * alpha2);
+      setPlateState(plate1, alpha1, isReduced ? 1 : 1.016 - 0.016 * alpha1);
+      setPlateState(plate2, alpha2, isReduced ? 1 : 1.016 - 0.016 * alpha2);
 
       if (p <= 0.24) {
         setCopyState(copy0, 1, 0);
-        setCopyState(copy1, 0, 8);
-        setCopyState(copy2, 0, 8);
+        setCopyState(copy1, 0, isReduced ? 0 : 8);
+        setCopyState(copy2, 0, isReduced ? 0 : 8);
       } else if (p < 0.42) {
         const t = (p - 0.24) / 0.18;
-        if (t <= 0.46) {
-          const k = t / 0.46;
-          setCopyState(copy0, 1 - k, -8 * k);
-          setCopyState(copy1, 0, 8);
-          setCopyState(copy2, 0, 8);
-        } else if (t < 0.54) {
-          setCopyState(copy0, 0, -8);
-          setCopyState(copy1, 0, 8);
-          setCopyState(copy2, 0, 8);
+        if (t <= 0.5) {
+          const k = smoothstep(t / 0.5);
+          setCopyState(copy0, 1 - k, isReduced ? 0 : -8 * k);
+          setCopyState(copy1, 0, isReduced ? 0 : 8);
+          setCopyState(copy2, 0, isReduced ? 0 : 8);
         } else {
-          const k = (t - 0.54) / 0.46;
-          setCopyState(copy0, 0, -8);
-          setCopyState(copy1, k, 8 * (1 - k));
-          setCopyState(copy2, 0, 8);
+          const k = smoothstep((t - 0.5) / 0.5);
+          setCopyState(copy0, 0, isReduced ? 0 : -8);
+          setCopyState(copy1, k, isReduced ? 0 : 8 * (1 - k));
+          setCopyState(copy2, 0, isReduced ? 0 : 8);
         }
       } else if (p <= 0.58) {
-        setCopyState(copy0, 0, -8);
+        setCopyState(copy0, 0, isReduced ? 0 : -8);
         setCopyState(copy1, 1, 0);
-        setCopyState(copy2, 0, 8);
+        setCopyState(copy2, 0, isReduced ? 0 : 8);
       } else if (p < 0.76) {
         const t = (p - 0.58) / 0.18;
-        if (t <= 0.46) {
-          const k = t / 0.46;
-          setCopyState(copy0, 0, -8);
-          setCopyState(copy1, 1 - k, -8 * k);
-          setCopyState(copy2, 0, 8);
-        } else if (t < 0.54) {
-          setCopyState(copy0, 0, -8);
-          setCopyState(copy1, 0, -8);
-          setCopyState(copy2, 0, 8);
+        if (t <= 0.5) {
+          const k = smoothstep(t / 0.5);
+          setCopyState(copy0, 0, isReduced ? 0 : -8);
+          setCopyState(copy1, 1 - k, isReduced ? 0 : -8 * k);
+          setCopyState(copy2, 0, isReduced ? 0 : 8);
         } else {
-          const k = (t - 0.54) / 0.46;
-          setCopyState(copy0, 0, -8);
-          setCopyState(copy1, 0, -8);
-          setCopyState(copy2, k, 8 * (1 - k));
+          const k = smoothstep((t - 0.5) / 0.5);
+          setCopyState(copy0, 0, isReduced ? 0 : -8);
+          setCopyState(copy1, 0, isReduced ? 0 : -8);
+          setCopyState(copy2, k, isReduced ? 0 : 8 * (1 - k));
         }
       } else {
-        setCopyState(copy0, 0, -8);
-        setCopyState(copy1, 0, -8);
+        setCopyState(copy0, 0, isReduced ? 0 : -8);
+        setCopyState(copy1, 0, isReduced ? 0 : -8);
         setCopyState(copy2, 1, 0);
+      }
+
+      if (featuredCue) {
+        featuredCue.textContent =
+          p >= 0.76
+            ? 'Evolução completa · 3 etapas documentadas'
+            : 'Role para acompanhar a transição entre as etapas';
       }
 
       const dominantStage = p < 0.33 ? 0 : p < 0.67 ? 1 : 2;
@@ -996,7 +997,6 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     let featuredTicking = false;
     const syncFromScroll = () => {
       featuredTicking = false;
-      if (reducedMotionQuery.matches) return;
       const stickyTop = parseFloat(window.getComputedStyle(featuredSticky).top) || 0;
       const trackRect = featuredTrack.getBoundingClientRect();
       const scrollable = Math.max(1, featuredTrack.offsetHeight - featuredSticky.offsetHeight);
@@ -1011,22 +1011,14 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
       }
     };
 
-    if (reducedMotionQuery.matches) {
-      applyProgress(0);
-    } else {
-      syncFromScroll();
-      window.addEventListener('scroll', onFeaturedScroll, { passive: true });
-      window.addEventListener('resize', onFeaturedScroll, { passive: true });
-    }
+    syncFromScroll();
+    window.addEventListener('scroll', onFeaturedScroll, { passive: true });
+    window.addEventListener('resize', onFeaturedScroll, { passive: true });
+    reducedMotionQuery.addEventListener?.('change', onFeaturedScroll);
 
     for (const stepBtn of featuredSteps) {
       stepBtn.addEventListener('click', () => {
         const idx = clamp(0, 2, Number(stepBtn.dataset.featuredStep ?? 0));
-        if (reducedMotionQuery.matches) {
-          const discreteProgress = idx === 0 ? 0 : idx === 1 ? 0.5 : 1;
-          applyProgress(discreteProgress);
-          return;
-        }
         const targetProgress = STEP_TARGETS[idx] ?? 0.08;
         const stickyTop = parseFloat(window.getComputedStyle(featuredSticky).top) || 0;
         const trackDocTop = featuredTrack.getBoundingClientRect().top + window.scrollY;
@@ -1069,24 +1061,20 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
   /* Sticky Scroll-Scrubbed Featured Case on Main Page */
   .cases-scroll-track {
     position: relative;
+    height: 270vh;
+    height: 270svh;
+    min-height: 1850px;
   }
 
-  @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 960px) {
     .cases-scroll-track {
       height: 290vh;
       min-height: 2250px;
     }
   }
 
-  @media (max-width: 959px) and (prefers-reduced-motion: no-preference) {
-    .cases-scroll-track {
-      height: 270vh;
-      height: 270svh;
-      min-height: 1850px;
-    }
-  }
-
   .cases-sticky {
+    position: -webkit-sticky;
     position: sticky;
     top: calc(var(--header-height-mobile) + 0.6rem);
   }
@@ -1094,17 +1082,6 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
   @media (min-width: 1180px) {
     .cases-sticky {
       top: calc(var(--header-height) + 1rem);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cases-scroll-track {
-      height: auto;
-      min-height: 0;
-    }
-
-    .cases-sticky {
-      position: static;
     }
   }
 
@@ -1538,20 +1515,6 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
   @media (min-width: 960px) {
     .cases-featured__cue {
       font-size: 0.78rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cases-featured__cue {
-      display: none;
-    }
-
-    .featured-plate {
-      will-change: auto;
-    }
-
-    .featured-copy {
-      will-change: auto;
     }
   }
 
