@@ -37,7 +37,7 @@ Você pode publicar o site de duas formas: **via GitHub (recomendada)** ou **via
    - **Build output directory:** `dist`
 4. Em **Environment variables**, adicione:
    - `NODE_VERSION` = `22`
-   - *(Opcional)* `PUBLIC_WEB3FORMS_KEY` = chave gratuita obtida em [web3forms.com](https://web3forms.com/), caso deseje que o formulário de contato também entregue mensagens por e-mail além do handoff formatado para o WhatsApp `(13) 99157-5748`. Sem essa variável, o formulário funciona 100% no cliente direcionando a mensagem estruturada direto para o WhatsApp.
+   - *(Nenhuma outra variável é necessária — o agendamento do site funciona diretamente via WhatsApp `(13) 99157-5748` e telefone `(13) 3232-1720`.)*
 5. Clique em **Save and Deploy**. Em cerca de 1 minuto o site estará ativo em uma URL temporária `https://<projeto>.pages.dev` para conferência antes da virada de DNS.
 
 ### Opção B — Upload Direto (sem GitHub)
@@ -165,7 +165,7 @@ done
 curl -sS -I "https://ortodontiabenedecti.com.br/douglas-benedecti" | grep -iE '^(HTTP/|location:)'
 ```
 
-**Resultado esperado:** `HTTP/2 301` com `location:` apontando para `/#sobre`, `/#tratamentos`, `/#clinica`, `/#duvidas`, `/#contato` ou `/sitemap.xml` (nunca `404` nem loop em `/`).
+**Resultado esperado:** `HTTP/2 301` com `location:` apontando para `/#sobre`, `/#tratamentos`, `/#casos`, `/#auto-avaliacao`, `/#clinica`, `/#duvidas`, `/#contato` ou `/sitemap.xml` (nunca `404` nem loop em `/`).
 
 ### 3.2 Conferência de Arquivos de Descoberta (SEO & GEO) e Headers
 
@@ -202,9 +202,7 @@ Aproveite a atualização do link do site no **Perfil da Empresa no Google** (`C
 - [ ] **Registro PJ (EPAO / CL) e Responsável Técnico:** confirmar se a clínica possui número de inscrição de Pessoa Jurídica no CRO-SP (EPAO/CL) e formalizar o **Dr. Douglas Benedecti (`CRO-SP 22.747`)** como Responsável Técnico (nenhum número EPAO foi inventado).
 - [ ] **CEP oficial do conjunto 21:** confirmar **`11045-002`** (o JSON-LD legado do Wix listava incorretamente `11045-000` e o bairro `Paquetá`, já corrigido para `Boqueirão`).
 - [ ] **E-mail institucional:** confirmar se há um e-mail oficial de atendimento para exibição pública e inclusão no Schema/formulário.
-- [ ] **Titulação atual do Dr. Guilherme Maluf Palei Benedecti (`CRO-SP 94.804`):** no Wix havia divergência entre "Mestrado em Odontologia" no resumo e "mestrando na cadeira de Bio Odontologia na UNIB/SP" no texto corrido — confirmar titulação concluída para atualizar currículo no site, `seoSchema.ts` e `llms.txt`.
 - [ ] **Redes sociais ativas:** confirmar se existem perfis ativos no Instagram e/ou Facebook (o Wix citava apenas IDs antigos sem link ativo; hoje apenas o canal oficial do YouTube `@benedecti` está listado).
-- [ ] **Retratos profissionais (melhoria futura opcional):** os retratos reais atuais têm `505×673` (Dr. Douglas) e `316×422` (Dr. Guilherme) com fundos distintos; uma sessão fotográfica editorial unificada em alta resolução elevará ainda mais a coerência visual da seção Corpo Clínico.
 - [ ] **Sincronização da nota Google:** manter `5,0 / 5,0 (34 avaliações)` atualizado periodicamente em `src/data/clinicContent.ts`.
 
 ---

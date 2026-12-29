@@ -1191,7 +1191,7 @@ export const professionalsSection = {
       portraitNaturalWidth: 1360,
       portraitNaturalHeight: 1700,
       portraitAlt:
-        'Retrato profissional do Dr. Douglas Benedecti de jaleco branco com emblema azul da Clínica Benedecti, CRO-SP 22.747',
+        'Retrato profissional do Dr. Douglas Benedecti de jaleco branco com emblema da Clínica Benedecti, segurando manequim odontológico articulado transparente, CRO-SP 22.747',
       portraitNote:
         'Retrato profissional em alta resolução (1360×1700) localizado em src/assets/images/dr-douglas-benedecti.jpg.',
     },
