@@ -1209,7 +1209,7 @@ export const clinicExperienceSection = {
     'Localizada na Av. Conselheiro Nébias, no Boqueirão, a clínica prioriza consultas pontuais, diálogo transparente e planejamento criterioso antes de qualquer intervenção.',
   imageKey: 'clinical-suite-minimal' as const,
   imageAlt:
-    'Consultório da Clínica de Ortodontia Benedecti no Boqueirão, Santos, com duas cadeiras clínicas e logotipo azul iluminado na parede.',
+    'Consultório da Clínica de Ortodontia Benedecti no Boqueirão, Santos, com duas cadeiras clínicas brancas e emblema azul da marca na parede.',
   journeySteps: [
     {
       number: '01',

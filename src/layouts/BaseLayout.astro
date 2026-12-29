@@ -30,7 +30,10 @@ import SeoHead from '../components/SeoHead.astro';
           __benedectiMotion?: {
             pause: () => void;
             resume: () => void;
-            scrollTo: (hash: string, options?: { immediate?: boolean }) => void;
+            scrollTo: (
+              target: string | number,
+              options?: { immediate?: boolean; pushState?: boolean },
+            ) => void;
           };
         }
       }
@@ -47,7 +50,7 @@ import SeoHead from '../components/SeoHead.astro';
         ? []
         : Array.from(document.querySelectorAll<HTMLElement>('[data-parallax-frame]'));
 
-      // Scrollspy setup (referenced by scrollToHash and scroll listener)
+      // Scrollspy setup (referenced by scrollToTarget and scroll listener)
       const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-scrollspy-link]'));
       const sectionIds = Array.from(
         new Set(
@@ -81,6 +84,14 @@ import SeoHead from '../components/SeoHead.astro';
         if (window.scrollY < 48) {
           setActiveNav(sections[0].id);
           return;
+        }
+
+        for (const sec of sections) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= readingLine && rect.bottom > readingLine) {
+            if (sec.id) setActiveNav(sec.id);
+            return;
+          }
         }
 
         const candidates = visibleSections.size > 0 ? Array.from(visibleSections) : sections;
@@ -148,29 +159,42 @@ import SeoHead from '../components/SeoHead.astro';
         return top;
       };
 
-      const scrollToHash = (
-        hash: string,
+      const scrollToTarget = (
+        target: string | number,
         options?: { immediate?: boolean; pushState?: boolean },
       ) => {
+        if (typeof target === 'number') {
+          if (!Number.isFinite(target)) return;
+          const targetY = Math.max(0, target);
+          const immediate = Boolean(options?.immediate || prefersReducedMotion);
+          if (lenisInstance) {
+            lenisInstance.scrollTo(targetY, { immediate, force: true });
+          } else {
+            window.scrollTo({ top: targetY, behavior: immediate ? 'auto' : 'smooth' });
+          }
+          return;
+        }
+
+        const hash = target;
         if (!hash || !hash.startsWith('#') || hash === '#') return;
 
         const isHome = hash === '#inicio';
-        let target: HTMLElement | null = null;
+        let targetEl: HTMLElement | null = null;
         let targetY = 0;
 
         if (isHome) {
-          target = document.querySelector<HTMLElement>('#inicio');
+          targetEl = document.querySelector<HTMLElement>('#inicio');
           targetY = 0;
         } else {
           try {
-            target = document.querySelector<HTMLElement>(hash);
+            targetEl = document.querySelector<HTMLElement>(hash);
           } catch {
             return;
           }
-          if (!target) return;
+          if (!targetEl) return;
           const headingEl =
-            target.querySelector<HTMLElement>('.section-eyebrow, .guide__eyebrow, h1, h2, h3') ||
-            target;
+            targetEl.querySelector<HTMLElement>('.section-eyebrow, .guide__eyebrow, h1, h2, h3') ||
+            targetEl;
           const headerHeight = header?.getBoundingClientRect().height ?? 64;
           targetY = Math.max(0, getUntransformedTop(headingEl) - headerHeight - 18);
         }
@@ -186,15 +210,15 @@ import SeoHead from '../components/SeoHead.astro';
           history.pushState(null, '', hash);
         }
 
-        if (target?.id) {
-          setActiveNav(target.id);
+        if (targetEl?.id) {
+          setActiveNav(targetEl.id);
         }
       };
 
       window.__benedectiMotion = {
         pause: pauseScroll,
         resume: resumeScroll,
-        scrollTo: (hash, options) => scrollToHash(hash, options),
+        scrollTo: (target, options) => scrollToTarget(target, options),
       };
 
       initLenis();
@@ -230,13 +254,13 @@ import SeoHead from '../components/SeoHead.astro';
           if (!exists) return;
         }
         event.preventDefault();
-        scrollToHash(href);
+        scrollToTarget(href);
       });
 
       if (window.location.hash && window.location.hash !== '#') {
         const alignInitialHash = () => {
           window.requestAnimationFrame(() => {
-            scrollToHash(window.location.hash, { immediate: true, pushState: false });
+            scrollToTarget(window.location.hash, { immediate: true, pushState: false });
           });
         };
         if (document.readyState === 'complete') {
@@ -248,7 +272,7 @@ import SeoHead from '../components/SeoHead.astro';
 
       window.addEventListener('hashchange', () => {
         if (window.location.hash && window.location.hash !== '#') {
-          scrollToHash(window.location.hash, {
+          scrollToTarget(window.location.hash, {
             immediate: prefersReducedMotion,
             pushState: false,
           });

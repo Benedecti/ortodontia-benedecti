@@ -29,25 +29,24 @@ const sleepWaHref = buildWhatsappUrl(sleepGuide.whatsappMessage);
 
     <div class="clinic__split">
       <figure class="clinic__media reveal-on-scroll">
-        <div class="parallax-frame clinic__image-frame" data-parallax-frame>
+        <div class="clinic__image-frame">
           <Picture
             src={consultorioImage}
             formats={['avif', 'webp']}
-            widths={[480, 768, 1152, 1600]}
+            fallbackFormat="webp"
+            widths={[480, 768, 992]}
             sizes="(max-width: 1023px) calc(100vw - 40px), 46vw"
             alt={clinicExperienceSection.imageAlt}
-            width={2000}
-            height={1500}
+            width={992}
+            height={995}
             loading="lazy"
             decoding="async"
             quality={82}
-            class="parallax-media clinic__img"
-            style="--parallax-scale: 1.07;"
-            data-parallax-media
+            class="clinic__img"
           />
         </div>
         <figcaption class="clinic__caption">
-          Consultório real da Clínica de Ortodontia Benedecti no Boqueirão, Santos — duas cadeiras clínicas, luz natural e biossegurança rigorosa.
+          Consultório da Clínica de Ortodontia Benedecti no Boqueirão, Santos — ambiente climatizado, duas cadeiras clínicas e biossegurança rigorosa.
         </figcaption>
       </figure>
 
@@ -153,7 +152,7 @@ const sleepWaHref = buildWhatsappUrl(sleepGuide.whatsappMessage);
             <span class="guide-result__score tabular-nums">
               <strong data-dtm-count>0</strong> / {dtmGuide.items.length} sinais assinalados
             </span>
-            <h4 class="guide-result__title" data-dtm-title>{dtmGuide.thresholds[0].title}</h4>
+            <h3 class="guide-result__title" data-dtm-title>{dtmGuide.thresholds[0].title}</h3>
             <p class="guide-result__text" data-dtm-guidance>{dtmGuide.thresholds[0].guidance}</p>
           </div>
           <div class="guide-result__actions">
@@ -234,9 +233,9 @@ const sleepWaHref = buildWhatsappUrl(sleepGuide.whatsappMessage);
             <span class="guide-result__score tabular-nums">
               Pontuação Epworth: <strong data-sleep-score>0</strong> / 24
             </span>
-            <h4 class="guide-result__title" data-sleep-title>
+            <h3 class="guide-result__title" data-sleep-title>
               {sleepGuide.interpretationBands[0].title}
-            </h4>
+            </h3>
             <p class="guide-result__text" data-sleep-guidance>
               {sleepGuide.interpretationBands[0].guidance}
             </p>
@@ -431,8 +430,11 @@ const sleepWaHref = buildWhatsappUrl(sleepGuide.whatsappMessage);
   }
 
   .clinic__image-frame {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 992 / 995;
     border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+    background-color: var(--bg-mineral);
   }
 
   .clinic__image-frame :global(picture) {

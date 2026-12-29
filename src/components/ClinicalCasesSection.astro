@@ -75,6 +75,30 @@ const featuredCase =
     (item) => item.number === clinicalCasesSection.featuredCaseNumber,
   ) ?? clinicalCasesSection.items[0];
 
+const featuredStages = [
+  {
+    stepShort: 'Inicial',
+    badgeLabel: '01 / 03 · Etapa Inicial',
+    eyebrow: '01 · Etapa Inicial',
+    title: 'Diagnóstico e Planejamento Multidisciplinar',
+    body: 'Documentação inicial demonstrando mordida aberta esquelética e desarmonia transversal — condição que exige planejamento integrado entre Ortodontia, Cirurgia Ortognática, Fonoaudiologia, Psicologia e Clínica Geral.',
+  },
+  {
+    stepShort: 'Tratamento',
+    badgeLabel: '02 / 03 · Em Tratamento',
+    eyebrow: '02 · Em Tratamento',
+    title: 'Preparo Orto-Cirúrgico e Expansão Assistida',
+    body: 'Fase de preparo ortodôntico e acompanhamento multidisciplinar após a primeira etapa cirúrgica de expansão maxilar orto-assistida, coordenando as arcadas para o reposicionamento das bases ósseas.',
+  },
+  {
+    stepShort: 'Finalização',
+    badgeLabel: '03 / 03 · Finalização',
+    eyebrow: '03 · Finalização',
+    title: 'Estabilidade Oclusal e Harmonia Facial (18 meses)',
+    body: 'Resultado ao término de 18 meses de acompanhamento integrado, após a cirurgia ortognática para reposicionamento das bases esqueléticas e reabilitação funcional fonoaudiológica.',
+  },
+] as const;
+
 const serializedCases = clinicalCasesSection.items.map((item) => ({
   id: item.id,
   number: item.number,
@@ -105,91 +129,136 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
       <p class="cases__subtitle">{clinicalCasesSection.subtitle}</p>
     </div>
 
-    <article class="cases-featured reveal-on-scroll">
-      <div class="cases-featured__head">
-        <div class="cases-featured__meta">
-          <span class="editorial-numeral cases-featured__number">{featuredCase.number}</span>
-          <div class="cases-featured__meta-text">
-            <span class="editorial-eyebrow cases-featured__category">
-              {featuredCase.categoryLabel}
-            </span>
-            <span class="cases-featured__class tabular-nums">{featuredCase.classification}</span>
-          </div>
-        </div>
-
-        <h3 class="cases-featured__title">{featuredCase.title}</h3>
-        <p class="cases-featured__summary">{featuredCase.summary}</p>
-        <p class="cases-featured__approach">{featuredCase.approach}</p>
-      </div>
-
-      <div class="cases-featured__stages">
-        {
-          featuredCase.stages.map((stage, stageIndex) => {
-            const src = caseImages[stage.imageKey];
-            if (!src) {
-              throw new Error(`Imagem de caso não encontrada: ${stage.imageKey}`);
-            }
-            const stageNum = String(stageIndex + 1).padStart(2, '0');
-            return (
-              <figure class="featured-stage">
-                <button
-                  type="button"
-                  class="featured-stage__btn"
-                  data-open-lightbox={featuredCase.id}
-                  data-lightbox-stage={stageIndex}
-                  aria-label={`Ampliar ${stageNum} ${stage.label} do caso ${featuredCase.number}: ${featuredCase.title}`}
-                >
-                  <span class="featured-stage__frame">
-                    <Picture
-                      src={src}
-                      formats={['avif', 'webp']}
-                      fallbackFormat="webp"
-                      widths={[480, 768, 1080]}
-                      sizes="(max-width: 899px) calc(100vw - 64px), 30vw"
-                      alt={`${featuredCase.title} — ${stage.label}: ${stage.caption}`}
-                      width={1248}
-                      height={832}
-                      loading="lazy"
-                      decoding="async"
-                      quality={80}
-                      class="featured-stage__img"
-                    />
-                  </span>
-                  <span class="case-card__zoom-hint" aria-hidden="true">
-                    <Icon name="arrow-up-right" size={14} />
-                    <span>Ampliar</span>
-                  </span>
-                </button>
-                <figcaption class="featured-stage__caption">
-                  <span class="featured-stage__label tabular-nums">
-                    {stageNum} {stage.label}
-                  </span>
-                  <span class="featured-stage__text">{stage.caption}</span>
-                </figcaption>
-              </figure>
-            );
-          })
-        }
-      </div>
-
-      <div class="cases-featured__footer">
-        <p class="cases-featured__count tabular-nums">
-          Série em destaque · <strong>Caso {featuredCase.number}</strong> de{' '}
-          {clinicalCasesSection.items.length} documentados
-        </p>
-
-        <button
-          type="button"
-          class="btn-primary cases-featured__cta"
-          data-open-cases-drawer
-          aria-haspopup="dialog"
-          aria-controls="cases-drawer"
+    <div class="cases-scroll-track" data-featured-track>
+      <div class="cases-sticky" data-featured-sticky>
+        <article
+          class="cases-featured"
+          data-featured-case={featuredCase.id}
+          data-featured-active-stage="0"
         >
-          <span>{clinicalCasesSection.drawerOpenLabel}</span>
-          <Icon name="arrow-up-right" size={17} />
-        </button>
+          <div class="cases-featured__head">
+            <div class="cases-featured__meta-text">
+              <span class="editorial-eyebrow cases-featured__category">
+                {featuredCase.categoryLabel}
+              </span>
+              <span class="cases-featured__class tabular-nums">{featuredCase.classification}</span>
+            </div>
+            <h3 class="cases-featured__title">{featuredCase.title}</h3>
+          </div>
+
+          <div class="featured-viewport" data-featured-viewport>
+            <button
+              type="button"
+              class="featured-viewport__btn"
+              data-open-lightbox={featuredCase.id}
+              data-featured-zoom
+              data-lightbox-stage="0"
+              aria-label={`Ampliar prancha clínica — ${featuredCase.title}`}
+            >
+              {
+                featuredCase.stages.map((stage, stageIndex) => {
+                  const src = caseImages[stage.imageKey];
+                  if (!src) {
+                    throw new Error(`Imagem de caso não encontrada: ${stage.imageKey}`);
+                  }
+                  return (
+                    <span
+                      class="featured-plate"
+                      data-featured-plate={stageIndex}
+                      aria-hidden={stageIndex !== 0 ? 'true' : undefined}
+                    >
+                      <Picture
+                        src={src}
+                        formats={['avif', 'webp']}
+                        fallbackFormat="webp"
+                        widths={[480, 768, 1080]}
+                        sizes="(max-width: 959px) calc(100vw - 64px), 54vw"
+                        alt={`${featuredCase.title} — ${stage.label}: ${stage.caption}`}
+                        width={1248}
+                        height={832}
+                        loading="lazy"
+                        decoding="async"
+                        quality={82}
+                        class="featured-plate__img"
+                      />
+                    </span>
+                  );
+                })
+              }
+              <span class="case-card__zoom-hint" aria-hidden="true">
+                <Icon name="arrow-up-right" size={14} />
+                <span>Ampliar</span>
+              </span>
+            </button>
+
+            <span class="featured-viewport__badge tabular-nums" data-featured-badge aria-hidden="true">
+              {featuredStages[0].badgeLabel}
+            </span>
+
+            <div class="featured-viewport__progress" aria-hidden="true">
+              <span></span>
+            </div>
+          </div>
+
+          <div class="cases-featured__narrative">
+            <div
+              class="featured-stepper"
+              role="group"
+              aria-label="Evolução das etapas clínicas"
+            >
+              {
+                featuredStages.map((stage, stageIndex) => (
+                  <button
+                    type="button"
+                    class="featured-step-btn tabular-nums"
+                    data-featured-step={stageIndex}
+                    aria-pressed={stageIndex === 0 ? 'true' : 'false'}
+                  >
+                    <span class="featured-step-btn__num">
+                      {String(stageIndex + 1).padStart(2, '0')}
+                    </span>
+                    <span>{stage.stepShort}</span>
+                  </button>
+                ))
+              }
+            </div>
+
+            <div class="featured-copy-stack">
+              {
+                featuredStages.map((stage, stageIndex) => (
+                  <div
+                    class="featured-copy"
+                    data-featured-copy={stageIndex}
+                    aria-hidden={stageIndex === 0 ? 'false' : 'true'}
+                  >
+                    <p class="featured-copy__eyebrow tabular-nums">{stage.eyebrow}</p>
+                    <h4 class="featured-copy__title">{stage.title}</h4>
+                    <p class="featured-copy__body">{stage.body}</p>
+                  </div>
+                ))
+              }
+            </div>
+
+            <div class="cases-featured__footer">
+              <p class="cases-featured__cue" data-featured-cue>
+                Role para acompanhar a transição entre as etapas
+              </p>
+
+              <button
+                type="button"
+                class="btn-primary cases-featured__cta"
+                data-open-cases-drawer
+                aria-haspopup="dialog"
+                aria-controls="cases-drawer"
+              >
+                <span>{clinicalCasesSection.drawerOpenLabel}</span>
+                <Icon name="arrow-up-right" size={17} />
+              </button>
+            </div>
+          </div>
+        </article>
       </div>
-    </article>
+    </div>
   </div>
 
   <script
@@ -619,7 +688,12 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     const stage = meta.stages[activeStageIdx];
     if (!stage) return;
 
-    if (lbEyebrow) lbEyebrow.textContent = `Caso ${meta.number} · ${meta.categoryLabel}`;
+    const openedFromDrawer = Boolean(lastLightboxTrigger?.closest('#cases-drawer'));
+    if (lbEyebrow) {
+      lbEyebrow.textContent = openedFromDrawer
+        ? `Caso ${meta.number} · ${meta.categoryLabel}`
+        : meta.categoryLabel;
+    }
     if (lbTitle) lbTitle.textContent = meta.title;
     if (lbClass) lbClass.textContent = meta.classification;
     if (lbStageLabel) lbStageLabel.textContent = stage.label;
@@ -631,11 +705,15 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     }
 
     const panel = card?.querySelector<HTMLElement>(`[data-stage-panel="${activeStageIdx}"]`);
-    const featuredBtn = document.querySelector<HTMLElement>(
-      `[data-open-lightbox="${activeCaseId}"][data-lightbox-stage="${activeStageIdx}"]`,
-    );
-    const sourcePicture =
-      panel?.querySelector('picture') ?? featuredBtn?.querySelector('picture') ?? null;
+    const featuredArticleEl = document.querySelector<HTMLElement>('[data-featured-case]');
+    const featuredCaseId = featuredArticleEl?.dataset.featuredCase ?? '';
+    const featuredPlatePicture =
+      activeCaseId === featuredCaseId
+        ? document.querySelector<HTMLElement>(`[data-featured-plate="${activeStageIdx}"]`)?.querySelector('picture') ?? null
+        : null;
+    const sourcePicture = openedFromDrawer
+      ? panel?.querySelector('picture') ?? featuredPlatePicture
+      : featuredPlatePicture ?? panel?.querySelector('picture') ?? null;
 
     lbMedia.textContent = '';
 
@@ -735,6 +813,229 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     lastLightboxTrigger?.focus({ preventScroll: true });
     lastLightboxTrigger = null;
   });
+
+  // Sticky scroll-scrubbed cross-fade controller for featured case on home
+  const casesSectionEl = document.querySelector<HTMLElement>('#casos');
+  const featuredTrack = document.querySelector<HTMLElement>('[data-featured-track]');
+  const featuredSticky = document.querySelector<HTMLElement>('[data-featured-sticky]');
+  const featuredArticle = document.querySelector<HTMLElement>('[data-featured-case]');
+  const featuredViewport = document.querySelector<HTMLElement>('[data-featured-viewport]');
+  const featuredZoomBtn = document.querySelector<HTMLButtonElement>('[data-featured-zoom]');
+  const featuredBadge = document.querySelector<HTMLElement>('[data-featured-badge]');
+  const featuredPlates = [0, 1, 2].map((idx) =>
+    document.querySelector<HTMLElement>(`[data-featured-plate="${idx}"]`),
+  );
+  const featuredCopies = [0, 1, 2].map((idx) =>
+    document.querySelector<HTMLElement>(`[data-featured-copy="${idx}"]`),
+  );
+  const featuredSteps = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-featured-step]'),
+  );
+
+  if (
+    featuredTrack &&
+    featuredSticky &&
+    featuredArticle &&
+    featuredViewport &&
+    featuredPlates.every(Boolean) &&
+    featuredCopies.every(Boolean)
+  ) {
+    const STAGE_BADGES = [
+      '01 / 03 · Etapa Inicial',
+      '02 / 03 · Em Tratamento',
+      '03 / 03 · Finalização',
+    ] as const;
+    const STEP_TARGETS = [0.08, 0.5, 0.9] as const;
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const plate0 = featuredPlates[0]!;
+    const plate1 = featuredPlates[1]!;
+    const plate2 = featuredPlates[2]!;
+    const copy0 = featuredCopies[0]!;
+    const copy1 = featuredCopies[1]!;
+    const copy2 = featuredCopies[2]!;
+
+    const clamp = (min: number, max: number, value: number) =>
+      Math.max(min, Math.min(max, value));
+    const smoothstep = (x: number) => {
+      const c = clamp(0, 1, x);
+      return c * c * (3 - 2 * c);
+    };
+
+    const setPlateState = (el: HTMLElement, opacity: number, scale: number) => {
+      el.style.opacity = opacity.toFixed(4);
+      el.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
+    };
+
+    const setCopyState = (el: HTMLElement, opacity: number, yPx: number) => {
+      el.style.opacity = opacity.toFixed(4);
+      el.style.transform = `translate3d(0, ${yPx.toFixed(2)}px, 0)`;
+    };
+
+    let lastDominantStage = -1;
+
+    const updateDominantStage = (dominantStage: number) => {
+      if (dominantStage === lastDominantStage) return;
+      lastDominantStage = dominantStage;
+
+      featuredArticle.dataset.featuredActiveStage = String(dominantStage);
+      if (featuredZoomBtn) {
+        featuredZoomBtn.dataset.lightboxStage = String(dominantStage);
+      }
+      if (featuredBadge) {
+        featuredBadge.textContent = STAGE_BADGES[dominantStage] ?? STAGE_BADGES[0];
+      }
+      for (const stepBtn of featuredSteps) {
+        const isActive = Number(stepBtn.dataset.featuredStep) === dominantStage;
+        stepBtn.setAttribute('aria-pressed', String(isActive));
+      }
+      featuredCopies.forEach((copyEl, idx) => {
+        if (!copyEl) return;
+        const isActive = idx === dominantStage;
+        copyEl.setAttribute('aria-hidden', String(!isActive));
+        copyEl.style.pointerEvents = isActive ? 'auto' : 'none';
+      });
+      featuredPlates.forEach((plateEl, idx) => {
+        if (!plateEl) return;
+        if (idx === dominantStage) {
+          plateEl.removeAttribute('aria-hidden');
+        } else {
+          plateEl.setAttribute('aria-hidden', 'true');
+        }
+      });
+    };
+
+    const applyProgress = (rawProgress: number) => {
+      const p = clamp(0, 1, rawProgress);
+
+      const alpha1 = p <= 0.24 ? 0 : p >= 0.42 ? 1 : smoothstep((p - 0.24) / 0.18);
+      const alpha2 = p <= 0.58 ? 0 : p >= 0.76 ? 1 : smoothstep((p - 0.58) / 0.18);
+
+      setPlateState(plate0, 1, 1);
+      setPlateState(plate1, alpha1, 1.016 - 0.016 * alpha1);
+      setPlateState(plate2, alpha2, 1.016 - 0.016 * alpha2);
+
+      if (p <= 0.24) {
+        setCopyState(copy0, 1, 0);
+        setCopyState(copy1, 0, 8);
+        setCopyState(copy2, 0, 8);
+      } else if (p < 0.42) {
+        const t = (p - 0.24) / 0.18;
+        if (t <= 0.46) {
+          const k = t / 0.46;
+          setCopyState(copy0, 1 - k, -8 * k);
+          setCopyState(copy1, 0, 8);
+          setCopyState(copy2, 0, 8);
+        } else if (t < 0.54) {
+          setCopyState(copy0, 0, -8);
+          setCopyState(copy1, 0, 8);
+          setCopyState(copy2, 0, 8);
+        } else {
+          const k = (t - 0.54) / 0.46;
+          setCopyState(copy0, 0, -8);
+          setCopyState(copy1, k, 8 * (1 - k));
+          setCopyState(copy2, 0, 8);
+        }
+      } else if (p <= 0.58) {
+        setCopyState(copy0, 0, -8);
+        setCopyState(copy1, 1, 0);
+        setCopyState(copy2, 0, 8);
+      } else if (p < 0.76) {
+        const t = (p - 0.58) / 0.18;
+        if (t <= 0.46) {
+          const k = t / 0.46;
+          setCopyState(copy0, 0, -8);
+          setCopyState(copy1, 1 - k, -8 * k);
+          setCopyState(copy2, 0, 8);
+        } else if (t < 0.54) {
+          setCopyState(copy0, 0, -8);
+          setCopyState(copy1, 0, -8);
+          setCopyState(copy2, 0, 8);
+        } else {
+          const k = (t - 0.54) / 0.46;
+          setCopyState(copy0, 0, -8);
+          setCopyState(copy1, 0, -8);
+          setCopyState(copy2, k, 8 * (1 - k));
+        }
+      } else {
+        setCopyState(copy0, 0, -8);
+        setCopyState(copy1, 0, -8);
+        setCopyState(copy2, 1, 0);
+      }
+
+      const dominantStage = p < 0.33 ? 0 : p < 0.67 ? 1 : 2;
+      featuredViewport.style.setProperty('--featured-progress', p.toFixed(4));
+      updateDominantStage(dominantStage);
+    };
+
+    const preloadFeaturedImages = () => {
+      for (const plate of featuredPlates) {
+        const img = plate?.querySelector<HTMLImageElement>('img');
+        if (img) {
+          img.loading = 'eager';
+          img.decode?.().catch(() => {});
+        }
+      }
+    };
+
+    if (casesSectionEl && 'IntersectionObserver' in window) {
+      const preloadObserver = new IntersectionObserver(
+        (entries, observer) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            preloadFeaturedImages();
+            observer.disconnect();
+          }
+        },
+        { rootMargin: '600px 0px' },
+      );
+      preloadObserver.observe(casesSectionEl);
+    } else {
+      preloadFeaturedImages();
+    }
+
+    let featuredTicking = false;
+    const syncFromScroll = () => {
+      featuredTicking = false;
+      if (reducedMotionQuery.matches) return;
+      const stickyTop = parseFloat(window.getComputedStyle(featuredSticky).top) || 0;
+      const trackRect = featuredTrack.getBoundingClientRect();
+      const scrollable = Math.max(1, featuredTrack.offsetHeight - featuredSticky.offsetHeight);
+      const progress = clamp(0, 1, (stickyTop - trackRect.top) / scrollable);
+      applyProgress(progress);
+    };
+
+    const onFeaturedScroll = () => {
+      if (!featuredTicking) {
+        featuredTicking = true;
+        window.requestAnimationFrame(syncFromScroll);
+      }
+    };
+
+    if (reducedMotionQuery.matches) {
+      applyProgress(0);
+    } else {
+      syncFromScroll();
+      window.addEventListener('scroll', onFeaturedScroll, { passive: true });
+      window.addEventListener('resize', onFeaturedScroll, { passive: true });
+    }
+
+    for (const stepBtn of featuredSteps) {
+      stepBtn.addEventListener('click', () => {
+        const idx = clamp(0, 2, Number(stepBtn.dataset.featuredStep ?? 0));
+        if (reducedMotionQuery.matches) {
+          const discreteProgress = idx === 0 ? 0 : idx === 1 ? 0.5 : 1;
+          applyProgress(discreteProgress);
+          return;
+        }
+        const targetProgress = STEP_TARGETS[idx] ?? 0.08;
+        const stickyTop = parseFloat(window.getComputedStyle(featuredSticky).top) || 0;
+        const trackDocTop = featuredTrack.getBoundingClientRect().top + window.scrollY;
+        const scrollable = Math.max(1, featuredTrack.offsetHeight - featuredSticky.offsetHeight);
+        const targetY = trackDocTop - stickyTop + targetProgress * scrollable;
+        window.__benedectiMotion?.scrollTo(targetY);
+      });
+    }
+  }
 </script>
 
 <style>
@@ -765,100 +1066,167 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     max-width: 46ch;
   }
 
-  /* Featured Case (Caso 02) on Main Page */
+  /* Sticky Scroll-Scrubbed Featured Case on Main Page */
+  .cases-scroll-track {
+    position: relative;
+  }
+
+  @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+    .cases-scroll-track {
+      height: 290vh;
+      min-height: 2250px;
+    }
+  }
+
+  @media (max-width: 959px) and (prefers-reduced-motion: no-preference) {
+    .cases-scroll-track {
+      height: 270vh;
+      height: 270svh;
+      min-height: 1850px;
+    }
+  }
+
+  .cases-sticky {
+    position: sticky;
+    top: calc(var(--header-height-mobile) + 0.6rem);
+  }
+
+  @media (min-width: 1180px) {
+    .cases-sticky {
+      top: calc(var(--header-height) + 1rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cases-scroll-track {
+      height: auto;
+      min-height: 0;
+    }
+
+    .cases-sticky {
+      position: static;
+    }
+  }
+
   .cases-featured {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
-    padding: clamp(1.25rem, 1rem + 1.25vw, 2.25rem);
-    display: flex;
-    flex-direction: column;
-    gap: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    padding: 0.95rem 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'media'
+      'narrative';
+    gap: 0.7rem;
+  }
+
+  @media (max-width: 959px) and (max-height: 740px) {
+    .cases-featured {
+      padding: 0.75rem 0.9rem;
+      gap: 0.5rem;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .cases-featured {
+      padding: clamp(1.35rem, 1rem + 1vw, 2rem);
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-template-rows: auto auto;
+      grid-template-areas:
+        'media head'
+        'media narrative';
+      column-gap: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+      row-gap: 1.1rem;
+      align-items: center;
+    }
   }
 
   .cases-featured__head {
-    max-width: 56rem;
+    grid-area: head;
+    min-width: 0;
   }
 
-  .cases-featured__meta {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.9rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .cases-featured__number {
-    font-size: clamp(1.75rem, 1.45rem + 0.7vw, 2.2rem);
-    line-height: 1;
-    flex-shrink: 0;
+  @media (min-width: 960px) {
+    .cases-featured__head {
+      align-self: end;
+    }
   }
 
   .cases-featured__meta-text {
     display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+
+  @media (min-width: 960px) {
+    .cases-featured__meta-text {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.15rem;
+      margin-bottom: 0.5rem;
+    }
   }
 
   .cases-featured__category {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     color: var(--accent-bronze-text);
   }
 
   .cases-featured__class {
-    font-size: 0.82rem;
+    font-size: 0.76rem;
     color: var(--ink-muted);
+  }
+
+  @media (min-width: 960px) {
+    .cases-featured__category {
+      font-size: 0.72rem;
+    }
+
+    .cases-featured__class {
+      font-size: 0.82rem;
+    }
   }
 
   .cases-featured__title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(1.4rem, 1.2rem + 0.7vw, 1.85rem);
+    font-size: clamp(1.16rem, 1.05rem + 0.5vw, 1.75rem);
     font-weight: 400;
-    line-height: 1.22;
+    line-height: 1.2;
     letter-spacing: -0.015em;
     color: var(--ink-primary);
   }
 
-  .cases-featured__summary {
-    margin: 0.75rem 0 0;
-    font-size: 0.96rem;
-    line-height: 1.62;
-    color: var(--ink-secondary);
-  }
-
-  .cases-featured__approach {
-    margin: 0.65rem 0 0;
-    padding-top: 0.65rem;
-    border-top: 1px solid var(--border-subtle);
-    font-size: 0.9rem;
-    line-height: 1.56;
-    color: var(--ink-primary);
-  }
-
-  .cases-featured__stages {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
-  @media (min-width: 900px) {
-    .cases-featured__stages {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
+  @media (max-width: 959px) and (max-height: 740px) {
+    .cases-featured__title {
+      font-size: 1.08rem;
+      line-height: 1.18;
     }
   }
 
-  .featured-stage {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
+  /* Viewport Column (3 stacked plates) */
+  .featured-viewport {
+    grid-area: media;
+    position: relative;
+    min-width: 0;
+    --featured-progress: 0;
   }
 
-  .featured-stage__btn {
+  @media (min-width: 960px) {
+    .featured-viewport {
+      align-self: center;
+    }
+  }
+
+  .featured-viewport__btn {
     position: relative;
     display: block;
     width: 100%;
+    aspect-ratio: 3 / 2;
     padding: 0;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-xs);
@@ -868,90 +1236,338 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     transition: border-color var(--dur-fast) var(--ease-smooth);
   }
 
-  .featured-stage__btn:hover,
-  .featured-stage__btn:focus-visible {
+  @media (max-width: 959px) and (max-height: 740px) {
+    .featured-viewport__btn {
+      max-height: 175px;
+    }
+  }
+
+  .featured-viewport__btn:hover,
+  .featured-viewport__btn:focus-visible {
     border-color: var(--accent-primary);
   }
 
-  .featured-stage__frame {
+  .featured-viewport__btn .case-card__zoom-hint {
+    z-index: 5;
+  }
+
+  .featured-viewport__btn:hover .case-card__zoom-hint,
+  .featured-viewport__btn:focus-visible .case-card__zoom-hint {
+    opacity: 1;
+  }
+
+  @media (max-width: 959px) {
+    .featured-viewport__btn .case-card__zoom-hint {
+      right: 0.45rem;
+      bottom: 0.45rem;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.68rem;
+    }
+  }
+
+  .featured-plate {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
-    aspect-ratio: 3 / 2;
+    height: 100%;
+    background-color: #ffffff;
+    will-change: opacity, transform;
+  }
+
+  .featured-plate[data-featured-plate='0'] {
+    z-index: 1;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .featured-plate[data-featured-plate='1'] {
+    z-index: 2;
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.016);
+  }
+
+  .featured-plate[data-featured-plate='2'] {
+    z-index: 3;
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.016);
+  }
+
+  .featured-plate :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .featured-plate :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: #ffffff;
+  }
+
+  .featured-viewport__badge {
+    position: absolute;
+    top: 0.55rem;
+    left: 0.55rem;
+    z-index: 5;
+    padding: 0.28rem 0.6rem;
+    border-radius: var(--radius-xs);
+    background-color: rgba(10, 30, 54, 0.84);
+    color: var(--ink-on-dark);
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  @media (min-width: 960px) {
+    .featured-viewport__badge {
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.34rem 0.7rem;
+      font-size: 0.72rem;
+    }
+  }
+
+  .featured-viewport__progress {
+    position: absolute;
+    left: 1px;
+    right: 1px;
+    bottom: 1px;
+    height: 2px;
+    z-index: 6;
+    background-color: rgba(10, 30, 54, 0.12);
     overflow: hidden;
+    pointer-events: none;
   }
 
-  .featured-stage__frame :global(picture) {
+  .featured-viewport__progress > span {
     display: block;
     width: 100%;
     height: 100%;
+    background-color: var(--accent-bronze);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--featured-progress, 0));
+    will-change: transform;
   }
 
-  .featured-stage__frame :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform var(--dur-slow) var(--ease-editorial);
-  }
-
-  .featured-stage__btn:hover .featured-stage__frame :global(img) {
-    transform: scale(1.022);
-  }
-
-  .featured-stage__caption {
+  /* Narrative Column (Stepper + Copy Stack + Footer) */
+  .cases-featured__narrative {
+    grid-area: narrative;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.7rem;
   }
 
-  .featured-stage__label {
-    font-size: 0.75rem;
+  @media (max-width: 959px) and (max-height: 740px) {
+    .cases-featured__narrative {
+      gap: 0.5rem;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .cases-featured__narrative {
+      align-self: start;
+      gap: 1.15rem;
+    }
+  }
+
+  .featured-stepper {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .featured-step-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.28rem;
+    min-height: 36px;
+    padding: 0.25rem 0.4rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    background-color: var(--bg-porcelain);
+    color: var(--ink-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-fast) var(--ease-smooth),
+      border-color var(--dur-fast) var(--ease-smooth),
+      color var(--dur-fast) var(--ease-smooth);
+  }
+
+  @media (min-width: 960px) {
+    .featured-step-btn {
+      min-height: 38px;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.78rem;
+      gap: 0.35rem;
+    }
+  }
+
+  .featured-step-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+  }
+
+  .featured-step-btn[aria-pressed='true'] {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--ink-on-dark);
+  }
+
+  .featured-step-btn__num {
+    font-size: 0.68rem;
+    opacity: 0.78;
+  }
+
+  .featured-copy-stack {
+    display: grid;
+    grid-template-areas: 'copy';
+    align-items: start;
+    padding-top: 0.2rem;
+  }
+
+  .featured-copy {
+    grid-area: copy;
+    will-change: opacity, transform;
+  }
+
+  .featured-copy[data-featured-copy='0'] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+
+  .featured-copy[data-featured-copy='1'],
+  .featured-copy[data-featured-copy='2'] {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+    pointer-events: none;
+  }
+
+  .featured-copy__eyebrow {
+    margin: 0 0 0.25rem;
+    font-size: 0.7rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--accent-bronze-text);
   }
 
-  .featured-stage__text {
-    font-size: 0.84rem;
-    line-height: 1.48;
+  .featured-copy__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 0.94rem + 0.35vw, 1.28rem);
+    font-weight: 400;
+    line-height: 1.24;
+    letter-spacing: -0.012em;
+    color: var(--ink-primary);
+  }
+
+  .featured-copy__body {
+    margin: 0.35rem 0 0;
+    font-size: 0.82rem;
+    line-height: 1.46;
     color: var(--ink-secondary);
   }
 
-  .cases-featured__footer {
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--border-subtle);
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    align-items: flex-start;
-  }
+  @media (max-width: 959px) and (max-height: 740px) {
+    .featured-copy__eyebrow {
+      margin-bottom: 0.15rem;
+      font-size: 0.66rem;
+    }
 
-  @media (min-width: 768px) {
-    .cases-featured__footer {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
+    .featured-copy__title {
+      font-size: 0.96rem;
+      line-height: 1.2;
+    }
+
+    .featured-copy__body {
+      margin-top: 0.25rem;
+      font-size: 0.77rem;
+      line-height: 1.38;
     }
   }
 
-  .cases-featured__count {
+  @media (min-width: 960px) {
+    .featured-copy__eyebrow {
+      margin-bottom: 0.35rem;
+      font-size: 0.73rem;
+    }
+
+    .featured-copy__body {
+      margin-top: 0.5rem;
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+  }
+
+  .cases-featured__footer {
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  @media (min-width: 960px) {
+    .cases-featured__footer {
+      padding-top: 1rem;
+      gap: 0.75rem;
+    }
+  }
+
+  .cases-featured__cue {
     margin: 0;
-    font-size: var(--text-sm);
+    font-size: 0.72rem;
+    line-height: 1.35;
     color: var(--ink-muted);
   }
 
-  .cases-featured__count strong {
-    color: var(--ink-primary);
-    font-weight: 600;
+  @media (min-width: 960px) {
+    .cases-featured__cue {
+      font-size: 0.78rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cases-featured__cue {
+      display: none;
+    }
+
+    .featured-plate {
+      will-change: auto;
+    }
+
+    .featured-copy {
+      will-change: auto;
+    }
   }
 
   .cases-featured__cta {
     width: 100%;
   }
 
-  @media (min-width: 768px) {
+  @media (max-width: 959px) {
+    .cases-featured__cta {
+      min-height: 42px;
+      padding: 0.55rem 1.05rem;
+      font-size: 0.82rem;
+    }
+  }
+
+  @media (min-width: 960px) {
     .cases-featured__cta {
       width: auto;
     }
