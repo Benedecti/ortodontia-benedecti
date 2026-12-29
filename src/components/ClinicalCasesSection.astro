@@ -536,6 +536,8 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
         getPinY: () => number;
         getProgress: () => number;
         getTargetProgress: () => number;
+        getTargetScroll: () => number;
+        isPinEngaged: () => boolean;
         getUnitHeight: () => number;
         canPin: () => boolean;
       };
@@ -877,10 +879,10 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     featuredPlates.every(Boolean) &&
     featuredCopies.every(Boolean)
   ) {
-    const VIRTUAL_SCROLL_PX = 1250;
-    const MOBILE_TOUCH_PX = 480;
-    const KEY_STEP = 0.16;
-    const PAGE_STEP = 0.38;
+    const VIRTUAL_SCROLL_PX = 960;
+    const MOBILE_TOUCH_PX = 420;
+    const PIN_RELEASE_DOWN = 0.955;
+    const PIN_RELEASE_UP = 0.045;
     const STAGE_BADGES = [
       '01 / 03 · Etapa Inicial',
       '02 / 03 · Em Tratamento',
@@ -1096,11 +1098,25 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     let targetP = 0;
     let currentP = 0;
     let rafId: number | null = null;
+    let lastTickTime = 0;
     let lastScrollY = window.scrollY;
-    let lastUserInputTime = -Infinity;
+    let lastInputWasTouch = false;
+    let lastTouchInputTime = -Infinity;
+    let isPinEngaged = false;
 
     const isAnyDialogOpen = () => Boolean(document.querySelector('dialog[open]'));
     const isNavBypassing = () => Boolean(window.__benedectiMotion?.isNavigating?.());
+    const getTargetScroll = () =>
+      window.__benedectiMotion?.getTargetScroll?.() ?? window.scrollY;
+
+    const glideTo = (y: number) => {
+      if (window.__benedectiMotion?.glideTo) {
+        window.__benedectiMotion.glideTo(y);
+      } else {
+        window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+      }
+      syncPinnedFab();
+    };
 
     const snapToPin = (pinY: number) => {
       window.__benedectiMotion?.snapTo(pinY);
@@ -1108,16 +1124,25 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
       syncPinnedFab();
     };
 
-    const tickProgress = () => {
+    const tickProgress = (now: number) => {
       rafId = null;
+      const dt =
+        lastTickTime > 0
+          ? Math.min(0.05, Math.max(0.004, (now - lastTickTime) / 1000))
+          : 1 / 60;
+      lastTickTime = now;
       const diff = targetP - currentP;
-      if (Math.abs(diff) < 0.0015) {
+      if (Math.abs(diff) < 0.0012) {
         currentP = targetP;
+        lastTickTime = 0;
         applyProgress(currentP);
+        syncPinnedFab();
         return;
       }
-      currentP += diff * 0.24;
+      const factor = reducedMotionQuery.matches ? 1 : 1 - Math.exp(-15 * dt);
+      currentP += diff * factor;
       applyProgress(currentP);
+      syncPinnedFab();
       rafId = window.requestAnimationFrame(tickProgress);
     };
 
@@ -1132,71 +1157,201 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
         window.cancelAnimationFrame(rafId);
         rafId = null;
       }
+      lastTickTime = 0;
       targetP = clamp(0, 1, p);
       currentP = targetP;
       applyProgress(currentP);
     };
 
-    const onWheel = (event: WheelEvent) => {
+    const handleVirtualScroll = ({
+      deltaX,
+      deltaY,
+      event,
+    }: {
+      deltaX: number;
+      deltaY: number;
+      event: WheelEvent | TouchEvent | KeyboardEvent;
+    }): boolean => {
+      if (event.type.startsWith('touch')) {
+        return true;
+      }
+
+      lastInputWasTouch = false;
+
       if (
-        event.ctrlKey ||
-        event.metaKey ||
+        ('ctrlKey' in event && event.ctrlKey) ||
+        ('metaKey' in event && event.metaKey) ||
         isAnyDialogOpen() ||
         isNavBypassing() ||
         !canPinViewport()
       ) {
-        return;
+        return true;
       }
 
-      let rawDy = event.deltaY;
-      if (event.deltaMode === 1) rawDy *= 32;
-      else if (event.deltaMode === 2) rawDy *= window.innerHeight * 0.8;
-      if (rawDy === 0) return;
+      if (deltaY === 0 || Math.abs(deltaX) > Math.abs(deltaY)) {
+        return true;
+      }
 
-      lastUserInputTime = performance.now();
-      const dy = clamp(-200, 200, rawDy);
-      const scrollY = window.scrollY;
+      if (event.target instanceof Element && event.target.closest('[data-lenis-prevent]')) {
+        return true;
+      }
+
+      if (event.type === 'keydown') {
+        const kbEvent = event as KeyboardEvent;
+        if (kbEvent.altKey || kbEvent.isComposing) return true;
+        const target = event.target instanceof HTMLElement ? event.target : null;
+        if (target) {
+          const tag = target.tagName;
+          if (
+            tag === 'INPUT' ||
+            tag === 'TEXTAREA' ||
+            tag === 'SELECT' ||
+            target.isContentEditable
+          ) {
+            return true;
+          }
+          if (kbEvent.key === ' ' && target.closest('button, a, summary, [role="button"]')) {
+            return true;
+          }
+        }
+      }
+
+      const dy = clamp(-240, 240, deltaY);
       const pinY = getPinY();
+      const pageTargetY = getTargetScroll();
+
+      // Invariante de estado antes de avaliar o movimento
+      if (
+        dy < 0 &&
+        pageTargetY > pinY + 8 &&
+        window.scrollY > pinY + 8 &&
+        targetP < 0.99 &&
+        !isPinEngaged
+      ) {
+        setImmediateProgress(1);
+      } else if (
+        dy > 0 &&
+        pageTargetY < pinY - 8 &&
+        window.scrollY < pinY - 8 &&
+        targetP > 0.01 &&
+        !isPinEngaged
+      ) {
+        setImmediateProgress(0);
+      }
 
       if (dy > 0) {
-        const crossingDown = scrollY < pinY && scrollY + dy >= pinY - 4;
-        const inPinDown = scrollY >= pinY - 6 && scrollY <= pinY + 160;
-        if (targetP < 1 && (crossingDown || inPinDown)) {
-          event.preventDefault();
-          event.stopPropagation();
-          snapToPin(pinY);
-          targetP = clamp(0, 1, targetP + dy / VIRTUAL_SCROLL_PX);
+        if (pageTargetY < pinY - 0.5) {
+          const distToPin = pinY - pageTargetY;
+          if (dy <= distToPin) {
+            isPinEngaged = false;
+            return true;
+          }
+          if (targetP < 1) {
+            isPinEngaged = true;
+            glideTo(pinY);
+            const overflow = dy - distToPin;
+            targetP = clamp(0, 1, targetP + Math.min(0.32, overflow / VIRTUAL_SCROLL_PX));
+            startProgressLoop();
+            if (event.cancelable) event.preventDefault();
+            return false;
+          }
+        } else if (
+          (Math.abs(pageTargetY - pinY) <= 2 || (isPinEngaged && pageTargetY <= pinY + 40)) &&
+          targetP < 1
+        ) {
+          isPinEngaged = true;
+          if (Math.abs(pageTargetY - pinY) > 0.5) {
+            glideTo(pinY);
+          }
+          const remPx = (1 - targetP) * VIRTUAL_SCROLL_PX;
+          if (dy < remPx) {
+            targetP = clamp(0, 1, targetP + dy / VIRTUAL_SCROLL_PX);
+            startProgressLoop();
+            if (event.cancelable) event.preventDefault();
+            return false;
+          }
+          targetP = 1;
           startProgressLoop();
-          return;
+          if (currentP < PIN_RELEASE_DOWN) {
+            if (event.cancelable) event.preventDefault();
+            return false;
+          }
+          isPinEngaged = false;
+          glideTo(pinY + Math.max(2, dy - remPx));
+          if (event.cancelable) event.preventDefault();
+          return false;
         }
-        if (targetP >= 1 && currentP < 0.93 && Math.abs(scrollY - pinY) <= 24) {
-          event.preventDefault();
-          event.stopPropagation();
-          snapToPin(pinY);
-          startProgressLoop();
-          return;
+
+        if (targetP >= 1) {
+          if (isPinEngaged && currentP < PIN_RELEASE_DOWN && Math.abs(pageTargetY - pinY) <= 8) {
+            startProgressLoop();
+            if (event.cancelable) event.preventDefault();
+            return false;
+          }
+          isPinEngaged = false;
+          return true;
         }
-      } else {
-        const crossingUp = scrollY > pinY && scrollY + dy <= pinY + 4;
-        const inPinUp = scrollY >= pinY - 160 && scrollY <= pinY + 6;
-        if (targetP > 0 && (crossingUp || inPinUp)) {
-          event.preventDefault();
-          event.stopPropagation();
-          snapToPin(pinY);
-          targetP = clamp(0, 1, targetP + dy / VIRTUAL_SCROLL_PX);
-          startProgressLoop();
-          return;
-        }
-        if (targetP <= 0 && currentP > 0.07 && Math.abs(scrollY - pinY) <= 24) {
-          event.preventDefault();
-          event.stopPropagation();
-          snapToPin(pinY);
-          startProgressLoop();
-          return;
-        }
+
+        isPinEngaged = false;
+        return true;
       }
 
-      syncPinnedFab();
+      // Subindo (dy < 0)
+      const upPx = -dy;
+      if (pageTargetY > pinY + 0.5) {
+        const distToPin = pageTargetY - pinY;
+        if (upPx <= distToPin) {
+          isPinEngaged = false;
+          return true;
+        }
+        if (targetP > 0) {
+          isPinEngaged = true;
+          glideTo(pinY);
+          const overflowUp = upPx - distToPin;
+          targetP = clamp(0, 1, targetP - Math.min(0.32, overflowUp / VIRTUAL_SCROLL_PX));
+          startProgressLoop();
+          if (event.cancelable) event.preventDefault();
+          return false;
+        }
+      } else if (
+        (Math.abs(pageTargetY - pinY) <= 2 || (isPinEngaged && pageTargetY >= pinY - 40)) &&
+        targetP > 0
+      ) {
+        isPinEngaged = true;
+        if (Math.abs(pageTargetY - pinY) > 0.5) {
+          glideTo(pinY);
+        }
+        const remPx = targetP * VIRTUAL_SCROLL_PX;
+        if (upPx < remPx) {
+          targetP = clamp(0, 1, targetP - upPx / VIRTUAL_SCROLL_PX);
+          startProgressLoop();
+          if (event.cancelable) event.preventDefault();
+          return false;
+        }
+        targetP = 0;
+        startProgressLoop();
+        if (currentP > PIN_RELEASE_UP) {
+          if (event.cancelable) event.preventDefault();
+          return false;
+        }
+        isPinEngaged = false;
+        glideTo(pinY - Math.max(2, upPx - remPx));
+        if (event.cancelable) event.preventDefault();
+        return false;
+      }
+
+      if (targetP <= 0) {
+        if (isPinEngaged && currentP > PIN_RELEASE_UP && Math.abs(pageTargetY - pinY) <= 8) {
+          startProgressLoop();
+          if (event.cancelable) event.preventDefault();
+          return false;
+        }
+        isPinEngaged = false;
+        return true;
+      }
+
+      isPinEngaged = false;
+      return true;
     };
 
     let touchStartX = 0;
@@ -1211,7 +1366,8 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
       touchStartY = touch.clientY;
       lastTouchY = touch.clientY;
       touchAxisLocked = null;
-      lastUserInputTime = performance.now();
+      lastInputWasTouch = true;
+      lastTouchInputTime = performance.now();
     };
 
     const onTouchMove = (event: TouchEvent) => {
@@ -1237,99 +1393,63 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
       lastTouchY = touch.clientY;
       if (rawDy === 0) return;
 
-      lastUserInputTime = performance.now();
+      lastInputWasTouch = true;
+      lastTouchInputTime = performance.now();
       const dy = clamp(-200, 200, rawDy);
       const scrollY = window.scrollY;
       const pinY = getPinY();
 
+      if (dy < 0 && scrollY > pinY + 8 && targetP < 0.99 && !isPinEngaged) {
+        setImmediateProgress(1);
+      } else if (dy > 0 && scrollY < pinY - 8 && targetP > 0.01 && !isPinEngaged) {
+        setImmediateProgress(0);
+      }
+
       if (dy > 0) {
         const crossingDown = scrollY < pinY && scrollY + dy >= pinY - 4;
-        const inPinDown = scrollY >= pinY - 6 && scrollY <= pinY + 160;
+        const inPinDown = scrollY >= pinY - 8 && scrollY <= pinY + 120;
         if (targetP < 1 && (crossingDown || inPinDown)) {
           event.preventDefault();
           event.stopPropagation();
+          isPinEngaged = true;
           snapToPin(pinY);
           targetP = clamp(0, 1, targetP + dy / MOBILE_TOUCH_PX);
           startProgressLoop();
           return;
         }
-        if (targetP >= 1 && currentP < 0.93 && Math.abs(scrollY - pinY) <= 24) {
+        if (targetP >= 1 && currentP < PIN_RELEASE_DOWN && Math.abs(scrollY - pinY) <= 24) {
           event.preventDefault();
           event.stopPropagation();
+          isPinEngaged = true;
           snapToPin(pinY);
           startProgressLoop();
           return;
         }
+        isPinEngaged = false;
       } else {
         const crossingUp = scrollY > pinY && scrollY + dy <= pinY + 4;
-        const inPinUp = scrollY >= pinY - 160 && scrollY <= pinY + 6;
+        const inPinUp = scrollY >= pinY - 8 && scrollY <= pinY + 120;
         if (targetP > 0 && (crossingUp || inPinUp)) {
           event.preventDefault();
           event.stopPropagation();
+          isPinEngaged = true;
           snapToPin(pinY);
           targetP = clamp(0, 1, targetP + dy / MOBILE_TOUCH_PX);
           startProgressLoop();
           return;
         }
-        if (targetP <= 0 && currentP > 0.07 && Math.abs(scrollY - pinY) <= 24) {
+        if (targetP <= 0 && currentP > PIN_RELEASE_UP && Math.abs(scrollY - pinY) <= 24) {
           event.preventDefault();
           event.stopPropagation();
+          isPinEngaged = true;
           snapToPin(pinY);
           startProgressLoop();
           return;
         }
+        isPinEngaged = false;
       }
 
       syncPinnedFab();
-    };
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (
-        event.ctrlKey ||
-        event.metaKey ||
-        event.altKey ||
-        isAnyDialogOpen() ||
-        isNavBypassing() ||
-        !canPinViewport()
-      ) {
-        return;
-      }
-
-      const target = event.target as HTMLElement | null;
-      if (target) {
-        const tag = target.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable) {
-          return;
-        }
-        if (event.key === ' ' && target.closest('button, a, summary, [role="button"]')) {
-          return;
-        }
-      }
-
-      const pinY = getPinY();
-      if (Math.abs(window.scrollY - pinY) > 32) return;
-
-      let delta = 0;
-      if (event.key === 'ArrowDown') delta = KEY_STEP;
-      else if (event.key === 'PageDown') delta = PAGE_STEP;
-      else if (event.key === ' ') delta = event.shiftKey ? -PAGE_STEP : PAGE_STEP;
-      else if (event.key === 'ArrowUp') delta = -KEY_STEP;
-      else if (event.key === 'PageUp') delta = -PAGE_STEP;
-      else return;
-
-      if (delta > 0 && (targetP < 1 || currentP < 0.93)) {
-        event.preventDefault();
-        lastUserInputTime = performance.now();
-        snapToPin(pinY);
-        targetP = clamp(0, 1, targetP + delta);
-        startProgressLoop();
-      } else if (delta < 0 && (targetP > 0 || currentP > 0.07)) {
-        event.preventDefault();
-        lastUserInputTime = performance.now();
-        snapToPin(pinY);
-        targetP = clamp(0, 1, targetP + delta);
-        startProgressLoop();
-      }
     };
 
     const onFeaturedScroll = () => {
@@ -1337,19 +1457,28 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
       const pinY = getPinY();
 
       if (!isNavBypassing()) {
-        if (performance.now() - lastUserInputTime < 1400 && canPinViewport()) {
-          if (lastScrollY < pinY - 1 && currScrollY >= pinY && targetP < 0.98) {
+        if (
+          lastInputWasTouch &&
+          performance.now() - lastTouchInputTime < 1200 &&
+          canPinViewport()
+        ) {
+          if (lastScrollY < pinY && currScrollY >= pinY && targetP < 0.98) {
+            isPinEngaged = true;
             snapToPin(pinY);
             return;
           }
-          if (lastScrollY > pinY + 1 && currScrollY <= pinY && targetP > 0.02) {
+          if (lastScrollY > pinY && currScrollY <= pinY && targetP > 0.02) {
+            isPinEngaged = true;
             snapToPin(pinY);
             return;
           }
-        } else {
-          if (currScrollY > pinY + 180 && targetP < 1) {
+        }
+
+        if (!isPinEngaged) {
+          const pageTargetY = getTargetScroll();
+          if (pageTargetY > pinY + 32 && currScrollY > pinY + 32 && targetP < 1) {
             setImmediateProgress(1);
-          } else if (currScrollY < pinY - 180 && targetP > 0) {
+          } else if (pageTargetY < pinY - 32 && currScrollY < pinY - 32 && targetP > 0) {
             setImmediateProgress(0);
           }
         }
@@ -1369,6 +1498,9 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
       const targetY = customEvent.detail?.targetY ?? window.scrollY;
       const pinY = getPinY();
 
+      isPinEngaged = false;
+      lastInputWasTouch = false;
+
       if (hash === '#casos') {
         setImmediateProgress(0);
       } else if (targetY > pinY + 60) {
@@ -1378,7 +1510,11 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
       }
       lastScrollY = targetY;
 
-      if (window.innerWidth < 960 && canPinViewport() && (hash === '#casos' || Math.abs(targetY - pinY) <= 36)) {
+      if (
+        window.innerWidth < 960 &&
+        canPinViewport() &&
+        (hash === '#casos' || Math.abs(targetY - pinY) <= 36)
+      ) {
         document.documentElement.dataset.casesPinActive = 'true';
       } else {
         delete document.documentElement.dataset.casesPinActive;
@@ -1391,18 +1527,40 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
       syncPinnedFab();
     };
 
-    const initialPinY = getPinY();
-    if (window.scrollY > initialPinY + 180) {
-      setImmediateProgress(1);
-    } else {
-      setImmediateProgress(0);
-    }
-    syncPinnedFab();
+    const syncInitialProgress = () => {
+      if (window.scrollY > getPinY() + 16) {
+        setImmediateProgress(1);
+      } else {
+        setImmediateProgress(0);
+      }
+      lastScrollY = window.scrollY;
+      syncPinnedFab();
+    };
 
-    window.addEventListener('wheel', onWheel, { passive: false, capture: true });
+    syncInitialProgress();
+    if (document.readyState !== 'complete') {
+      window.addEventListener(
+        'load',
+        () => {
+          const pinY = getPinY();
+          if (window.scrollY > pinY + 16) {
+            setImmediateProgress(1);
+          } else if (!isPinEngaged && window.scrollY < pinY - 16) {
+            setImmediateProgress(0);
+          }
+          lastScrollY = window.scrollY;
+          syncPinnedFab();
+        },
+        { once: true },
+      );
+    }
+
+    // Registra tanto no global (caso BaseLayout execute depois) quanto na instância ativa
+    window.__benedectiVirtualScrollInterceptor = handleVirtualScroll;
+    window.__benedectiMotion?.setVirtualScrollInterceptor(handleVirtualScroll);
+
     window.addEventListener('touchstart', onTouchStart, { passive: true });
     window.addEventListener('touchmove', onTouchMove, { passive: false, capture: true });
-    window.addEventListener('keydown', onKeyDown);
     window.addEventListener('scroll', onFeaturedScroll, { passive: true });
     window.addEventListener('resize', onResizeOrMotionChange, { passive: true });
     window.addEventListener('benedecti:nav-jump', onNavJump);
@@ -1412,11 +1570,13 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
       stepBtn.addEventListener('click', () => {
         const idx = clamp(0, 2, Number(stepBtn.dataset.featuredStep ?? 0));
         targetP = STEP_TARGETS[idx] ?? 0;
+        isPinEngaged = true;
         startProgressLoop();
         const pinY = getPinY();
-        if (Math.abs(window.scrollY - pinY) > 12) {
-          window.__benedectiMotion?.scrollTo(pinY, { bypassCapture: false });
+        if (Math.abs(window.scrollY - pinY) > 12 || Math.abs(getTargetScroll() - pinY) > 2) {
+          glideTo(pinY);
         }
+        syncPinnedFab();
       });
     }
 
@@ -1424,6 +1584,8 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
       getPinY,
       getProgress: () => currentP,
       getTargetProgress: () => targetP,
+      getTargetScroll,
+      isPinEngaged: () => isPinEngaged,
       getUnitHeight: () => featuredUnit.offsetHeight,
       canPin: canPinViewport,
     };

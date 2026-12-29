@@ -25,13 +25,23 @@ import SeoHead from '../components/SeoHead.astro';
     <script>
       import Lenis from 'lenis';
 
+      type VirtualScrollInterceptor = (data: {
+        deltaX: number;
+        deltaY: number;
+        event: WheelEvent | TouchEvent | KeyboardEvent;
+      }) => boolean;
+
       declare global {
         interface Window {
+          __benedectiVirtualScrollInterceptor?: VirtualScrollInterceptor | null;
           __benedectiMotion?: {
             pause: () => void;
             resume: () => void;
             isNavigating: () => boolean;
+            getTargetScroll: () => number;
+            glideTo: (y: number) => void;
             snapTo: (y: number) => void;
+            setVirtualScrollInterceptor: (fn: VirtualScrollInterceptor | null) => void;
             scrollTo: (
               target: string | number,
               options?: { immediate?: boolean; pushState?: boolean; bypassCapture?: boolean },
@@ -118,14 +128,24 @@ import SeoHead from '../components/SeoHead.astro';
       let lenisRafId: number | null = null;
       let activeDialogs = 0;
       let navBypassUntil = 0;
+      let navJumpSeq = 0;
+      let virtualScrollInterceptor: VirtualScrollInterceptor | null =
+        window.__benedectiVirtualScrollInterceptor ?? null;
 
       const initLenis = () => {
-        if (prefersReducedMotion || lenisInstance) return;
+        if (lenisInstance) return;
         lenisInstance = new Lenis({
-          duration: 1.05,
-          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          lerp: 0.115,
           smoothWheel: true,
-          touchMultiplier: 1.2,
+          smoothKeyboard: true,
+          respectReducedMotion: true,
+          touchMultiplier: 1.15,
+          virtualScroll: (data) => {
+            if (virtualScrollInterceptor) {
+              return virtualScrollInterceptor(data);
+            }
+            return true;
+          },
         });
 
         const raf = (time: number) => {
@@ -148,11 +168,32 @@ import SeoHead from '../components/SeoHead.astro';
         }
       };
 
+      const getTargetScroll = () => (lenisInstance ? lenisInstance.targetScroll : window.scrollY);
+
+      const glideTo = (y: number) => {
+        if (!Number.isFinite(y)) return;
+        const targetY = Math.max(0, y);
+        if (lenisInstance) {
+          lenisInstance.scrollTo(targetY, {
+            programmatic: false,
+            force: true,
+            lerp: lenisInstance.options.lerp,
+          });
+        } else {
+          window.scrollTo({ top: targetY, behavior: 'instant' });
+        }
+      };
+
       const snapTo = (y: number) => {
         if (!Number.isFinite(y)) return;
         const targetY = Math.max(0, y);
         lenisInstance?.scrollTo(targetY, { immediate: true, force: true });
         window.scrollTo({ top: targetY, behavior: 'instant' });
+      };
+
+      const setVirtualScrollInterceptor = (fn: VirtualScrollInterceptor | null) => {
+        virtualScrollInterceptor = fn;
+        window.__benedectiVirtualScrollInterceptor = fn;
       };
 
       const getUntransformedTop = (el: HTMLElement): number => {
@@ -177,6 +218,7 @@ import SeoHead from '../components/SeoHead.astro';
           if (!Number.isFinite(target)) return;
           const targetY = Math.max(0, target);
           const immediate = Boolean(options?.immediate || prefersReducedMotion);
+          const seq = ++navJumpSeq;
           if (options?.bypassCapture !== false) {
             navBypassUntil = immediate ? 0 : performance.now() + 1300;
             window.dispatchEvent(
@@ -186,7 +228,13 @@ import SeoHead from '../components/SeoHead.astro';
             );
           }
           if (lenisInstance) {
-            lenisInstance.scrollTo(targetY, { immediate, force: true });
+            lenisInstance.scrollTo(targetY, {
+              immediate,
+              force: true,
+              onComplete: () => {
+                if (seq === navJumpSeq) navBypassUntil = 0;
+              },
+            });
           } else {
             window.scrollTo({ top: targetY, behavior: immediate ? 'instant' : 'smooth' });
           }
@@ -218,6 +266,7 @@ import SeoHead from '../components/SeoHead.astro';
         }
 
         const immediate = Boolean(options?.immediate || prefersReducedMotion);
+        const seq = ++navJumpSeq;
         if (options?.bypassCapture !== false) {
           navBypassUntil = immediate ? 0 : performance.now() + 1300;
           window.dispatchEvent(
@@ -227,7 +276,13 @@ import SeoHead from '../components/SeoHead.astro';
           );
         }
         if (lenisInstance) {
-          lenisInstance.scrollTo(targetY, { immediate, force: true });
+          lenisInstance.scrollTo(targetY, {
+            immediate,
+            force: true,
+            onComplete: () => {
+              if (seq === navJumpSeq) navBypassUntil = 0;
+            },
+          });
         } else {
           window.scrollTo({ top: targetY, behavior: immediate ? 'instant' : 'smooth' });
         }
@@ -245,7 +300,10 @@ import SeoHead from '../components/SeoHead.astro';
         pause: pauseScroll,
         resume: resumeScroll,
         isNavigating: () => performance.now() < navBypassUntil,
+        getTargetScroll,
+        glideTo,
         snapTo,
+        setVirtualScrollInterceptor,
         scrollTo: (target, options) => scrollToTarget(target, options),
       };
 
