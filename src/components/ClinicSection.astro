@@ -65,12 +65,20 @@ const sleepWaHref = buildWhatsappUrl(sleepGuide.whatsappMessage);
         }
       </ol>
     </div>
+  </div>
+</section>
 
-    <!-- Parte B: Guia Orientativo de Sinais e Sintomas (DTM & Sono) -->
-    <div class="guide reveal-on-scroll" id="guia-orientativo">
+<!-- Seção Independente: Guia Orientativo de Sinais e Sintomas (#auto-avaliacao) -->
+<section
+  id="auto-avaliacao"
+  class="auto-eval surface-porcelain"
+  aria-labelledby="guide-heading"
+>
+  <div class="container">
+    <div class="guide reveal-on-scroll">
       <div class="guide__head">
         <p class="editorial-eyebrow guide__eyebrow">{orientativeSymptomGuide.eyebrow}</p>
-        <h3 class="guide__title">{orientativeSymptomGuide.title}</h3>
+        <h2 id="guide-heading" class="guide__title">{orientativeSymptomGuide.title}</h2>
         <p class="guide__subtitle">{orientativeSymptomGuide.subtitle}</p>
       </div>
 
@@ -483,9 +491,13 @@ const sleepWaHref = buildWhatsappUrl(sleepGuide.whatsappMessage);
     color: var(--ink-secondary);
   }
 
-  /* Parte B — Guia Orientativo */
+  /* Seção Independente — Auto-Avaliação / Guia Orientativo (#auto-avaliacao) */
+  .auto-eval {
+    padding-block: var(--section-py);
+    border-top: 1px solid var(--border-subtle);
+  }
+
   .guide {
-    margin-top: clamp(4rem, 3rem + 3vw, 6rem);
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);

@@ -1,8 +1,23 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
-import precisionDetailImage from '../assets/editorial/orthodontic-precision-detail.png';
+import treat01Cover from '../assets/editorial/orthodontic-precision-detail.png';
+import treat02Cover from '../assets/treatments/treat-02-cover.png';
+import treat03Cover from '../assets/treatments/treat-03-cover.png';
+import treat04Cover from '../assets/treatments/treat-04-cover.png';
+import treat05Cover from '../assets/treatments/treat-05-cover.png';
+import treat06Cover from '../assets/treatments/treat-06-cover.png';
 import Icon from './Icon.astro';
-import { treatmentsSection } from '../data/clinicContent';
+import { treatmentsSection, type TreatmentCoverImageKey } from '../data/clinicContent';
+
+const coverImages: Record<TreatmentCoverImageKey, ImageMetadata> = {
+  'treat-01-cover': treat01Cover,
+  'treat-02-cover': treat02Cover,
+  'treat-03-cover': treat03Cover,
+  'treat-04-cover': treat04Cover,
+  'treat-05-cover': treat05Cover,
+  'treat-06-cover': treat06Cover,
+};
 ---
 
 <section
@@ -26,38 +41,34 @@ import { treatmentsSection } from '../data/clinicContent';
     <div class="treatments__grid">
       {
         treatmentsSection.items.map((item, index) => {
-          const isFeatured = index === 0;
           const isProAid = item.id === 'sistema-pro-aid';
+          const coverSrc = coverImages[item.coverImageKey];
           return (
             <article
               class:list={[
                 'treatment-card',
-                `treatment-card--span-${index + 1}`,
-                isFeatured && 'treatment-card--featured',
                 isProAid && 'treatment-card--authorial',
                 'reveal-on-scroll',
                 index % 3 === 1 && 'reveal-delay-1',
                 index % 3 === 2 && 'reveal-delay-2',
               ]}
             >
-              {isFeatured && (
-                <div class="treatment-card__media">
-                  <Picture
-                    src={precisionDetailImage}
-                    formats={['avif', 'webp']}
-                    fallbackFormat="webp"
-                    widths={[480, 768, 1152]}
-                    sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), 44vw"
-                    alt="Alinhador ortodôntico transparente sobre pedra travertino ao lado de paquímetro em bronze fosco, simbolizando precisão clínica."
-                    width={1152}
-                    height={864}
-                    loading="lazy"
-                    decoding="async"
-                    quality={78}
-                    class="treatment-card__img"
-                  />
-                </div>
-              )}
+              <div class="treatment-card__media">
+                <Picture
+                  src={coverSrc}
+                  formats={['avif', 'webp']}
+                  fallbackFormat="webp"
+                  widths={[420, 680, 960]}
+                  sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1079px) calc(50vw - 44px), 380px"
+                  alt={item.coverImageAlt}
+                  width={1152}
+                  height={864}
+                  loading="lazy"
+                  decoding="async"
+                  quality={78}
+                  class="treatment-card__img"
+                />
+              </div>
 
               <div class="treatment-card__body">
                 <div class="treatment-card__meta">
@@ -143,44 +154,20 @@ import { treatmentsSection } from '../data/clinicContent';
     margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem);
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 1.25rem;
   }
 
   @media (min-width: 768px) {
     .treatments__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
+      gap: 1.35rem;
     }
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1080px) {
     .treatments__grid {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.5rem;
-    }
-
-    .treatment-card--span-1 {
-      grid-column: span 7;
-    }
-
-    .treatment-card--span-2 {
-      grid-column: span 5;
-    }
-
-    .treatment-card--span-3 {
-      grid-column: span 5;
-    }
-
-    .treatment-card--span-4 {
-      grid-column: span 7;
-    }
-
-    .treatment-card--span-5 {
-      grid-column: span 6;
-    }
-
-    .treatment-card--span-6 {
-      grid-column: span 6;
     }
   }
 
@@ -214,22 +201,7 @@ import { treatmentsSection } from '../data/clinicContent';
     overflow: hidden;
     background-color: var(--bg-mineral);
     border-bottom: 1px solid var(--border-subtle);
-    aspect-ratio: 16 / 10;
-  }
-
-  @media (min-width: 1024px) {
-    .treatment-card--featured {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      align-items: stretch;
-    }
-
-    .treatment-card--featured .treatment-card__media {
-      border-bottom: 0;
-      border-right: 1px solid var(--border-subtle);
-      aspect-ratio: auto;
-      min-height: 18rem;
-    }
+    aspect-ratio: 4 / 3;
   }
 
   .treatment-card__media :global(picture) {
@@ -242,35 +214,36 @@ import { treatmentsSection } from '../data/clinicContent';
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 45% 50%;
+    object-position: 50% 50%;
     transition: transform var(--dur-slow) var(--ease-editorial);
   }
 
   .treatment-card:hover .treatment-card__media :global(img) {
-    transform: scale(1.025);
+    transform: scale(1.028);
   }
 
   .treatment-card__body {
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+    padding: clamp(1.25rem, 1.05rem + 0.75vw, 1.65rem);
   }
 
   .treatment-card__meta {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
   }
 
   .treatment-card__number {
-    font-size: clamp(1.5rem, 1.3rem + 0.7vw, 2.1rem);
+    font-size: clamp(1.4rem, 1.25rem + 0.5vw, 1.85rem);
   }
 
   .treatment-card__category {
     text-align: right;
+    font-size: 0.7rem;
   }
 
   .treatment-card__category--bronze {
@@ -280,7 +253,7 @@ import { treatmentsSection } from '../data/clinicContent';
   .treatment-card__title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: var(--text-h3);
+    font-size: clamp(1.2rem, 1.08rem + 0.4vw, 1.42rem);
     font-weight: 400;
     line-height: 1.26;
     letter-spacing: var(--tracking-subheading);
@@ -289,16 +262,15 @@ import { treatmentsSection } from '../data/clinicContent';
   }
 
   .treatment-card__summary {
-    margin: 0.85rem 0 0;
-    font-size: 0.96rem;
-    line-height: 1.64;
+    margin: 0.75rem 0 0;
+    font-size: 0.93rem;
+    line-height: 1.6;
     color: var(--ink-secondary);
-    max-width: 56ch;
   }
 
   .treatment-card__footer {
     margin-top: auto;
-    padding-top: 1.5rem;
+    padding-top: 1.25rem;
   }
 
   .treatment-card__trigger {

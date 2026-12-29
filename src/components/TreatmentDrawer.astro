@@ -1,6 +1,55 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import treat01Cover from '../assets/editorial/orthodontic-precision-detail.png';
+import treat02Cover from '../assets/treatments/treat-02-cover.png';
+import treat03Cover from '../assets/treatments/treat-03-cover.png';
+import treat04Cover from '../assets/treatments/treat-04-cover.png';
+import treat05Cover from '../assets/treatments/treat-05-cover.png';
+import treat06Cover from '../assets/treatments/treat-06-cover.png';
+import treat01DetailA from '../assets/treatments/treat-01-detail-a.png';
+import treat01DetailB from '../assets/treatments/treat-01-detail-b.png';
+import treat02DetailA from '../assets/treatments/treat-02-detail-a.png';
+import treat02DetailB from '../assets/treatments/treat-02-detail-b.png';
+import treat03DetailA from '../assets/treatments/treat-03-detail-a.png';
+import treat03DetailB from '../assets/treatments/treat-03-detail-b.png';
+import treat04DetailA from '../assets/treatments/treat-04-detail-a.png';
+import treat04DetailB from '../assets/treatments/treat-04-detail-b.png';
+import treat05DetailA from '../assets/treatments/treat-05-detail-a.png';
+import treat05DetailB from '../assets/treatments/treat-05-detail-b.png';
+import treat06DetailA from '../assets/treatments/treat-06-detail-a.png';
+import treat06DetailB from '../assets/treatments/treat-06-detail-b.png';
 import Icon from './Icon.astro';
-import { buildWhatsappUrl, treatmentsSection } from '../data/clinicContent';
+import {
+  buildWhatsappUrl,
+  treatmentsSection,
+  type TreatmentCoverImageKey,
+  type TreatmentDetailImageKey,
+} from '../data/clinicContent';
+
+const coverImages: Record<TreatmentCoverImageKey, ImageMetadata> = {
+  'treat-01-cover': treat01Cover,
+  'treat-02-cover': treat02Cover,
+  'treat-03-cover': treat03Cover,
+  'treat-04-cover': treat04Cover,
+  'treat-05-cover': treat05Cover,
+  'treat-06-cover': treat06Cover,
+};
+
+const detailImages: Record<TreatmentDetailImageKey, ImageMetadata> = {
+  'treat-01-detail-a': treat01DetailA,
+  'treat-01-detail-b': treat01DetailB,
+  'treat-02-detail-a': treat02DetailA,
+  'treat-02-detail-b': treat02DetailB,
+  'treat-03-detail-a': treat03DetailA,
+  'treat-03-detail-b': treat03DetailB,
+  'treat-04-detail-a': treat04DetailA,
+  'treat-04-detail-b': treat04DetailB,
+  'treat-05-detail-a': treat05DetailA,
+  'treat-05-detail-b': treat05DetailB,
+  'treat-06-detail-a': treat06DetailA,
+  'treat-06-detail-b': treat06DetailB,
+};
 ---
 
 <dialog
@@ -28,6 +77,9 @@ import { buildWhatsappUrl, treatmentsSection } from '../data/clinicContent';
       {
         treatmentsSection.items.map((item) => {
           const waHref = buildWhatsappUrl(item.whatsappMessage);
+          const coverSrc = coverImages[item.coverImageKey];
+          const firstDetail = item.drawerGallery[0];
+          const secondDetail = item.drawerGallery[1];
           return (
             <div
               class="drawer-panel"
@@ -38,11 +90,50 @@ import { buildWhatsappUrl, treatmentsSection } from '../data/clinicContent';
               data-whatsapp-label={`Agendar conversa sobre ${item.shortTitle}`}
               hidden
             >
+              <figure class="drawer-hero">
+                <div class="drawer-media-frame">
+                  <Picture
+                    src={coverSrc}
+                    formats={['avif', 'webp']}
+                    fallbackFormat="webp"
+                    widths={[420, 680]}
+                    sizes="(max-width: 600px) calc(100vw - 40px), 528px"
+                    alt={item.coverImageAlt}
+                    width={1152}
+                    height={864}
+                    loading="lazy"
+                    decoding="async"
+                    quality={78}
+                    class="drawer-media-img"
+                  />
+                </div>
+              </figure>
+
               <div class="drawer-section">
                 {item.fullDescription.map((paragraph) => (
                   <p class="drawer-paragraph">{paragraph}</p>
                 ))}
               </div>
+
+              <figure class="drawer-figure">
+                <div class="drawer-media-frame">
+                  <Picture
+                    src={detailImages[firstDetail.imageKey]}
+                    formats={['avif', 'webp']}
+                    fallbackFormat="webp"
+                    widths={[420, 680]}
+                    sizes="(max-width: 600px) calc(100vw - 40px), 528px"
+                    alt={firstDetail.alt}
+                    width={1152}
+                    height={864}
+                    loading="lazy"
+                    decoding="async"
+                    quality={78}
+                    class="drawer-media-img"
+                  />
+                </div>
+                <figcaption class="drawer-figure__caption">{firstDetail.caption}</figcaption>
+              </figure>
 
               <div class="drawer-section">
                 <h3 class="drawer-subheading">Indicações principais</h3>
@@ -61,6 +152,26 @@ import { buildWhatsappUrl, treatmentsSection } from '../data/clinicContent';
                   ))}
                 </ul>
               </div>
+
+              <figure class="drawer-figure">
+                <div class="drawer-media-frame">
+                  <Picture
+                    src={detailImages[secondDetail.imageKey]}
+                    formats={['avif', 'webp']}
+                    fallbackFormat="webp"
+                    widths={[420, 680]}
+                    sizes="(max-width: 600px) calc(100vw - 40px), 528px"
+                    alt={secondDetail.alt}
+                    width={1152}
+                    height={864}
+                    loading="lazy"
+                    decoding="async"
+                    quality={78}
+                    class="drawer-media-img"
+                  />
+                </div>
+                <figcaption class="drawer-figure__caption">{secondDetail.caption}</figcaption>
+              </figure>
 
               <div class="drawer-section">
                 <h3 class="drawer-subheading">Casos clínicos tratados</h3>
@@ -152,7 +263,13 @@ import { buildWhatsappUrl, treatmentsSection } from '../data/clinicContent';
       if (!targetPanel) return;
 
       for (const panel of panels) {
-        panel.hidden = panel !== targetPanel;
+        const isActive = panel === targetPanel;
+        panel.hidden = !isActive;
+        if (isActive) {
+          for (const img of panel.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')) {
+            img.loading = 'eager';
+          }
+        }
       }
 
       if (categoryEl && targetPanel.dataset.category) {
@@ -195,7 +312,7 @@ import { buildWhatsappUrl, treatmentsSection } from '../data/clinicContent';
 
     drawer.addEventListener('close', () => {
       window.__benedectiMotion?.resume();
-      lastTrigger?.focus();
+      lastTrigger?.focus({ preventScroll: true });
       lastTrigger = null;
     });
   }
@@ -268,11 +385,48 @@ import { buildWhatsappUrl, treatmentsSection } from '../data/clinicContent';
   .drawer-panel {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.75rem;
   }
 
   .drawer-panel[hidden] {
     display: none;
+  }
+
+  .drawer-hero,
+  .drawer-figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .drawer-media-frame {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    background-color: var(--bg-mineral);
+  }
+
+  .drawer-media-frame :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .drawer-media-frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .drawer-figure__caption {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
   }
 
   .drawer-section {

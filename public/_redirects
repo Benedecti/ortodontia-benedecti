@@ -37,12 +37,12 @@
 /ronco-e-apneia/ /#tratamentos 301
 
 # ---------------------------------------------------------------------------
-# 3. Autoavaliacoes -> Guia Orientativo (#clinica) — 2 subpaginas Wix
+# 3. Autoavaliacoes -> Auto-Avaliação (#auto-avaliacao) — 2 subpaginas Wix
 # ---------------------------------------------------------------------------
-/teste-dores-atm /#clinica 301
-/teste-dores-atm/ /#clinica 301
-/teste-disturbio-sono /#clinica 301
-/teste-disturbio-sono/ /#clinica 301
+/teste-dores-atm /#auto-avaliacao 301
+/teste-dores-atm/ /#auto-avaliacao 301
+/teste-disturbio-sono /#auto-avaliacao 301
+/teste-disturbio-sono/ /#auto-avaliacao 301
 
 # ---------------------------------------------------------------------------
 # 4. Perguntas Frequentes (#duvidas) — 4 subpaginas Wix

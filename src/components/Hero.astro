@@ -1,6 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
-import heroEditorialImage from '../assets/editorial/hero-editorial-harmony.png';
+import heroSculptureImage from '../assets/editorial/hero-anatomical-sculpture.png';
 import Icon from './Icon.astro';
 import { buildWhatsappUrl, heroContent } from '../data/clinicContent';
 
@@ -12,13 +12,36 @@ const credentials = heroContent.credentialLine.split('|').map((item) => item.tri
 
 <section id="inicio" class="hero surface-porcelain" aria-labelledby="hero-heading">
   <div class="container container--wide hero__grid">
-    <div class="hero__content">
+    <div class="hero__header">
       <p class="editorial-eyebrow section-eyebrow">{heroContent.eyebrow}</p>
 
       <h1 id="hero-heading" class="hero-title">
         {headlineParts[0]}<em>{highlightWord}</em>{headlineParts.slice(1).join(highlightWord)}
       </h1>
+    </div>
 
+    <figure class="hero__media">
+      <div class="hero__image-frame">
+        <Picture
+          src={heroSculptureImage}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[480, 768, 1152]}
+          sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), 46vw"
+          alt={heroContent.imageAlt}
+          width={1152}
+          height={864}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          quality={82}
+          class="hero__image"
+        />
+      </div>
+      <figcaption class="hero__caption tabular-nums">{heroContent.imageCaption}</figcaption>
+    </figure>
+
+    <div class="hero__body">
       <p class="hero__subtitle">{heroContent.subtitle}</p>
 
       <div class="hero__actions">
@@ -48,27 +71,6 @@ const credentials = heroContent.credentialLine.split('|').map((item) => item.tri
         }
       </ul>
     </div>
-
-    <figure class="hero__media">
-      <div class="hero__image-frame">
-        <Picture
-          src={heroEditorialImage}
-          formats={['avif', 'webp']}
-          fallbackFormat="webp"
-          widths={[480, 680, 864]}
-          sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), 40vw"
-          alt={heroContent.imageAlt}
-          width={864}
-          height={1152}
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-          quality={78}
-          class="hero__image"
-        />
-      </div>
-      <figcaption class="hero__caption tabular-nums">{heroContent.imageCaption}</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -80,18 +82,41 @@ const credentials = heroContent.credentialLine.split('|').map((item) => item.tri
   .hero__grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: clamp(1.75rem, 1.4rem + 2vw, 3.5rem);
-    align-items: center;
+    gap: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    align-items: start;
   }
 
   @media (min-width: 1024px) {
     .hero__grid {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: clamp(2.5rem, 3.5vw, 5rem);
+      grid-template-columns: minmax(0, 6.2fr) minmax(0, 5.8fr);
+      grid-template-rows: auto auto;
+      gap: 0 clamp(2.5rem, 3.8vw, 5rem);
+      align-items: center;
+    }
+
+    .hero__header {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: end;
+    }
+
+    .hero__body {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: start;
+    }
+
+    .hero__media {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+      justify-self: stretch;
+      max-width: none;
     }
   }
 
-  .hero__content {
+  .hero__header,
+  .hero__body {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -111,11 +136,17 @@ const credentials = heroContent.credentialLine.split('|').map((item) => item.tri
   }
 
   .hero__subtitle {
-    margin: clamp(1.1rem, 0.9rem + 0.8vw, 1.5rem) 0 0;
+    margin: 0;
     max-width: 48ch;
     font-size: var(--text-lead);
     line-height: 1.58;
     color: var(--ink-secondary);
+  }
+
+  @media (min-width: 1024px) {
+    .hero__subtitle {
+      margin-top: clamp(1.15rem, 0.9rem + 0.8vw, 1.6rem);
+    }
   }
 
   .hero__actions {
@@ -127,7 +158,7 @@ const credentials = heroContent.credentialLine.split('|').map((item) => item.tri
   }
 
   .hero__rule {
-    margin-top: clamp(1.5rem, 1.25rem + 1.4vw, 3rem);
+    margin-top: clamp(1.5rem, 1.25rem + 1.4vw, 2.75rem);
     max-width: 34rem;
   }
 
@@ -150,15 +181,6 @@ const credentials = heroContent.credentialLine.split('|').map((item) => item.tri
   .hero__media {
     margin: 0;
     width: 100%;
-    max-width: 34rem;
-    justify-self: end;
-  }
-
-  @media (max-width: 1023px) {
-    .hero__media {
-      max-width: 100%;
-      justify-self: stretch;
-    }
   }
 
   .hero__image-frame {
@@ -167,12 +189,6 @@ const credentials = heroContent.credentialLine.split('|').map((item) => item.tri
     background-color: var(--bg-mineral);
     border: 1px solid var(--border-subtle);
     aspect-ratio: 4 / 3;
-  }
-
-  @media (min-width: 1024px) {
-    .hero__image-frame {
-      aspect-ratio: 3 / 4;
-    }
   }
 
   .hero__image-frame :global(picture) {
@@ -185,7 +201,7 @@ const credentials = heroContent.credentialLine.split('|').map((item) => item.tri
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 18%;
+    object-position: 50% 45%;
   }
 
   .hero__caption {

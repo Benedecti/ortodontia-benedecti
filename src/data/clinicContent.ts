@@ -84,6 +84,34 @@ export interface RelatedVideo {
   isAuthorial: boolean;
 }
 
+export type TreatmentCoverImageKey =
+  | 'treat-01-cover'
+  | 'treat-02-cover'
+  | 'treat-03-cover'
+  | 'treat-04-cover'
+  | 'treat-05-cover'
+  | 'treat-06-cover';
+
+export type TreatmentDetailImageKey =
+  | 'treat-01-detail-a'
+  | 'treat-01-detail-b'
+  | 'treat-02-detail-a'
+  | 'treat-02-detail-b'
+  | 'treat-03-detail-a'
+  | 'treat-03-detail-b'
+  | 'treat-04-detail-a'
+  | 'treat-04-detail-b'
+  | 'treat-05-detail-a'
+  | 'treat-05-detail-b'
+  | 'treat-06-detail-a'
+  | 'treat-06-detail-b';
+
+export interface TreatmentGalleryImage {
+  imageKey: TreatmentDetailImageKey;
+  alt: string;
+  caption: string;
+}
+
 export interface TreatmentItem {
   id:
     | 'alinhadores-invisalign'
@@ -101,6 +129,9 @@ export interface TreatmentItem {
     | 'orthodontic-precision-detail'
     | 'clinical-suite-minimal'
     | 'hero-clinic-architecture';
+  coverImageKey: TreatmentCoverImageKey;
+  coverImageAlt: string;
+  drawerGallery: [TreatmentGalleryImage, TreatmentGalleryImage];
   fullDescription: string[];
   indications: string[];
   clinicalBenefits: string[];
@@ -299,8 +330,8 @@ export const redirectReference: RedirectEntry[] = [
   { from: '/casos-antes-e-depois', to: '/#casos', priority: 'media' },
   { from: '/atm-e-dor-orofacial', to: '/#tratamentos', priority: 'alta' },
   { from: '/ronco-e-apneia', to: '/#tratamentos', priority: 'alta' },
-  { from: '/teste-dores-atm', to: '/#clinica', priority: 'media' },
-  { from: '/teste-disturbio-sono', to: '/#clinica', priority: 'media' },
+  { from: '/teste-dores-atm', to: '/#auto-avaliacao', priority: 'media' },
+  { from: '/teste-disturbio-sono', to: '/#auto-avaliacao', priority: 'media' },
   { from: '/perguntas-mais-comuns', to: '/#duvidas', priority: 'media' },
   { from: '/faqs-ortodontia', to: '/#duvidas', priority: 'alta' },
   { from: '/perguntas-dores-faciais', to: '/#duvidas', priority: 'alta' },
@@ -321,6 +352,7 @@ export const navigationLinks = [
   { label: 'Casos Clínicos', href: '#casos' },
   { label: 'Especialista', href: '#sobre' },
   { label: 'A Clínica', href: '#clinica' },
+  { label: 'Auto-Avaliação', href: '#auto-avaliacao' },
   { label: 'Dúvidas', href: '#duvidas' },
   { label: 'Contato', href: '#contato' },
 ] as const;
@@ -347,7 +379,7 @@ export const heroContent = {
     'Dr. Douglas Benedecti · CRO-SP 22.747 · Mestre e Especialista em Ortodontia e Dor Orofacial',
   imageKey: 'hero-clinic-architecture' as const,
   imageAlt:
-    'Retrato editorial representando harmonia facial, equilíbrio oclusal e serenidade — Clínica de Ortodontia Benedecti em Santos',
+    'Escultura anatômica craniofacial e articular em tons de marfim e azul sobre pedra branca e cinza-azulada, simbolizando precisão em Ortodontia, ATM e Medicina do Sono',
   imageCaption: 'Harmonia facial, equilíbrio oclusal e qualidade do sono · Boqueirão, Santos',
 };
 
@@ -408,6 +440,21 @@ export const treatmentsSection = {
       cardSummary:
         'Placas removíveis e discretas planejadas sob medida para alinhar os dentes com conforto no dia a dia.',
       editorialImageKey: 'orthodontic-precision-detail',
+      coverImageKey: 'treat-01-cover',
+      coverImageAlt:
+        'Alinhador ortodôntico transparente removível repousando sobre bandeja bicolor de alabastro branco e pedra cinza-azulada sob luz natural suave',
+      drawerGallery: [
+        {
+          imageKey: 'treat-01-detail-a',
+          alt: 'Três alinhadores ortodônticos transparentes sequenciais dispostos em progressão sobre bandeja de alabastro branco e pedra cinza-azulada',
+          caption: 'Sequência progressiva de placas removíveis planejada etapa por etapa.',
+        },
+        {
+          imageKey: 'treat-01-detail-b',
+          alt: 'Estojo minimalista azul-marinho fosco aberto ao lado de um alinhador transparente sobre superfície de pedra branca e cinza-azulada',
+          caption: 'Praticidade de transporte e remoção para refeições e higienização diária.',
+        },
+      ],
       fullDescription: [
         'Os alinhadores transparentes — amplamente conhecidos pelo sistema Invisalign® — utilizam uma sequência individualizada de placas removíveis e lisas que promovem movimentações dentárias graduais, buscando equilíbrio oclusal e harmonia estética.',
         'Por não utilizarem fios metálicos ou bráquetes externos, oferecem adaptação suave a bochechas e gengivas, além de facilitarem a alimentação e a higienização bucal. Quando indicado, discretos apoios em resina ("attachments") auxiliam movimentos mais específicos.',
@@ -468,6 +515,21 @@ export const treatmentsSection = {
       cardSummary:
         'Soluções fixas discretas em safira translúcida, cerâmica estável ou posicionadas na face interna dos dentes.',
       editorialImageKey: 'orthodontic-precision-detail',
+      coverImageKey: 'treat-02-cover',
+      coverImageAlt:
+        'Bráquetes estéticos de safira translúcida e cerâmica branca dispostos ao lado de arco ortodôntico metálico fino sobre bandeja de pedra branca e cinza-azulada',
+      drawerGallery: [
+        {
+          imageKey: 'treat-02-detail-a',
+          alt: 'Macro comparativo lado a lado entre bráquete de safira monocristalina translúcida e bráquete de cerâmica branca fosca sobre pedra branca e cinza-azulada',
+          caption: 'Comparativo de translucidez e acabamento entre bráquetes de safira e cerâmica.',
+        },
+        {
+          imageKey: 'treat-02-detail-b',
+          alt: 'Modelo anatômico de arcada dentária branca fosca visto pela face interna mostrando bráquetes linguais discretos fixados na parte palatal',
+          caption: 'Ortodontia lingual: acessórios posicionados na face interna dos dentes.',
+        },
+      ],
       fullDescription: [
         'Quando o tratamento ortodôntico fixo é a escolha mais indicada para o controle biomecânico do caso, existem alternativas de alta estética que se integram naturalmente à rotina de pacientes exigentes.',
         'Os bráquetes de safira são translúcidos e apresentam excelente estabilidade de cor; os de cerâmica ou porcelana imitam o tom claro do esmalte sem amarelar ao longo do uso; e a ortodontia lingual posiciona o aparelho na face interna dos dentes, mantendo o tratamento oculto no convívio diário.',
@@ -517,6 +579,21 @@ export const treatmentsSection = {
       cardSummary:
         'Protocolo laboratorial e clínico desenvolvido pelo Dr. Douglas Benedecti para posicionar bráquetes com rigor e menor tempo de cadeira.',
       editorialImageKey: 'clinical-suite-minimal',
+      coverImageKey: 'treat-03-cover',
+      coverImageAlt:
+        'Modelo de estudo dentário branco fosco com guia translúcida dupla de transferência de colagem indireta ao lado de pinça ortodôntica em aço escovado sobre pedra branca e cinza-azulada',
+      drawerGallery: [
+        {
+          imageKey: 'treat-03-detail-a',
+          alt: 'Modelo de estudo dentário branco fosco sobre pedra cinza-azulada com bráquetes posicionados ao lado de medidor ortodôntico metálico fino',
+          caption: 'Fase laboratorial: planejamento e posicionamento milimétrico fora da boca.',
+        },
+        {
+          imageKey: 'treat-03-detail-b',
+          alt: 'Guia flexível translúcida de colagem indireta erguida parcialmente de modelo de arcada branca revelando bráquetes alinhados sobre pedra branca e cinza-azulada',
+          caption: 'Fase clínica: transferência simultânea guiada para menor tempo de cadeira.',
+        },
+      ],
       fullDescription: [
         'A instalação tradicional de bráquetes diretamente na boca costuma ser longa e cansativa tanto para o paciente quanto para o profissional. A partir de anos de estudo clínico e docência, o Dr. Douglas Benedecti desenvolveu a Técnica de Colagem Indireta de Bráquetes Ortodônticos Colitti-Benedecti (Sistema PRO-AID).',
         'O protocolo divide o procedimento em duas etapas: uma fase laboratorial cuidadosa — em que cada acessório é planejado e posicionado sobre modelos de estudo com excelente visibilidade — seguida de uma fase clínica ágil, por meio de guias de transferência personalizadas.',
@@ -569,6 +646,21 @@ export const treatmentsSection = {
       cardSummary:
         'Acompanhamento do desenvolvimento craniofacial na infância, reabilitação oclusal no adulto e preparo multidisciplinar para cirurgia ortognática.',
       editorialImageKey: 'clinical-suite-minimal',
+      coverImageKey: 'treat-04-cover',
+      coverImageAlt:
+        'Modelo escultural bimaxilar branco fosco em oclusão equilibrada ao lado de compasso cefalométrico em aço escovado com detalhe azul-cerúleo sobre pedra branca e cinza-azulada',
+      drawerGallery: [
+        {
+          imageKey: 'treat-04-detail-a',
+          alt: 'Aparelho expansor palatino metálico de precisão assentado sobre modelo de arcada superior branca fosca apoiado em bandeja de pedra branca e cinza-azulada',
+          caption: 'Ortodontia interceptativa: recursos ortopédicos para orientação do crescimento facial.',
+        },
+        {
+          imageKey: 'treat-04-detail-b',
+          alt: 'Modelos anatômicos articulados de maxila e mandíbula em porcelana branca fosca demonstrando harmonia esquelética sobre plinto de pedra branca e cinza-azulada',
+          caption: 'Preparo ortodôntico-cirúrgico: coordenação das bases ósseas em Classe I.',
+        },
+      ],
       fullDescription: [
         'A Ortodontia atua tanto na orientação do crescimento e desenvolvimento craniofacial em crianças quanto na correção oclusal em adolescentes e adultos. A primeira avaliação costuma ser recomendada por volta dos 6 anos — ou antes, diante de sinais esqueléticos ou hábitos persistentes como sucção digital e respiração bucal.',
         'Em adultos com desarmonias esqueléticas acentuadas (como prognatismo mandibular, retrognatismo ou mordida aberta esquelética), o tratamento ortodôntico integra-se ao planejamento conjunto com o cirurgião bucomaxilofacial, fonoaudiólogo e equipe multidisciplinar.',
@@ -623,6 +715,21 @@ export const treatmentsSection = {
       cardSummary:
         'Diagnóstico criterioso e manejo multidisciplinar de disfunções temporomandibulares, dores faciais, cefaleias tensionais e bruxismo.',
       editorialImageKey: 'hero-clinic-architecture',
+      coverImageKey: 'treat-05-cover',
+      coverImageAlt:
+        'Placa interoclusal rígida transparente de acrílico fresado sob medida sobre bandeja de alabastro branco e pedra cinza-azulada ao lado de modelo minimalista da ATM',
+      drawerGallery: [
+        {
+          imageKey: 'treat-05-detail-a',
+          alt: 'Modelo escultural minimalista da articulação temporomandibular com côndilo, fossa articular e disco articular destacado em azul-cerúleo sobre pedra branca e cinza-azulada',
+          caption: 'Anatomia da ATM: relação entre côndilo, fossa e disco articular.',
+        },
+        {
+          imageKey: 'treat-05-detail-b',
+          alt: 'Placa estabilizadora rígida transparente encaixada com precisão sobre modelo de estudo dentário branco fosco na superfície de pedra branca e cinza-azulada',
+          caption: 'Placa interoclusal rígida individualizada para controle de sobrecarga e bruxismo.',
+        },
+      ],
       fullDescription: [
         'A Articulação Temporomandibular (ATM) localiza-se na base do crânio, próxima aos ouvidos, e coordena movimentos essenciais como abrir a boca, falar e mastigar. Alterações em seu funcionamento caracterizam a Disfunção Temporomandibular (DTM), condição multifatorial que pode se manifestar como dores na face, cabeça, pescoço, região do ouvido, estalos ou dificuldade de abertura bucal.',
         'O bruxismo — hábito voluntário ou involuntário de ranger ou apertar os dentes durante o sono ou em vigília — está frequentemente associado ao desgaste dental, fraturas, retração gengival, sensibilidade e sobrecarga articular.',
@@ -672,6 +779,21 @@ export const treatmentsSection = {
       cardSummary:
         'Atuação integrada ao diagnóstico médico para manejo do ronco e da apneia obstrutiva do sono leve a moderada com aparelhos intraorais.',
       editorialImageKey: 'hero-clinic-architecture',
+      coverImageKey: 'treat-06-cover',
+      coverImageAlt:
+        'Dispositivo intraoral bimaxilar translúcido de avanço mandibular sob medida com conectores discretos sobre bandeja de alabastro branco e pedra cinza-azulada',
+      drawerGallery: [
+        {
+          imageKey: 'treat-06-detail-a',
+          alt: 'Escultura minimalista em corte sagital de porcelana branca fosca com destaque azul-cerúleo ilustrando via aérea superior aberta sobre base de pedra cinza-azulada',
+          caption: 'Representação sagital da passagem aérea superior favorecida pelo leve avanço mandibular.',
+        },
+        {
+          imageKey: 'treat-06-detail-b',
+          alt: 'Par de placas translúcidas superior e inferior de odontologia do sono com conectores laterais de avanço mandibular sobre bandeja de alabastro branco e pedra cinza-azulada',
+          caption: 'Par de placas bimaxilares customizadas para uso noturno contínuo sob indicação médica.',
+        },
+      ],
       fullDescription: [
         'O ronco ocorre por vibração e obstrução parcial das vias aéreas superiores durante o sono. Quando acompanhado de pausas respiratórias repetidas (apneias), deixa de ser apenas um incômodo sonoro e passa a exigir investigação médica estruturada, pois pode estar associado a sonolência diurna, cefaleia ao acordar e sobrecarga cardiovascular.',
         'O diagnóstico definitivo da apneia do sono é realizado por exame médico de polissonografia, em clínica ou monitoramento domiciliar orientado por médico especialista. A partir desse resultado, definem-se terapias individualizadas — que podem incluir higiene do sono, fonoaudiologia, aparelhos intraorais de avanço mandibular, CPAP ou intervenções cirúrgicas em casos selecionados.',
@@ -714,11 +836,31 @@ export const treatmentsSection = {
 /* Seção 3B — Casos Clínicos Documentados (#casos)                            */
 /* -------------------------------------------------------------------------- */
 
+export interface ClinicalCasesSection {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  featuredCaseNumber: ClinicalCaseItem['number'];
+  drawerOpenLabel: string;
+  drawerEyebrow: string;
+  drawerTitle: string;
+  drawerSubtitle: string;
+  ethicalDisclaimer: string;
+  categories: ClinicalCaseCategoryOption[];
+  items: ClinicalCaseItem[];
+}
+
 export const clinicalCasesSection = {
   eyebrow: 'Acervo Clínico · Caráter Educativo',
   title: 'Séries clínicas documentadas ao longo de décadas de prática.',
   subtitle:
     'Dez casos reais do acervo da Ortodontia Benedecti ilustrando diferentes diagnósticos e abordagens — da ortopedia precoce ao preparo ortodôntico-cirúrgico e aos alinhadores transparentes.',
+  featuredCaseNumber: '02' as const,
+  drawerOpenLabel: 'Explorar todos os 10 casos clínicos',
+  drawerEyebrow: 'Acervo Clínico Completo',
+  drawerTitle: 'Séries clínicas documentadas (01–10)',
+  drawerSubtitle:
+    'Navegue pelas dez séries do acervo e alterne entre as etapas de diagnóstico, tratamento e finalização.',
   ethicalDisclaimer:
     'Nota ética (Res. CFO 196/2019): imagens e descrições possuem finalidade estritamente educativa e informativa, com identidade dos pacientes preservada. Cada caso é individual e conduzido sob responsabilidade técnica do Dr. Douglas Benedecti (CRO-SP 22.747). Os resultados apresentados são específicos de cada paciente e não configuram garantia de resultado idêntico.',
   categories: [
@@ -1003,7 +1145,7 @@ export const clinicalCasesSection = {
       ],
     },
   ] satisfies ClinicalCaseItem[],
-};
+} satisfies ClinicalCasesSection;
 
 /* -------------------------------------------------------------------------- */
 /* Seção 4 — Sobre o Especialista (#sobre)                                    */

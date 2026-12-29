@@ -195,7 +195,7 @@ html {
   text-rendering: optimizeLegibility;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1179px) {
   html {
     scroll-padding-top: calc(var(--header-height-mobile) + 0.75rem);
   }
@@ -439,21 +439,8 @@ textarea {
   transition: transform 140ms linear;
 }
 
-/* 4. Otimização de renderização abaixo da dobra (zero CLS com intrinsic-size realista) */
-.below-fold-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 760px;
-}
-
-.below-fold-section--compact {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 420px;
-}
-
-.below-fold-section--tall {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 1080px;
-}
+/* 4. Classes mantidas por compatibilidade: content-visibility: auto foi removido
+   para garantir alturas determinísticas em navegação por âncoras (mobile e desktop). */
 
 /* 5. Side-Drawer nativo <dialog> (tratamentos / detalhes clínicos) */
 .drawer-dialog {

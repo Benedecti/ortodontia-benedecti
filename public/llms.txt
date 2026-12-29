@@ -69,7 +69,7 @@ Este arquivo segue a convenção `llms.txt` (llmstxt.org) e consolida exclusivam
 
 ## Casos Clínicos Documentados (`#casos`)
 
-A seção `https://www.ortodontiabenedecti.com.br/#casos` reúne **10 séries clínicas reais** (26 painéis educativos) do acervo da clínica, restauradas com preservação integral da identidade dos pacientes e finalidade estritamente informativa (Res. CFO 196/2019), sob responsabilidade técnica do Dr. Douglas Benedecti (CRO-SP 22.747):
+A seção `https://www.ortodontiabenedecti.com.br/#casos` apresenta em visualização compacta o **Caso 02 (Mordida Aberta Esquelética — Ortognática)** em destaque e dá acesso ao acervo completo com **10 séries clínicas reais** (26 painéis educativos), restauradas com preservação integral da identidade dos pacientes e finalidade estritamente informativa (Res. CFO 196/2019), sob responsabilidade técnica do Dr. Douglas Benedecti (CRO-SP 22.747):
 
 1. **Ausência do Dente Incisivo Lateral (Agenesia do 12)** — Classe I de Angle (fechamento de espaço por mesialização da bateria superior direita; 3 etapas).
 2. **Mordida Aberta Esquelética (Ortognática)** — Abordagem multidisciplinar com expansão orto-assistida, cirurgia ortognática, fonoaudiologia, psicologia e clínica geral (18 meses; 3 etapas).
@@ -84,7 +84,7 @@ A seção `https://www.ortodontiabenedecti.com.br/#casos` reúne **10 séries cl
 
 ## Guia Orientativo de Sinais e Sintomas (Educativo e Não Diagnóstico)
 
-A página `https://www.ortodontiabenedecti.com.br/#clinica` oferece duas ferramentas educativas de auto-observação:
+A seção `https://www.ortodontiabenedecti.com.br/#auto-avaliacao` oferece duas ferramentas educativas de auto-observação:
 - **Sinais de DTM & Bruxismo:** checklist de 8 sinais frequentes (estalos, travamento, dor facial, cefaleias tensionais, sintomas otológicos reflexos, apertamento/ranger, desgaste dental e desconforto retro-ocular/tontura).
 - **Sono & Escala de Epworth:** 8 situações cotidianas pontuadas de 0 a 3 (faixas: 0–10 habitual; 11–15 sonolência diurna significativa; 16–24 sonolência acentuada com recomendação prioritária de investigação médica).
 - **Aviso clínico:** nenhuma auto-observação substitui avaliação odontológica presencial ou exame médico de polissonografia.
@@ -115,7 +115,8 @@ A página `https://www.ortodontiabenedecti.com.br/#clinica` oferece duas ferrame
 - [Tratamentos e Especialidades](https://www.ortodontiabenedecti.com.br/#tratamentos)
 - [Casos Clínicos](https://www.ortodontiabenedecti.com.br/#casos)
 - [Especialista](https://www.ortodontiabenedecti.com.br/#sobre)
-- [A Clínica e Guia Orientativo DTM/Sono](https://www.ortodontiabenedecti.com.br/#clinica)
+- [A Clínica](https://www.ortodontiabenedecti.com.br/#clinica)
+- [Auto-Avaliação — Guia Orientativo DTM/Sono](https://www.ortodontiabenedecti.com.br/#auto-avaliacao)
 - [Dúvidas Frequentes](https://www.ortodontiabenedecti.com.br/#duvidas)
 - [Localização, Horários e Contato](https://www.ortodontiabenedecti.com.br/#contato)
 
