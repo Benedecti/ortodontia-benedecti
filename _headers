@@ -1,0 +1,41 @@
+# HTTP Headers — Cloudflare Pages (Ortodontia Benedecti)
+# Seguranca basica e politica de cache otimizada para site estatico Astro 5.
+# Nota: sem CSP excessivamente restritivo para preservar estilos inline do Astro,
+# JSON-LD e o iframe do Google Maps carregado sob demanda (click-to-load facade).
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# HTML principal: revalidacao imediata a cada novo deploy
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Assets com hash gerados pelo Astro (JS, fontes woff2, imagens AVIF/WebP/PNG)
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Identidade visual estatica (cache longo)
+/favicon.svg
+  Cache-Control: public, max-age=31536000
+
+/og-cover.png
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+# Descoberta SEO & GEO (cache moderado — 1 hora)
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=3600

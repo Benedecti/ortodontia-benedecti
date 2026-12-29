@@ -1,0 +1,98 @@
+# Redirecionamentos 301 — Migracao Wix -> One Page Estática (Cloudflare Pages)
+# Dominio canonico: https://www.ortodontiabenedecti.com.br/
+# Gerado com base em docs/MAPA-CONTEUDO-E-COPY.md e src/data/clinicContent.ts (28/12/2026)
+# Importante: NAO criar regra em "/" para evitar loop circular.
+# Nota Cloudflare Pages: rotas estaticas vem antes das regras dinamicas com splat (*).
+# Fragmentos #hash na diretiva Location sao preservados pelos navegadores modernos;
+# proxies/crawlers que ignoram fragmentos caem na URL canonica "/".
+
+# ---------------------------------------------------------------------------
+# 1. Especialista (#sobre) & pagina removida (/) — 3 subpaginas Wix
+# ---------------------------------------------------------------------------
+/ortodontistas /#sobre 301
+/ortodontistas/ /#sobre 301
+/douglas-benedecti /#sobre 301
+/douglas-benedecti/ /#sobre 301
+/guilherme-benedecti / 301
+/guilherme-benedecti/ / 301
+
+# ---------------------------------------------------------------------------
+# 2. Tratamentos, Especialidades (#tratamentos) & Casos (#casos) — 8 subpaginas Wix
+# ---------------------------------------------------------------------------
+/especialidades /#tratamentos 301
+/especialidades/ /#tratamentos 301
+/ortodontia /#tratamentos 301
+/ortodontia/ /#tratamentos 301
+/tipos-de-aparelhos /#tratamentos 301
+/tipos-de-aparelhos/ /#tratamentos 301
+/invisalign-aparelho-transparente /#tratamentos 301
+/invisalign-aparelho-transparente/ /#tratamentos 301
+/colagem-indireta-1 /#tratamentos 301
+/colagem-indireta-1/ /#tratamentos 301
+/casos-antes-e-depois /#casos 301
+/casos-antes-e-depois/ /#casos 301
+/atm-e-dor-orofacial /#tratamentos 301
+/atm-e-dor-orofacial/ /#tratamentos 301
+/ronco-e-apneia /#tratamentos 301
+/ronco-e-apneia/ /#tratamentos 301
+
+# ---------------------------------------------------------------------------
+# 3. Autoavaliacoes -> Auto-Avaliação (#auto-avaliacao) — 2 subpaginas Wix
+# ---------------------------------------------------------------------------
+/teste-dores-atm /#auto-avaliacao 301
+/teste-dores-atm/ /#auto-avaliacao 301
+/teste-disturbio-sono /#auto-avaliacao 301
+/teste-disturbio-sono/ /#auto-avaliacao 301
+
+# ---------------------------------------------------------------------------
+# 4. Perguntas Frequentes (#duvidas) — 4 subpaginas Wix
+# (preserva inclusive o typo legado "/faqs-ronco-e-apnia")
+# ---------------------------------------------------------------------------
+/perguntas-mais-comuns /#duvidas 301
+/perguntas-mais-comuns/ /#duvidas 301
+/faqs-ortodontia /#duvidas 301
+/faqs-ortodontia/ /#duvidas 301
+/perguntas-dores-faciais /#duvidas 301
+/perguntas-dores-faciais/ /#duvidas 301
+/faqs-ronco-e-apnia /#duvidas 301
+/faqs-ronco-e-apnia/ /#duvidas 301
+
+# ---------------------------------------------------------------------------
+# 5. Contato & Confirmacao (#contato) — 2 subpaginas Wix
+# ---------------------------------------------------------------------------
+/contato /#contato 301
+/contato/ /#contato 301
+/obrigado /#contato 301
+/obrigado/ /#contato 301
+
+# ---------------------------------------------------------------------------
+# 6. Blog Legado & Taxonomias (#tratamentos) — 2 paginas + 4 links internos
+# ---------------------------------------------------------------------------
+/blog /#tratamentos 301
+/blog/ /#tratamentos 301
+/single-post/2014/10/28/porque-usar-um-aparelho-transparente /#tratamentos 301
+/single-post/2014/10/28/porque-usar-um-aparelho-transparente/ /#tratamentos 301
+/blog/archive/2014/10 /#tratamentos 301
+/blog/archive/2014/10/ /#tratamentos 301
+/blog/hashtags/dicas /#tratamentos 301
+/blog/hashtags/dicas/ /#tratamentos 301
+/blog/hashtags/aparelhoinvis%C3%ADvel /#tratamentos 301
+/blog/hashtags/aparelhoinvis%C3%ADvel/ /#tratamentos 301
+/blog/hashtags/infogr%C3%A1fico /#tratamentos 301
+/blog/hashtags/infogr%C3%A1fico/ /#tratamentos 301
+/blog-feed.xml /#tratamentos 301
+
+# ---------------------------------------------------------------------------
+# 7. Sitemaps antigos do Wix -> novo sitemap unico
+# ---------------------------------------------------------------------------
+/pages-sitemap.xml /sitemap.xml 301
+/blog-posts-sitemap.xml /sitemap.xml 301
+/blog-categories-sitemap.xml /sitemap.xml 301
+
+# ---------------------------------------------------------------------------
+# 8. Regras dinamicas (splat) para taxonomias e posts legados do blog
+# ---------------------------------------------------------------------------
+/blog/archive/* /#tratamentos 301
+/blog/hashtags/* /#tratamentos 301
+/blog/* /#tratamentos 301
+/single-post/* /#tratamentos 301

@@ -1,0 +1,125 @@
+# Ortodontia Benedecti
+
+> Clínica odontológica boutique em Santos/SP (bairro Boqueirão), dedicada desde 1981 ao diagnóstico criterioso e ao planejamento individualizado em Ortodontia, Ortopedia Funcional dos Maxilares, Dor Orofacial (DTM), Bruxismo e Odontologia do Sono (ronco e apneia).
+
+Este arquivo segue a convenção `llms.txt` (llmstxt.org) e consolida exclusivamente informações factuais e verificadas de `https://www.ortodontiabenedecti.com.br/`, em alinhamento com o HTML público, os dados estruturados Schema.org e as normas éticas do Conselho Federal de Odontologia (Resoluções CFO 118/2012 e 196/2019).
+
+## Identidade, NAP e Localização
+
+- **Nome institucional:** Ortodontia Benedecti
+- **Nome no Google Perfil da Empresa:** Clínica de Odontologia Benedecti
+- **Site oficial:** https://www.ortodontiabenedecti.com.br/
+- **Endereço:** Av. Conselheiro Nébias, 580, cj. 21 — Boqueirão, Santos - SP, CEP 11045-002, Brasil
+- **Coordenadas:** -23.9593194, -46.3232617
+- **Área atendida:** Santos (Boqueirão, Gonzaga, Embaré) e Baixada Santista
+- **Telefone fixo:** (13) 3232-1720 (`+55-13-3232-1720`)
+- **WhatsApp (agendamento):** (13) 99157-5748 (`https://wa.me/5513991575748`)
+- **Horário de atendimento:** Segunda a sexta-feira, das 9h às 18h; sábado e domingo: fechado. *(Conforme Google Perfil da Empresa; recomenda-se confirmar horário atualizado e eventual intervalo de almoço por telefone ou WhatsApp antes da visita.)*
+- **Google Maps (perfil e avaliações):** https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica%20de%20Odontologia%20Benedecti%20Av.%20Conselheiro%20N%C3%A9bias%20580%20Santos%20SP
+- **Traçar rota:** https://www.google.com/maps/dir/?api=1&destination=-23.9593194,-46.3232617
+- **Canal oficial no YouTube:** https://www.youtube.com/@benedecti
+
+## Especialista Responsável e Credenciais (E-E-A-T)
+
+- **Dr. Douglas Benedecti** — *Responsável Técnico* | **CRO-SP 22.747**
+  - Atuação clínica desde 1981 (formado pela Faculdade de Odontologia UNIMES — Santos/SP).
+  - Mestre em Odontologia; Especialista em Ortodontia e Ortopedia Funcional dos Maxilares; Pós-graduado em Dor Orofacial / DTM.
+  - Formação ortodôntica fundamentada na Terapia Bioprogressiva de Dr. Robert Ricketts (cursos pela American Association of Orthodontists, Orlando/EUA).
+  - Criador da Técnica de Colagem Indireta de Bráquetes Colitti-Benedecti (**Sistema PRO-AID**).
+  - Trajetória docente em graduação e pós-graduação: UNIMES, Lusíadas, UNISANTA (Santos/SP), Associação dos Cirurgiões-Dentistas de Ribeirão Preto/SP, Centro de Atualização em Ortodontia do Litoral Paulista (1995), Curso de Diagnóstico e Planejamento em Cirurgia Ortognática e professor convidado do Instituto Brasileiro de Terapia Bioprogressiva (IBTB).
+  - Publicações: *Colagem Indireta de Bráquetes — Técnica Colitti & Benedecti*; *Paciente portador de desordem temporomandibular de origem articular com redução do disco — Uma Visão Multidisciplinar*.
+  - Currículo Lattes (CNPq): http://lattes.cnpq.br/2804839377111635
+
+## Diferenciais Clínicos
+
+1. **Tradição desde 1981:** Mais de quatro décadas de prática clínica e docência em Santos, com atendimento conduzido pessoalmente pelo Dr. Douglas Benedecti da escuta inicial ao acabamento oclusal.
+2. **Sistema Autoral PRO-AID (Colagem Indireta Colitti-Benedecti):** Protocolo em duas etapas (planejamento laboratorial sobre modelos + transferência clínica guiada) que busca maior precisão no posicionamento dos bráquetes, menor tempo de cadeira e mais conforto na instalação. Vídeos autorais:
+   - Parte 1: https://www.youtube.com/watch?v=1uIOxND_hSc
+   - Parte 2: https://www.youtube.com/watch?v=U3Tqrw5qskE
+3. **Visão Integrada (Ortodontia + DTM + Sono):** Diagnóstico que relaciona oclusão dentária, articulação temporomandibular (ATM), hábitos parafuncionais (bruxismo) e função respiratória do sono, com encaminhamento multidisciplinar quando indicado.
+
+## Tratamentos e Especialidades
+
+1. **Alinhadores Transparentes / Invisalign**
+   - Sequência sob medida de placas removíveis e lisas para movimentação dentária gradual (uso habitual de 20 a 22 horas por dia, troca aproximada a cada duas semanas conforme acompanhamento clínico).
+   - Indicações: apinhamentos, diastemas, mordida cruzada, sobremordida e alterações leves a moderadas em adultos e adolescentes.
+   - Casos documentados relacionados: alinhamento e nivelamento com alinhador transparente; agenesia de incisivo lateral superior (elemento 12).
+
+2. **Aparelhos Estéticos Safira, Cerâmica & Ortodontia Lingual**
+   - Opções fixas discretas em safira translúcida e cerâmica estável (não amarelam), além da ortodontia lingual fixada na face interna dos dentes. O aparelho metálico convencional permanece disponível quando indicado mecanicamente.
+   - Indicações: casos que exigem controle tridimensional preciso de aparelho fixo, mordida profunda, apinhamentos acentuados e rotações complexas.
+   - Casos documentados relacionados: mordida profunda anterior (Classe II divisão 2); mordida cruzada posterior bilateral com expansão maxilar controlada integrada ao aparelho fixo.
+
+3. **Sistema Autoral PRO-AID — Colagem Indireta Colitti-Benedecti**
+   - Metodologia criada pelo Dr. Douglas Benedecti que posiciona os bráquetes previamente em laboratório e os transfere por guias personalizadas em consultório.
+   - Benefícios clínicos: foco em precisão milimétrica, redução expressiva do tempo de cadeira, sessão de instalação mais confortável e menor exposição à umidade/saliva durante a adesão.
+
+4. **Ortodontia Interceptativa, Adulta & Preparo Cirúrgico Ortognático**
+   - Acompanhamento do crescimento craniofacial a partir de cerca de 6 anos (ou antes, diante de hábitos ou alterações esqueléticas), ortodontia em adultos e preparo multidisciplinar em parceria com cirurgia bucomaxilofacial e fonoaudiologia. Uso criterioso de mini-implantes quando pertinente.
+   - Casos documentados relacionados: mordida aberta esquelética orto-cirúrgica; prognatismo mandibular (Classe III) com cirurgia ortognática e fonoaudiologia; protrusão maxilar (Classe II div. 1) interceptativa em duas fases; protrusão maxilar com aparelho extra-oral; protrusão maxilar associada a sucção digital e interposição lingual (Pêndulum).
+
+5. **ATM, DTM, Bruxismo & Dor Orofacial**
+   - Anamnese detalhada, exame físico e exames complementares quando indicados (radiografias, tomografias e registros em articulador semi-ajustável).
+   - Conduta individualizada e conservadora: placas interoclusais rígidas sob medida, educação em autocuidado, controle de hábitos e integração com fisioterapia, fonoaudiologia, neurologia, otorrinolaringologia e psicologia.
+   - Casos documentados relacionados: DTM articular com redução de disco (abordagem multidisciplinar publicada); mordida aberta associada a DTM, ronco e apneia em plano orto-cirúrgico integrado.
+
+6. **Odontologia do Sono — Ronco e Apneia**
+   - Atuação integrada ao médico do sono e ao exame diagnóstico de polissonografia.
+   - Manejo do ronco primário, apneia obstrutiva do sono leve a moderada e intolerância ao CPAP por meio de aparelhos intraorais de avanço mandibular, associados à higiene do sono e fonoaudiologia. O aparelho intraoral é de uso contínuo noturno e não configura cura definitiva.
+
+## Casos Clínicos Documentados (`#casos`)
+
+A seção `https://www.ortodontiabenedecti.com.br/#casos` apresenta em visualização compacta o **Caso 02 (Mordida Aberta Esquelética — Ortognática)** em destaque e dá acesso ao acervo completo com **10 séries clínicas reais** (26 painéis educativos), restauradas com preservação integral da identidade dos pacientes e finalidade estritamente informativa (Res. CFO 196/2019), sob responsabilidade técnica do Dr. Douglas Benedecti (CRO-SP 22.747):
+
+1. **Ausência do Dente Incisivo Lateral (Agenesia do 12)** — Classe I de Angle (fechamento de espaço por mesialização da bateria superior direita; 3 etapas).
+2. **Mordida Aberta Esquelética (Ortognática)** — Abordagem multidisciplinar com expansão orto-assistida, cirurgia ortognática, fonoaudiologia, psicologia e clínica geral (18 meses; 3 etapas).
+3. **Prognatismo Mandibular (Classe III)** — Ortodontia, fonoaudiologia e cirurgia ortognática para crescimento excessivo mandibular (18 meses; 2 etapas).
+4. **Mordida Aberta, DTM, Ronco e Apneia** — Classe II div. 1 com mordida cruzada posterior; expansão orto-cirúrgica assistida, cirurgia ortognática e fonoaudiologia (14 meses; 3 etapas).
+5. **Protrusão Maxilar I (Ortopedia Precoce)** — Classe II div. 1 em duas fases: ortopedia removível (24 meses) seguida de aparelho fixo (24 meses; 3 etapas).
+6. **Protrusão Maxilar II** — Classe II tratada com aparelho extra-oral, aparatologia fixa e elásticos intermaxilares em arcos segmentados (2 etapas).
+7. **Protrusão Maxilar III (Pêndulum)** — Classe II div. 1 associada a sucção digital e interposição lingual; aparelho Pêndulum, grade impedidora e apoio fonoaudiológico/psicológico (3 etapas).
+8. **Mordida Profunda Anterior e Apinhamento** — Classe II div. 2 com destravamento oclusal e reposicionamento mandibular anterior (3 etapas).
+9. **Mordida Cruzada Posterior Bilateral** — Classe I com aparelho quadrihelix para expansão maxilar e aparatologia ortodôntica fixa (3 etapas).
+10. **Alinhador Transparente** — Aparelho removível estético para alinhamento e nivelamento em pequenas movimentações dentárias (1 painel).
+
+## Guia Orientativo de Sinais e Sintomas (Educativo e Não Diagnóstico)
+
+A seção `https://www.ortodontiabenedecti.com.br/#auto-avaliacao` oferece duas ferramentas educativas de auto-observação:
+- **Sinais de DTM & Bruxismo:** checklist de 8 sinais frequentes (estalos, travamento, dor facial, cefaleias tensionais, sintomas otológicos reflexos, apertamento/ranger, desgaste dental e desconforto retro-ocular/tontura).
+- **Sono & Escala de Epworth:** 8 situações cotidianas pontuadas de 0 a 3 (faixas: 0–10 habitual; 11–15 sonolência diurna significativa; 16–24 sonolência acentuada com recomendação prioritária de investigação médica).
+- **Aviso clínico:** nenhuma auto-observação substitui avaliação odontológica presencial ou exame médico de polissonografia.
+
+## Dúvidas Frequentes (Resumo Factual)
+
+- **Idade para primeira avaliação infantil:** por volta dos 6 anos (ou antes, diante de mordida cruzada, alterações esqueléticas, sucção digital ou respiração bucal).
+- **Custos/orçamentos:** individualizados e apresentados exclusivamente após avaliação presencial com o especialista (sem tabelas comerciais públicas).
+- **Adultos:** podem realizar tratamento ortodôntico com alinhadores, safira, cerâmica ou ortodontia lingual.
+- **Duração média:** costuma variar em torno de 12 a 24 meses, dependendo da complexidade clínica.
+- **Manchas no esmalte:** o aparelho fixo não mancha os dentes; manchas e descalcificações decorrem do acúmulo de placa bacteriana por higiene inadequada.
+- **Desconforto com alinhadores:** geralmente restrito a leve pressão passageira nos primeiros dias após a troca das placas.
+- **Sistema PRO-AID:** colagem indireta laboratorial + transferência guiada para maior conforto e rigor no posicionamento de bráquetes.
+- **Estalos e dores de cabeça:** podem sinalizar DTM e justificam investigação conservadora presencial.
+- **Placa rígida vs. macia:** protocolos odontológicos de referência priorizam placa interoclusal rígida confeccionada em articulador semi-ajustável dentro de plano multidisciplinar.
+- **Ronco e apneia:** nem todo ronco indica apneia; o diagnóstico definitivo é médico via polissonografia.
+- **Aparelho intraoral para sono:** atua durante as noites em que é utilizado (como um óculos), mantendo as vias aéreas mais abertas; não cura definitivamente o quadro.
+- **Agendamento:** atendimento direto exclusivamente pelo WhatsApp (13) 99157-5748 ou telefone (13) 3232-1720.
+
+## Reputação Pública Verificada
+
+- **Avaliação no Google Perfil da Empresa:** **5,0 / 5,0** em **34 avaliações** (`Clínica de Odontologia Benedecti`, verificada em dezembro de 2026).
+- **Transparência:** não são exibidos depoimentos inventados ou editados. As avaliações reais podem ser consultadas diretamente no perfil oficial do Google Maps listado acima.
+
+## Seções da Página
+
+- [Início](https://www.ortodontiabenedecti.com.br/#inicio)
+- [Tratamentos e Especialidades](https://www.ortodontiabenedecti.com.br/#tratamentos)
+- [Casos Clínicos](https://www.ortodontiabenedecti.com.br/#casos)
+- [Especialista](https://www.ortodontiabenedecti.com.br/#sobre)
+- [A Clínica](https://www.ortodontiabenedecti.com.br/#clinica)
+- [Auto-Avaliação — Guia Orientativo DTM/Sono](https://www.ortodontiabenedecti.com.br/#auto-avaliacao)
+- [Dúvidas Frequentes](https://www.ortodontiabenedecti.com.br/#duvidas)
+- [Localização, Horários e Contato](https://www.ortodontiabenedecti.com.br/#contato)
+
+## Compliance Ético
+
+Conteúdo exclusivamente informativo, alinhado às Resoluções CFO 118/2012 e 196/2019: identifica claramente o Responsável Técnico (Dr. Douglas Benedecti — CRO-SP 22.747), não contém promessas garantidas de resultado, sensacionalismo, promoções ou tabelas de preços. As séries clínicas documentadas em `#casos` preservam a identidade dos pacientes e têm caráter estritamente educativo, não garantindo resultados idênticos. As informações não substituem consulta presencial com cirurgião-dentista ou médico especialista.
