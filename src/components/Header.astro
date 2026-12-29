@@ -20,8 +20,8 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
       <Image
         src={logoHorizontal}
         alt={clinicName}
-        widths={[240, 360, 480]}
-        sizes="(max-width: 1179px) 108px, 126px"
+        widths={[280, 420, 640]}
+        sizes="(max-width: 1179px) 120px, 134px"
         width={1200}
         height={380}
         loading="eager"
@@ -75,8 +75,8 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
         <Image
           src={logoHorizontal}
           alt={clinicName}
-          widths={[240, 360]}
-          sizes="104px"
+          widths={[280, 420]}
+          sizes="120px"
           width={1200}
           height={380}
           loading="eager"
@@ -232,19 +232,19 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
 
   .brand__logo {
     display: block;
-    height: 32px;
+    height: 38px;
     width: auto;
     max-width: none;
   }
 
   @media (min-width: 1180px) {
     .brand__logo {
-      height: 36px;
+      height: 42px;
     }
   }
 
   .brand__logo--drawer {
-    height: 32px;
+    height: 38px;
   }
 
   .site-nav {
@@ -311,6 +311,22 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
 
     .mobile-menu-trigger {
       display: none;
+    }
+  }
+
+  @media (min-width: 1180px) and (max-width: 1279px) {
+    .site-nav__list {
+      gap: 0.625rem;
+    }
+
+    .site-nav__list :global(.nav-link) {
+      font-size: 0.775rem;
+      letter-spacing: 0.01em;
+    }
+
+    .header-cta {
+      padding: 0.5rem 0.9rem;
+      font-size: 0.8125rem;
     }
   }
 

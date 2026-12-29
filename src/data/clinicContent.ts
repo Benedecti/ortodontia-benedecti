@@ -363,7 +363,7 @@ export const navigationLinks = [
 
 export const heroContent = {
   eyebrow: 'Santos · Boqueirão · Desde 1981',
-  headline: 'Ortodontia de precisão, cuidado da ATM e medicina do sono.',
+  headline: 'Ortodontia de precisão, cuidando da ATM e sono.',
   headlineItalicHighlight: 'precisão',
   subtitle:
     'Mais de quatro décadas dedicadas ao diagnóstico criterioso e ao planejamento individualizado em Ortodontia, Dor Orofacial e Distúrbios do Sono — com atendimento conduzido pessoalmente pelo especialista, rigor científico e técnica autoral.',
