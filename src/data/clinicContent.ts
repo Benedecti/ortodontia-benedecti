@@ -349,9 +349,9 @@ export const redirectReference: RedirectEntry[] = [
 
 export const navigationLinks = [
   { label: 'Tratamentos', href: '#tratamentos' },
-  { label: 'Casos Clínicos', href: '#casos' },
   { label: 'Especialista', href: '#sobre' },
   { label: 'A Clínica', href: '#clinica' },
+  { label: 'Casos Clínicos', href: '#casos' },
   { label: 'Auto-Avaliação', href: '#auto-avaliacao' },
   { label: 'Dúvidas', href: '#duvidas' },
   { label: 'Contato', href: '#contato' },

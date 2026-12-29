@@ -42,6 +42,15 @@ html:has(dialog[open]) .whatsapp-fab {
   transform: translate3d(0, 8px, 0) scale(0.96);
 }
 
+/* Esconde o FAB discreto no mobile enquanto #casos estiver travado no pin */
+@media (max-width: 959px) {
+  html[data-cases-pin-active='true'] .whatsapp-fab {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 8px, 0) scale(0.95);
+  }
+}
+
 /* Botões arquitetônicos compartilhados */
 .btn-primary {
   display: inline-flex;

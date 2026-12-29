@@ -121,143 +121,164 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
   aria-labelledby="cases-heading"
 >
   <div class="container">
-    <div class="cases__header reveal-on-scroll">
-      <div>
-        <p class="editorial-eyebrow section-eyebrow">{clinicalCasesSection.eyebrow}</p>
-        <h2 id="cases-heading" class="section-title">{clinicalCasesSection.title}</h2>
+    <div class="cases__pinned-unit" data-featured-unit>
+      <div class="cases__header">
+        <div>
+          <p class="editorial-eyebrow section-eyebrow">{clinicalCasesSection.eyebrow}</p>
+          <h2 id="cases-heading" class="section-title">{clinicalCasesSection.title}</h2>
+        </div>
+        <p class="cases__subtitle">{clinicalCasesSection.subtitle}</p>
       </div>
-      <p class="cases__subtitle">{clinicalCasesSection.subtitle}</p>
-    </div>
 
-    <div class="cases-scroll-track" data-featured-track>
-      <div class="cases-sticky" data-featured-sticky>
-        <article
-          class="cases-featured"
-          data-featured-case={featuredCase.id}
-          data-featured-active-stage="0"
-        >
-          <div class="cases-featured__head">
-            <div class="cases-featured__meta-text">
-              <span class="editorial-eyebrow cases-featured__category">
-                {featuredCase.categoryLabel}
-              </span>
-              <span class="cases-featured__class tabular-nums">{featuredCase.classification}</span>
-            </div>
-            <h3 class="cases-featured__title">{featuredCase.title}</h3>
+      <article
+        class="cases-featured"
+        data-featured-case={featuredCase.id}
+        data-featured-active-stage="0"
+      >
+        <div class="cases-featured__head">
+          <div class="cases-featured__meta-text">
+            <span class="editorial-eyebrow cases-featured__category">
+              {featuredCase.categoryLabel}
+            </span>
+            <span class="cases-featured__class tabular-nums">{featuredCase.classification}</span>
+          </div>
+          <h3 class="cases-featured__title">{featuredCase.title}</h3>
+        </div>
+
+        <div class="featured-viewport" data-featured-viewport>
+          <button
+            type="button"
+            class="featured-viewport__btn"
+            data-open-lightbox={featuredCase.id}
+            data-featured-zoom
+            data-lightbox-stage="0"
+            aria-label={`Ampliar prancha clínica — ${featuredCase.title}`}
+          >
+            {
+              featuredCase.stages.map((stage, stageIndex) => {
+                const src = caseImages[stage.imageKey];
+                if (!src) {
+                  throw new Error(`Imagem de caso não encontrada: ${stage.imageKey}`);
+                }
+                return (
+                  <span
+                    class="featured-plate"
+                    data-featured-plate={stageIndex}
+                    aria-hidden={stageIndex !== 0 ? 'true' : undefined}
+                  >
+                    <Picture
+                      src={src}
+                      formats={['avif', 'webp']}
+                      fallbackFormat="webp"
+                      widths={[480, 768, 1080]}
+                      sizes="(max-width: 959px) calc(100vw - 110px), 52vw"
+                      alt={`${featuredCase.title} — ${stage.label}: ${stage.caption}`}
+                      width={1248}
+                      height={832}
+                      loading="lazy"
+                      decoding="async"
+                      quality={82}
+                      class="featured-plate__img"
+                    />
+                  </span>
+                );
+              })
+            }
+            <span class="case-card__zoom-hint" aria-hidden="true">
+              <Icon name="arrow-up-right" size={14} />
+              <span>Ampliar</span>
+            </span>
+          </button>
+
+          <span class="featured-viewport__badge tabular-nums" data-featured-badge aria-hidden="true">
+            {featuredStages[0].badgeLabel}
+          </span>
+
+          <div class="featured-viewport__progress" aria-hidden="true">
+            <span></span>
+          </div>
+        </div>
+
+        <div class="cases-featured__narrative">
+          <div
+            class="featured-stepper"
+            role="group"
+            aria-label="Evolução das etapas clínicas"
+          >
+            {
+              featuredStages.map((stage, stageIndex) => (
+                <button
+                  type="button"
+                  class="featured-step-btn tabular-nums"
+                  data-featured-step={stageIndex}
+                  aria-pressed={stageIndex === 0 ? 'true' : 'false'}
+                >
+                  <span class="featured-step-btn__num">
+                    {String(stageIndex + 1).padStart(2, '0')}
+                  </span>
+                  <span>{stage.stepShort}</span>
+                </button>
+              ))
+            }
           </div>
 
-          <div class="featured-viewport" data-featured-viewport>
+          <div class="featured-copy-stack">
+            {
+              featuredStages.map((stage, stageIndex) => (
+                <div
+                  class="featured-copy"
+                  data-featured-copy={stageIndex}
+                  aria-hidden={stageIndex === 0 ? 'false' : 'true'}
+                >
+                  <p class="featured-copy__eyebrow tabular-nums">{stage.eyebrow}</p>
+                  <h4 class="featured-copy__title">{stage.title}</h4>
+                  <p class="featured-copy__body">{stage.body}</p>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="cases-featured__footer">
+            <p class="cases-featured__cue" data-featured-cue>
+              Role para avançar etapas (01 → 02)
+            </p>
+
             <button
               type="button"
-              class="featured-viewport__btn"
-              data-open-lightbox={featuredCase.id}
-              data-featured-zoom
-              data-lightbox-stage="0"
-              aria-label={`Ampliar prancha clínica — ${featuredCase.title}`}
+              class="btn-primary cases-featured__cta"
+              data-open-cases-drawer
+              aria-haspopup="dialog"
+              aria-controls="cases-drawer"
             >
-              {
-                featuredCase.stages.map((stage, stageIndex) => {
-                  const src = caseImages[stage.imageKey];
-                  if (!src) {
-                    throw new Error(`Imagem de caso não encontrada: ${stage.imageKey}`);
-                  }
-                  return (
-                    <span
-                      class="featured-plate"
-                      data-featured-plate={stageIndex}
-                      aria-hidden={stageIndex !== 0 ? 'true' : undefined}
-                    >
-                      <Picture
-                        src={src}
-                        formats={['avif', 'webp']}
-                        fallbackFormat="webp"
-                        widths={[480, 768, 1080]}
-                        sizes="(max-width: 959px) calc(100vw - 64px), 54vw"
-                        alt={`${featuredCase.title} — ${stage.label}: ${stage.caption}`}
-                        width={1248}
-                        height={832}
-                        loading="lazy"
-                        decoding="async"
-                        quality={82}
-                        class="featured-plate__img"
-                      />
-                    </span>
-                  );
-                })
-              }
-              <span class="case-card__zoom-hint" aria-hidden="true">
-                <Icon name="arrow-up-right" size={14} />
-                <span>Ampliar</span>
-              </span>
+              <span>{clinicalCasesSection.drawerOpenLabel}</span>
+              <Icon name="arrow-up-right" size={17} />
             </button>
-
-            <span class="featured-viewport__badge tabular-nums" data-featured-badge aria-hidden="true">
-              {featuredStages[0].badgeLabel}
-            </span>
-
-            <div class="featured-viewport__progress" aria-hidden="true">
-              <span></span>
-            </div>
           </div>
+        </div>
 
-          <div class="cases-featured__narrative">
-            <div
-              class="featured-stepper"
-              role="group"
-              aria-label="Evolução das etapas clínicas"
-            >
-              {
-                featuredStages.map((stage, stageIndex) => (
-                  <button
-                    type="button"
-                    class="featured-step-btn tabular-nums"
-                    data-featured-step={stageIndex}
-                    aria-pressed={stageIndex === 0 ? 'true' : 'false'}
-                  >
-                    <span class="featured-step-btn__num">
-                      {String(stageIndex + 1).padStart(2, '0')}
-                    </span>
-                    <span>{stage.stepShort}</span>
-                  </button>
-                ))
-              }
-            </div>
-
-            <div class="featured-copy-stack">
-              {
-                featuredStages.map((stage, stageIndex) => (
-                  <div
-                    class="featured-copy"
-                    data-featured-copy={stageIndex}
-                    aria-hidden={stageIndex === 0 ? 'false' : 'true'}
-                  >
-                    <p class="featured-copy__eyebrow tabular-nums">{stage.eyebrow}</p>
-                    <h4 class="featured-copy__title">{stage.title}</h4>
-                    <p class="featured-copy__body">{stage.body}</p>
-                  </div>
-                ))
-              }
-            </div>
-
-            <div class="cases-featured__footer">
-              <p class="cases-featured__cue" data-featured-cue>
-                Role para acompanhar a transição entre as etapas
-              </p>
-
-              <button
-                type="button"
-                class="btn-primary cases-featured__cta"
-                data-open-cases-drawer
-                aria-haspopup="dialog"
-                aria-controls="cases-drawer"
-              >
-                <span>{clinicalCasesSection.drawerOpenLabel}</span>
-                <Icon name="arrow-up-right" size={17} />
-              </button>
-            </div>
+        <aside
+          class="featured-scroll-rail"
+          aria-label="Progresso da rolagem pelas 3 etapas clínicas"
+          data-featured-rail
+          data-rail-complete="false"
+        >
+          <div class="featured-rail__hint" aria-hidden="true">
+            <svg class="featured-rail__mouse" width="18" height="26" viewBox="0 0 18 26" fill="none">
+              <rect x="1.25" y="1.25" width="15.5" height="23.5" rx="7.75" stroke="currentColor" stroke-width="1.5" />
+              <circle class="featured-rail__wheel" cx="9" cy="8" r="1.75" fill="currentColor" />
+            </svg>
+            <span class="featured-rail__label">Scroll</span>
           </div>
-        </article>
-      </div>
+          <div class="featured-rail__track">
+            <span class="featured-rail__fill" aria-hidden="true"></span>
+            <span class="featured-rail__thumb" aria-hidden="true"></span>
+            <button type="button" class="featured-rail__node tabular-nums" data-featured-step="0" aria-pressed="true" aria-label="Ir para etapa 01 Inicial" style="top: 0%;">01</button>
+            <button type="button" class="featured-rail__node tabular-nums" data-featured-step="1" aria-pressed="false" aria-label="Ir para etapa 02 Em Tratamento" style="top: 50%;">02</button>
+            <button type="button" class="featured-rail__node tabular-nums" data-featured-step="2" aria-pressed="false" aria-label="Ir para etapa 03 Finalização" style="top: 100%;">03</button>
+          </div>
+          <span class="featured-rail__status tabular-nums" data-rail-status>1/3 ↓</span>
+        </aside>
+      </article>
     </div>
   </div>
 
@@ -509,6 +530,18 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
 </section>
 
 <script>
+  declare global {
+    interface Window {
+      __benedectiCasesParallax?: {
+        getPinY: () => number;
+        getProgress: () => number;
+        getTargetProgress: () => number;
+        getUnitHeight: () => number;
+        canPin: () => boolean;
+      };
+    }
+  }
+
   interface StageMeta {
     imageKey: string;
     label: string;
@@ -814,12 +847,13 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     lastLightboxTrigger = null;
   });
 
-  // Sticky scroll-scrubbed cross-fade controller for featured case on home
+  // Zero-spacer scroll-capture cross-fade controller for featured case on home
   const casesSectionEl = document.querySelector<HTMLElement>('#casos');
-  const featuredTrack = document.querySelector<HTMLElement>('[data-featured-track]');
-  const featuredSticky = document.querySelector<HTMLElement>('[data-featured-sticky]');
+  const featuredUnit = document.querySelector<HTMLElement>('[data-featured-unit]');
   const featuredArticle = document.querySelector<HTMLElement>('[data-featured-case]');
   const featuredViewport = document.querySelector<HTMLElement>('[data-featured-viewport]');
+  const featuredRail = document.querySelector<HTMLElement>('[data-featured-rail]');
+  const featuredRailStatus = document.querySelector<HTMLElement>('[data-rail-status]');
   const featuredZoomBtn = document.querySelector<HTMLButtonElement>('[data-featured-zoom]');
   const featuredBadge = document.querySelector<HTMLElement>('[data-featured-badge]');
   const featuredCue = document.querySelector<HTMLElement>('[data-featured-cue]');
@@ -832,21 +866,27 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
   const featuredSteps = Array.from(
     document.querySelectorAll<HTMLButtonElement>('[data-featured-step]'),
   );
+  const featuredRailNodes = featuredRail
+    ? Array.from(featuredRail.querySelectorAll<HTMLButtonElement>('.featured-rail__node'))
+    : [];
 
   if (
-    featuredTrack &&
-    featuredSticky &&
+    featuredUnit &&
     featuredArticle &&
     featuredViewport &&
     featuredPlates.every(Boolean) &&
     featuredCopies.every(Boolean)
   ) {
+    const VIRTUAL_SCROLL_PX = 1250;
+    const MOBILE_TOUCH_PX = 480;
+    const KEY_STEP = 0.16;
+    const PAGE_STEP = 0.38;
     const STAGE_BADGES = [
       '01 / 03 · Etapa Inicial',
       '02 / 03 · Em Tratamento',
       '03 / 03 · Finalização',
     ] as const;
-    const STEP_TARGETS = [0.08, 0.5, 0.9] as const;
+    const STEP_TARGETS = [0, 0.5, 1] as const;
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const plate0 = featuredPlates[0]!;
@@ -861,6 +901,39 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     const smoothstep = (x: number) => {
       const c = clamp(0, 1, x);
       return c * c * (3 - 2 * c);
+    };
+
+    const getHeaderHeight = () => {
+      const headerEl = document.querySelector<HTMLElement>('[data-site-header]');
+      return headerEl?.getBoundingClientRect().height ?? (window.innerWidth >= 1180 ? 76 : 64);
+    };
+
+    const getPinY = (): number => {
+      const anchor = casesSectionEl?.querySelector<HTMLElement>('.section-eyebrow') ?? featuredUnit;
+      const headerHeight = getHeaderHeight();
+      const rawTop = anchor.getBoundingClientRect().top + window.scrollY;
+      const docMax = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      return clamp(0, docMax, Math.round(rawTop - headerHeight - 18));
+    };
+
+    const canPinViewport = (): boolean => {
+      const headerHeight = getHeaderHeight();
+      return (
+        window.innerHeight >= 500 &&
+        featuredUnit.offsetHeight <= window.innerHeight - headerHeight - 8
+      );
+    };
+
+    const syncPinnedFab = () => {
+      if (
+        window.innerWidth < 960 &&
+        canPinViewport() &&
+        Math.abs(window.scrollY - getPinY()) <= 36
+      ) {
+        document.documentElement.dataset.casesPinActive = 'true';
+      } else {
+        delete document.documentElement.dataset.casesPinActive;
+      }
     };
 
     const setPlateState = (el: HTMLElement, opacity: number, scale: number) => {
@@ -889,6 +962,10 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
       for (const stepBtn of featuredSteps) {
         const isActive = Number(stepBtn.dataset.featuredStep) === dominantStage;
         stepBtn.setAttribute('aria-pressed', String(isActive));
+      }
+      for (const node of featuredRailNodes) {
+        const nodeIdx = Number(node.dataset.featuredStep ?? 0);
+        node.dataset.passed = String(nodeIdx < dominantStage);
       }
       featuredCopies.forEach((copyEl, idx) => {
         if (!copyEl) return;
@@ -957,15 +1034,37 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
         setCopyState(copy2, 1, 0);
       }
 
-      if (featuredCue) {
-        featuredCue.textContent =
-          p >= 0.76
-            ? 'Evolução completa · 3 etapas documentadas'
-            : 'Role para acompanhar a transição entre as etapas';
+      const progressStr = p.toFixed(4);
+      featuredArticle.style.setProperty('--featured-progress', progressStr);
+      featuredViewport.style.setProperty('--featured-progress', progressStr);
+      if (featuredRail) {
+        featuredRail.style.setProperty('--featured-progress', progressStr);
+        featuredRail.dataset.railComplete = String(p >= 0.94);
       }
 
       const dominantStage = p < 0.33 ? 0 : p < 0.67 ? 1 : 2;
-      featuredViewport.style.setProperty('--featured-progress', p.toFixed(4));
+      if (featuredCue) {
+        if (p >= 0.92) {
+          featuredCue.textContent = 'Evolução completa · Continue rolando para seguir';
+        } else if (dominantStage === 0) {
+          featuredCue.textContent = 'Role para avançar etapas (01 → 02)';
+        } else {
+          featuredCue.textContent = 'Continue rolando (02 → 03)';
+        }
+      }
+
+      if (featuredRailStatus) {
+        if (p >= 0.94) {
+          featuredRailStatus.textContent = '3/3 ✓';
+        } else if (dominantStage === 0) {
+          featuredRailStatus.textContent = '1/3 ↓';
+        } else if (dominantStage === 1) {
+          featuredRailStatus.textContent = '2/3 ↓';
+        } else {
+          featuredRailStatus.textContent = '3/3 ↓';
+        }
+      }
+
       updateDominantStage(dominantStage);
     };
 
@@ -994,129 +1093,477 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
       preloadFeaturedImages();
     }
 
-    let featuredTicking = false;
-    const syncFromScroll = () => {
-      featuredTicking = false;
-      const stickyTop = parseFloat(window.getComputedStyle(featuredSticky).top) || 0;
-      const trackRect = featuredTrack.getBoundingClientRect();
-      const scrollable = Math.max(1, featuredTrack.offsetHeight - featuredSticky.offsetHeight);
-      const progress = clamp(0, 1, (stickyTop - trackRect.top) / scrollable);
-      applyProgress(progress);
+    let targetP = 0;
+    let currentP = 0;
+    let rafId: number | null = null;
+    let lastScrollY = window.scrollY;
+    let lastUserInputTime = -Infinity;
+
+    const isAnyDialogOpen = () => Boolean(document.querySelector('dialog[open]'));
+    const isNavBypassing = () => Boolean(window.__benedectiMotion?.isNavigating?.());
+
+    const snapToPin = (pinY: number) => {
+      window.__benedectiMotion?.snapTo(pinY);
+      lastScrollY = pinY;
+      syncPinnedFab();
     };
 
-    const onFeaturedScroll = () => {
-      if (!featuredTicking) {
-        featuredTicking = true;
-        window.requestAnimationFrame(syncFromScroll);
+    const tickProgress = () => {
+      rafId = null;
+      const diff = targetP - currentP;
+      if (Math.abs(diff) < 0.0015) {
+        currentP = targetP;
+        applyProgress(currentP);
+        return;
+      }
+      currentP += diff * 0.24;
+      applyProgress(currentP);
+      rafId = window.requestAnimationFrame(tickProgress);
+    };
+
+    const startProgressLoop = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(tickProgress);
       }
     };
 
-    syncFromScroll();
+    const setImmediateProgress = (p: number) => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      targetP = clamp(0, 1, p);
+      currentP = targetP;
+      applyProgress(currentP);
+    };
+
+    const onWheel = (event: WheelEvent) => {
+      if (
+        event.ctrlKey ||
+        event.metaKey ||
+        isAnyDialogOpen() ||
+        isNavBypassing() ||
+        !canPinViewport()
+      ) {
+        return;
+      }
+
+      let rawDy = event.deltaY;
+      if (event.deltaMode === 1) rawDy *= 32;
+      else if (event.deltaMode === 2) rawDy *= window.innerHeight * 0.8;
+      if (rawDy === 0) return;
+
+      lastUserInputTime = performance.now();
+      const dy = clamp(-200, 200, rawDy);
+      const scrollY = window.scrollY;
+      const pinY = getPinY();
+
+      if (dy > 0) {
+        const crossingDown = scrollY < pinY && scrollY + dy >= pinY - 4;
+        const inPinDown = scrollY >= pinY - 6 && scrollY <= pinY + 160;
+        if (targetP < 1 && (crossingDown || inPinDown)) {
+          event.preventDefault();
+          event.stopPropagation();
+          snapToPin(pinY);
+          targetP = clamp(0, 1, targetP + dy / VIRTUAL_SCROLL_PX);
+          startProgressLoop();
+          return;
+        }
+        if (targetP >= 1 && currentP < 0.93 && Math.abs(scrollY - pinY) <= 24) {
+          event.preventDefault();
+          event.stopPropagation();
+          snapToPin(pinY);
+          startProgressLoop();
+          return;
+        }
+      } else {
+        const crossingUp = scrollY > pinY && scrollY + dy <= pinY + 4;
+        const inPinUp = scrollY >= pinY - 160 && scrollY <= pinY + 6;
+        if (targetP > 0 && (crossingUp || inPinUp)) {
+          event.preventDefault();
+          event.stopPropagation();
+          snapToPin(pinY);
+          targetP = clamp(0, 1, targetP + dy / VIRTUAL_SCROLL_PX);
+          startProgressLoop();
+          return;
+        }
+        if (targetP <= 0 && currentP > 0.07 && Math.abs(scrollY - pinY) <= 24) {
+          event.preventDefault();
+          event.stopPropagation();
+          snapToPin(pinY);
+          startProgressLoop();
+          return;
+        }
+      }
+
+      syncPinnedFab();
+    };
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let lastTouchY = 0;
+    let touchAxisLocked: 'h' | 'v' | null = null;
+
+    const onTouchStart = (event: TouchEvent) => {
+      if (event.touches.length !== 1) return;
+      const touch = event.touches[0];
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+      lastTouchY = touch.clientY;
+      touchAxisLocked = null;
+      lastUserInputTime = performance.now();
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      if (
+        event.touches.length !== 1 ||
+        isAnyDialogOpen() ||
+        isNavBypassing() ||
+        !canPinViewport()
+      ) {
+        return;
+      }
+
+      const touch = event.touches[0];
+      const dx = touch.clientX - touchStartX;
+      const totalDy = touch.clientY - touchStartY;
+
+      if (!touchAxisLocked && (Math.abs(dx) > 6 || Math.abs(totalDy) > 6)) {
+        touchAxisLocked = Math.abs(dx) > Math.abs(totalDy) ? 'h' : 'v';
+      }
+      if (touchAxisLocked === 'h') return;
+
+      const rawDy = lastTouchY - touch.clientY;
+      lastTouchY = touch.clientY;
+      if (rawDy === 0) return;
+
+      lastUserInputTime = performance.now();
+      const dy = clamp(-200, 200, rawDy);
+      const scrollY = window.scrollY;
+      const pinY = getPinY();
+
+      if (dy > 0) {
+        const crossingDown = scrollY < pinY && scrollY + dy >= pinY - 4;
+        const inPinDown = scrollY >= pinY - 6 && scrollY <= pinY + 160;
+        if (targetP < 1 && (crossingDown || inPinDown)) {
+          event.preventDefault();
+          event.stopPropagation();
+          snapToPin(pinY);
+          targetP = clamp(0, 1, targetP + dy / MOBILE_TOUCH_PX);
+          startProgressLoop();
+          return;
+        }
+        if (targetP >= 1 && currentP < 0.93 && Math.abs(scrollY - pinY) <= 24) {
+          event.preventDefault();
+          event.stopPropagation();
+          snapToPin(pinY);
+          startProgressLoop();
+          return;
+        }
+      } else {
+        const crossingUp = scrollY > pinY && scrollY + dy <= pinY + 4;
+        const inPinUp = scrollY >= pinY - 160 && scrollY <= pinY + 6;
+        if (targetP > 0 && (crossingUp || inPinUp)) {
+          event.preventDefault();
+          event.stopPropagation();
+          snapToPin(pinY);
+          targetP = clamp(0, 1, targetP + dy / MOBILE_TOUCH_PX);
+          startProgressLoop();
+          return;
+        }
+        if (targetP <= 0 && currentP > 0.07 && Math.abs(scrollY - pinY) <= 24) {
+          event.preventDefault();
+          event.stopPropagation();
+          snapToPin(pinY);
+          startProgressLoop();
+          return;
+        }
+      }
+
+      syncPinnedFab();
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        isAnyDialogOpen() ||
+        isNavBypassing() ||
+        !canPinViewport()
+      ) {
+        return;
+      }
+
+      const target = event.target as HTMLElement | null;
+      if (target) {
+        const tag = target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable) {
+          return;
+        }
+        if (event.key === ' ' && target.closest('button, a, summary, [role="button"]')) {
+          return;
+        }
+      }
+
+      const pinY = getPinY();
+      if (Math.abs(window.scrollY - pinY) > 32) return;
+
+      let delta = 0;
+      if (event.key === 'ArrowDown') delta = KEY_STEP;
+      else if (event.key === 'PageDown') delta = PAGE_STEP;
+      else if (event.key === ' ') delta = event.shiftKey ? -PAGE_STEP : PAGE_STEP;
+      else if (event.key === 'ArrowUp') delta = -KEY_STEP;
+      else if (event.key === 'PageUp') delta = -PAGE_STEP;
+      else return;
+
+      if (delta > 0 && (targetP < 1 || currentP < 0.93)) {
+        event.preventDefault();
+        lastUserInputTime = performance.now();
+        snapToPin(pinY);
+        targetP = clamp(0, 1, targetP + delta);
+        startProgressLoop();
+      } else if (delta < 0 && (targetP > 0 || currentP > 0.07)) {
+        event.preventDefault();
+        lastUserInputTime = performance.now();
+        snapToPin(pinY);
+        targetP = clamp(0, 1, targetP + delta);
+        startProgressLoop();
+      }
+    };
+
+    const onFeaturedScroll = () => {
+      const currScrollY = window.scrollY;
+      const pinY = getPinY();
+
+      if (!isNavBypassing()) {
+        if (performance.now() - lastUserInputTime < 1400 && canPinViewport()) {
+          if (lastScrollY < pinY - 1 && currScrollY >= pinY && targetP < 0.98) {
+            snapToPin(pinY);
+            return;
+          }
+          if (lastScrollY > pinY + 1 && currScrollY <= pinY && targetP > 0.02) {
+            snapToPin(pinY);
+            return;
+          }
+        } else {
+          if (currScrollY > pinY + 180 && targetP < 1) {
+            setImmediateProgress(1);
+          } else if (currScrollY < pinY - 180 && targetP > 0) {
+            setImmediateProgress(0);
+          }
+        }
+      }
+
+      lastScrollY = currScrollY;
+      syncPinnedFab();
+    };
+
+    const onNavJump = (event: Event) => {
+      const customEvent = event as CustomEvent<{
+        hash?: string | null;
+        targetY?: number;
+        immediate?: boolean;
+      }>;
+      const hash = customEvent.detail?.hash;
+      const targetY = customEvent.detail?.targetY ?? window.scrollY;
+      const pinY = getPinY();
+
+      if (hash === '#casos') {
+        setImmediateProgress(0);
+      } else if (targetY > pinY + 60) {
+        setImmediateProgress(1);
+      } else if (targetY < pinY - 60) {
+        setImmediateProgress(0);
+      }
+      lastScrollY = targetY;
+
+      if (window.innerWidth < 960 && canPinViewport() && (hash === '#casos' || Math.abs(targetY - pinY) <= 36)) {
+        document.documentElement.dataset.casesPinActive = 'true';
+      } else {
+        delete document.documentElement.dataset.casesPinActive;
+      }
+    };
+
+    const onResizeOrMotionChange = () => {
+      applyProgress(currentP);
+      lastScrollY = window.scrollY;
+      syncPinnedFab();
+    };
+
+    const initialPinY = getPinY();
+    if (window.scrollY > initialPinY + 180) {
+      setImmediateProgress(1);
+    } else {
+      setImmediateProgress(0);
+    }
+    syncPinnedFab();
+
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false, capture: true });
+    window.addEventListener('keydown', onKeyDown);
     window.addEventListener('scroll', onFeaturedScroll, { passive: true });
-    window.addEventListener('resize', onFeaturedScroll, { passive: true });
-    reducedMotionQuery.addEventListener?.('change', onFeaturedScroll);
+    window.addEventListener('resize', onResizeOrMotionChange, { passive: true });
+    window.addEventListener('benedecti:nav-jump', onNavJump);
+    reducedMotionQuery.addEventListener?.('change', onResizeOrMotionChange);
 
     for (const stepBtn of featuredSteps) {
       stepBtn.addEventListener('click', () => {
         const idx = clamp(0, 2, Number(stepBtn.dataset.featuredStep ?? 0));
-        const targetProgress = STEP_TARGETS[idx] ?? 0.08;
-        const stickyTop = parseFloat(window.getComputedStyle(featuredSticky).top) || 0;
-        const trackDocTop = featuredTrack.getBoundingClientRect().top + window.scrollY;
-        const scrollable = Math.max(1, featuredTrack.offsetHeight - featuredSticky.offsetHeight);
-        const targetY = trackDocTop - stickyTop + targetProgress * scrollable;
-        window.__benedectiMotion?.scrollTo(targetY);
+        targetP = STEP_TARGETS[idx] ?? 0;
+        startProgressLoop();
+        const pinY = getPinY();
+        if (Math.abs(window.scrollY - pinY) > 12) {
+          window.__benedectiMotion?.scrollTo(pinY, { bypassCapture: false });
+        }
       });
     }
+
+    window.__benedectiCasesParallax = {
+      getPinY,
+      getProgress: () => currentP,
+      getTargetProgress: () => targetP,
+      getUnitHeight: () => featuredUnit.offsetHeight,
+      canPin: canPinViewport,
+    };
   }
 </script>
 
 <style>
   .cases {
-    padding-block: var(--section-py);
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  @media (min-width: 960px) {
+    .cases {
+      padding-block: clamp(2.75rem, 2.2rem + 2.4vw, 4.75rem);
+    }
+  }
+
+  @media (max-width: 959px) and (max-height: 740px) {
+    .cases {
+      padding-block: 1.25rem 1.75rem;
+    }
+  }
+
+  .cases__pinned-unit {
+    position: relative;
   }
 
   .cases__header {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 0.5rem;
     align-items: end;
-    margin-bottom: clamp(2rem, 1.5rem + 1.4vw, 3rem);
+    margin-bottom: 0.85rem;
   }
 
   @media (min-width: 960px) {
     .cases__header {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: 3rem;
+      gap: 2.5rem;
+      margin-bottom: clamp(1rem, 0.8rem + 0.8vw, 1.65rem);
     }
+  }
+
+  .cases__header .section-eyebrow {
+    display: flex;
+    margin-bottom: 0.35rem;
+  }
+
+  @media (min-width: 960px) {
+    .cases__header .section-eyebrow {
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  .cases__header .section-title {
+    font-size: clamp(1.5rem, 1.25rem + 1.15vw, 2.35rem);
+    line-height: 1.14;
   }
 
   .cases__subtitle {
     margin: 0;
-    font-size: var(--text-body);
-    line-height: 1.64;
+    font-size: 0.84rem;
+    line-height: 1.4;
     color: var(--ink-secondary);
-    max-width: 46ch;
-  }
-
-  /* Sticky Scroll-Scrubbed Featured Case on Main Page */
-  .cases-scroll-track {
-    position: relative;
-    height: 270vh;
-    height: 270svh;
-    min-height: 1850px;
+    max-width: 48ch;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   @media (min-width: 960px) {
-    .cases-scroll-track {
-      height: 290vh;
-      min-height: 2250px;
+    .cases__subtitle {
+      font-size: clamp(0.86rem, 0.82rem + 0.16vw, 0.96rem);
+      line-height: 1.52;
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
     }
   }
 
-  .cases-sticky {
-    position: -webkit-sticky;
-    position: sticky;
-    top: calc(var(--header-height-mobile) + 0.6rem);
-  }
+  @media (max-width: 959px) and (max-height: 740px) {
+    .cases__header {
+      gap: 0.24rem;
+      margin-bottom: 0.42rem;
+    }
 
-  @media (min-width: 1180px) {
-    .cases-sticky {
-      top: calc(var(--header-height) + 1rem);
+    .cases__header .section-eyebrow {
+      margin-bottom: 0.2rem;
+      font-size: 0.65rem;
+    }
+
+    .cases__header .section-title {
+      font-size: 1.18rem;
+      line-height: 1.12;
+    }
+
+    .cases__subtitle {
+      font-size: 0.76rem;
+      line-height: 1.3;
+      -webkit-line-clamp: 2;
     }
   }
 
+  /* Zero-Spacer Featured Case Card + Vertical Scroll Rail */
   .cases-featured {
+    --featured-progress: 0;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
-    padding: 0.95rem 1rem;
+    padding: 0.72rem 0.68rem;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 48px;
     grid-template-areas:
-      'head'
-      'media'
-      'narrative';
-    gap: 0.7rem;
+      'head head'
+      'media rail'
+      'narrative rail';
+    gap: 0.5rem;
+    align-items: stretch;
   }
 
   @media (max-width: 959px) and (max-height: 740px) {
     .cases-featured {
-      padding: 0.75rem 0.9rem;
-      gap: 0.5rem;
+      padding: 0.48rem 0.56rem;
+      gap: 0.32rem;
     }
   }
 
   @media (min-width: 960px) {
     .cases-featured {
-      padding: clamp(1.35rem, 1rem + 1vw, 2rem);
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      padding: clamp(1.1rem, 0.85rem + 0.7vw, 1.55rem);
+      grid-template-columns: minmax(0, 6.8fr) minmax(0, 4.7fr) 62px;
       grid-template-rows: auto auto;
       grid-template-areas:
-        'media head'
-        'media narrative';
-      column-gap: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
-      row-gap: 1.1rem;
-      align-items: center;
+        'media head rail'
+        'media narrative rail';
+      column-gap: clamp(1.1rem, 0.85rem + 1vw, 1.75rem);
+      row-gap: 0.85rem;
+      align-items: stretch;
     }
   }
 
@@ -1135,53 +1582,57 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.2rem 0.75rem;
-    margin-bottom: 0.3rem;
+    gap: 0.15rem 0.65rem;
+    margin-bottom: 0.25rem;
   }
 
   @media (min-width: 960px) {
     .cases-featured__meta-text {
       flex-direction: column;
       align-items: flex-start;
-      gap: 0.15rem;
-      margin-bottom: 0.5rem;
+      gap: 0.12rem;
+      margin-bottom: 0.35rem;
     }
   }
 
   .cases-featured__category {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     color: var(--accent-bronze-text);
   }
 
   .cases-featured__class {
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     color: var(--ink-muted);
   }
 
   @media (min-width: 960px) {
     .cases-featured__category {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
     }
 
     .cases-featured__class {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
   }
 
   .cases-featured__title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(1.16rem, 1.05rem + 0.5vw, 1.75rem);
+    font-size: clamp(1.08rem, 0.98rem + 0.45vw, 1.5rem);
     font-weight: 400;
-    line-height: 1.2;
+    line-height: 1.18;
     letter-spacing: -0.015em;
     color: var(--ink-primary);
   }
 
   @media (max-width: 959px) and (max-height: 740px) {
+    .cases-featured__meta-text {
+      margin-bottom: 0.1rem;
+    }
+
     .cases-featured__title {
-      font-size: 1.08rem;
-      line-height: 1.18;
+      font-size: 0.92rem;
+      line-height: 1.12;
     }
   }
 
@@ -1215,7 +1666,13 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
 
   @media (max-width: 959px) and (max-height: 740px) {
     .featured-viewport__btn {
-      max-height: 175px;
+      max-height: 128px;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .featured-viewport__btn {
+      max-height: 410px;
     }
   }
 
@@ -1235,10 +1692,10 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
 
   @media (max-width: 959px) {
     .featured-viewport__btn .case-card__zoom-hint {
-      right: 0.45rem;
-      bottom: 0.45rem;
-      padding: 0.25rem 0.55rem;
-      font-size: 0.68rem;
+      right: 0.4rem;
+      bottom: 0.4rem;
+      padding: 0.22rem 0.48rem;
+      font-size: 0.65rem;
     }
   }
 
@@ -1286,15 +1743,15 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
 
   .featured-viewport__badge {
     position: absolute;
-    top: 0.55rem;
-    left: 0.55rem;
+    top: 0.45rem;
+    left: 0.45rem;
     z-index: 5;
-    padding: 0.28rem 0.6rem;
+    padding: 0.24rem 0.52rem;
     border-radius: var(--radius-xs);
     background-color: rgba(10, 30, 54, 0.84);
     color: var(--ink-on-dark);
     font-family: var(--font-sans);
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     font-weight: 500;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -1303,10 +1760,10 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
 
   @media (min-width: 960px) {
     .featured-viewport__badge {
-      top: 0.75rem;
-      left: 0.75rem;
-      padding: 0.34rem 0.7rem;
-      font-size: 0.72rem;
+      top: 0.65rem;
+      left: 0.65rem;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.7rem;
     }
   }
 
@@ -1338,41 +1795,41 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.7rem;
+    gap: 0.46rem;
   }
 
   @media (max-width: 959px) and (max-height: 740px) {
     .cases-featured__narrative {
-      gap: 0.5rem;
+      gap: 0.28rem;
     }
   }
 
   @media (min-width: 960px) {
     .cases-featured__narrative {
       align-self: start;
-      gap: 1.15rem;
+      gap: 0.85rem;
     }
   }
 
   .featured-stepper {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.35rem;
+    gap: 0.3rem;
   }
 
   .featured-step-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.28rem;
-    min-height: 36px;
-    padding: 0.25rem 0.4rem;
+    gap: 0.22rem;
+    min-height: 34px;
+    padding: 0.22rem 0.3rem;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-xs);
     background-color: var(--bg-porcelain);
     color: var(--ink-secondary);
     font-family: var(--font-sans);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
@@ -1382,12 +1839,21 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
       color var(--dur-fast) var(--ease-smooth);
   }
 
+  @media (max-width: 959px) and (max-height: 740px) {
+    .featured-step-btn {
+      min-height: 29px;
+      padding: 0.14rem 0.2rem;
+      font-size: 0.64rem;
+      gap: 0.18rem;
+    }
+  }
+
   @media (min-width: 960px) {
     .featured-step-btn {
-      min-height: 38px;
-      padding: 0.35rem 0.55rem;
-      font-size: 0.78rem;
-      gap: 0.35rem;
+      min-height: 36px;
+      padding: 0.3rem 0.5rem;
+      font-size: 0.76rem;
+      gap: 0.32rem;
     }
   }
 
@@ -1403,7 +1869,7 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
   }
 
   .featured-step-btn__num {
-    font-size: 0.68rem;
+    font-size: 0.64rem;
     opacity: 0.78;
   }
 
@@ -1411,7 +1877,7 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
     display: grid;
     grid-template-areas: 'copy';
     align-items: start;
-    padding-top: 0.2rem;
+    padding-top: 0.1rem;
   }
 
   .featured-copy {
@@ -1433,8 +1899,8 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
   }
 
   .featured-copy__eyebrow {
-    margin: 0 0 0.25rem;
-    font-size: 0.7rem;
+    margin: 0 0 0.2rem;
+    font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -1444,77 +1910,94 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
   .featured-copy__title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(1rem, 0.94rem + 0.35vw, 1.28rem);
+    font-size: clamp(0.95rem, 0.9rem + 0.32vw, 1.2rem);
     font-weight: 400;
-    line-height: 1.24;
+    line-height: 1.2;
     letter-spacing: -0.012em;
     color: var(--ink-primary);
   }
 
   .featured-copy__body {
-    margin: 0.35rem 0 0;
-    font-size: 0.82rem;
-    line-height: 1.46;
+    margin: 0.22rem 0 0;
+    font-size: 0.77rem;
+    line-height: 1.38;
     color: var(--ink-secondary);
   }
 
   @media (max-width: 959px) and (max-height: 740px) {
+    .featured-copy-stack {
+      padding-top: 0;
+    }
+
     .featured-copy__eyebrow {
-      margin-bottom: 0.15rem;
-      font-size: 0.66rem;
+      margin-bottom: 0.06rem;
+      font-size: 0.62rem;
     }
 
     .featured-copy__title {
-      font-size: 0.96rem;
-      line-height: 1.2;
+      font-size: 0.85rem;
+      line-height: 1.14;
     }
 
     .featured-copy__body {
-      margin-top: 0.25rem;
-      font-size: 0.77rem;
-      line-height: 1.38;
+      margin-top: 0.14rem;
+      font-size: 0.72rem;
+      line-height: 1.28;
     }
   }
 
   @media (min-width: 960px) {
     .featured-copy__eyebrow {
-      margin-bottom: 0.35rem;
-      font-size: 0.73rem;
+      margin-bottom: 0.28rem;
+      font-size: 0.72rem;
     }
 
     .featured-copy__body {
-      margin-top: 0.5rem;
-      font-size: 0.93rem;
-      line-height: 1.6;
+      margin-top: 0.38rem;
+      font-size: 0.88rem;
+      line-height: 1.54;
     }
   }
 
   .cases-featured__footer {
-    padding-top: 0.65rem;
+    padding-top: 0.44rem;
     border-top: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.34rem;
     align-items: flex-start;
+  }
+
+  @media (max-width: 959px) and (max-height: 740px) {
+    .cases-featured__footer {
+      padding-top: 0.32rem;
+      gap: 0.24rem;
+    }
   }
 
   @media (min-width: 960px) {
     .cases-featured__footer {
-      padding-top: 1rem;
-      gap: 0.75rem;
+      padding-top: 0.75rem;
+      gap: 0.55rem;
     }
   }
 
   .cases-featured__cue {
     margin: 0;
-    font-size: 0.72rem;
-    line-height: 1.35;
+    font-size: 0.7rem;
+    line-height: 1.32;
     color: var(--ink-muted);
+  }
+
+  @media (max-width: 959px) and (max-height: 740px) {
+    .cases-featured__cue {
+      font-size: 0.65rem;
+    }
   }
 
   @media (min-width: 960px) {
     .cases-featured__cue {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
   }
 
@@ -1524,16 +2007,249 @@ const whatsappHref = buildWhatsappUrl(whatsappMessages.general);
 
   @media (max-width: 959px) {
     .cases-featured__cta {
-      min-height: 42px;
-      padding: 0.55rem 1.05rem;
-      font-size: 0.82rem;
+      min-height: 40px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.8rem;
+    }
+  }
+
+  @media (max-width: 959px) and (max-height: 740px) {
+    .cases-featured__cta {
+      min-height: 36px;
+      padding: 0.38rem 0.8rem;
+      font-size: 0.78rem;
     }
   }
 
   @media (min-width: 960px) {
     .cases-featured__cta {
       width: auto;
+      min-height: 44px;
+      padding: 0.6rem 1.25rem;
     }
+  }
+
+  /* Explicit Vertical Scroll Rail */
+  .featured-scroll-rail {
+    --featured-progress: 0;
+    grid-area: rail;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.6rem 0.15rem;
+    background-color: var(--bg-porcelain);
+    border: 1px solid var(--border-subtle);
+    border-left: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    color: var(--accent-primary);
+    user-select: none;
+    overflow: hidden;
+  }
+
+  @media (min-width: 960px) {
+    .featured-scroll-rail {
+      padding: 0.72rem 0.3rem;
+      gap: 0.65rem;
+    }
+  }
+
+  @media (max-width: 959px) and (max-height: 740px) {
+    .featured-scroll-rail {
+      padding: 0.4rem 0.15rem;
+      gap: 0.35rem;
+    }
+  }
+
+  .featured-rail__hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.22rem;
+    color: var(--accent-primary);
+    flex-shrink: 0;
+  }
+
+  .featured-rail__mouse {
+    width: 16px;
+    height: 23px;
+    display: block;
+  }
+
+  @media (min-width: 960px) {
+    .featured-rail__mouse {
+      width: 18px;
+      height: 26px;
+    }
+  }
+
+  @media (max-width: 959px) and (max-height: 740px) {
+    .featured-rail__mouse {
+      width: 14px;
+      height: 20px;
+    }
+  }
+
+  @keyframes rail-wheel-bob {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+      opacity: 0.92;
+    }
+    55% {
+      transform: translate3d(0, 7px, 0);
+      opacity: 0.3;
+    }
+  }
+
+  .featured-rail__wheel {
+    animation: rail-wheel-bob 1.9s var(--ease-editorial) infinite;
+    transform-origin: center;
+  }
+
+  .featured-scroll-rail[data-rail-complete='true'] .featured-rail__wheel {
+    animation: none;
+    transform: translate3d(0, 0, 0);
+    opacity: 0.45;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .featured-rail__wheel {
+      animation: none !important;
+    }
+  }
+
+  .featured-rail__label {
+    font-family: var(--font-sans);
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 960px) {
+    .featured-rail__label {
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+    }
+  }
+
+  .featured-rail__track {
+    position: relative;
+    width: 4px;
+    flex: 1;
+    min-height: 120px;
+    margin-block: 13px;
+    border-radius: 9999px;
+    background-color: rgba(11, 53, 89, 0.14);
+  }
+
+  @media (max-width: 959px) and (max-height: 740px) {
+    .featured-rail__track {
+      min-height: 92px;
+      margin-block: 11px;
+    }
+  }
+
+  .featured-rail__fill {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, var(--accent-bronze), var(--accent-primary));
+    transform-origin: 50% 0;
+    transform: scaleY(var(--featured-progress, 0));
+    will-change: transform;
+  }
+
+  .featured-rail__thumb {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--featured-progress, 0) * 100%);
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background-color: var(--accent-primary);
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 4px rgba(10, 30, 54, 0.28);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .featured-rail__node {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border-radius: 9999px;
+    border: 1.5px solid var(--border-strong);
+    background-color: #ffffff;
+    color: var(--ink-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.58rem;
+    font-weight: 600;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-smooth),
+      border-color var(--dur-fast) var(--ease-smooth),
+      color var(--dur-fast) var(--ease-smooth),
+      box-shadow var(--dur-fast) var(--ease-smooth);
+  }
+
+  @media (min-width: 960px) {
+    .featured-rail__node {
+      width: 26px;
+      height: 26px;
+      font-size: 0.65rem;
+    }
+  }
+
+  .featured-rail__node:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+
+  .featured-rail__node[data-passed='true'],
+  .featured-rail__node[aria-pressed='true'] {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--ink-on-dark);
+  }
+
+  .featured-rail__node[aria-pressed='true'] {
+    box-shadow: 0 0 0 3px rgba(9, 109, 147, 0.22);
+  }
+
+  .featured-rail__status {
+    flex-shrink: 0;
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    color: var(--accent-primary);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 960px) {
+    .featured-rail__status {
+      font-size: 0.7rem;
+    }
+  }
+
+  .featured-scroll-rail[data-rail-complete='true'] .featured-rail__status {
+    color: var(--accent-bronze-text);
   }
 
   /* Side-Drawer Lateral Direito (10 casos clínicos) */
