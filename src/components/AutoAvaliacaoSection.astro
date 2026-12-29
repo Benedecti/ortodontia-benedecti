@@ -377,49 +377,55 @@ const sleepWaHref = buildWhatsappUrl(sleepGuide.whatsappMessage);
 
   .guide__tabs {
     margin-top: 1.75rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.5rem, 0.35rem + 0.6vw, 0.9rem);
+    padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--border-subtle);
   }
 
   .guide-tab {
-    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
-    min-height: 48px;
-    padding: 0.7rem 0.25rem;
-    border: 0;
-    background: transparent;
-    color: var(--ink-muted);
-    font-family: var(--font-sans);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    cursor: pointer;
-    transition: color var(--dur-fast) var(--ease-smooth);
-  }
-
-  .guide-tab::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 2px;
-    background-color: var(--accent-primary);
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    transition: transform var(--dur-base) var(--ease-editorial);
-  }
-
-  .guide-tab:hover,
-  .guide-tab[aria-selected='true'] {
+    justify-content: center;
+    gap: clamp(0.4rem, 0.3rem + 0.35vw, 0.65rem);
+    min-height: 52px;
+    padding: 0.65rem 0.55rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xs);
+    background-color: var(--bg-porcelain);
     color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: clamp(0.8125rem, 0.76rem + 0.22vw, 0.95rem);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-smooth),
+      border-color var(--dur-fast) var(--ease-smooth),
+      color var(--dur-fast) var(--ease-smooth);
   }
 
-  .guide-tab[aria-selected='true']::after {
-    transform: scaleX(1);
+  @media (min-width: 640px) {
+    .guide-tab {
+      min-height: 54px;
+      padding: 0.85rem 1.25rem;
+    }
+  }
+
+  .guide-tab:hover {
+    background-color: var(--bg-surface-warm);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+
+  .guide-tab[aria-selected='true'],
+  .guide-tab[aria-selected='true']:hover {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--ink-on-dark);
   }
 
   .guide-panel {
